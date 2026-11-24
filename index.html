@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-QnJxew/kEY4vZxwHeX1TFFPV9nMqyDpoa2C8itIlVn8=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-Iuij42C/rjzlCYYku2T/AlB9JrwKV8BmihlWtLq2En4=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-ltNMl6KlXKRrE/XpPt+UfRK9ryL6P5e/DAxH7SFzM7o=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-jMGK1x8LKEtP+BAR2vQaHWERSyTkk0qCkJ54sG2IFW8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -445,6 +445,30 @@ body.chat-open .chat-fab{display:none}
 .sto-bar{display:flex;gap:2px;height:14px;border-radius:8px;overflow:hidden;background:var(--line);margin:6px 0 10px} .sto-bar i{display:block;min-width:4px}
 .sto-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
 .sto-list li{display:flex;align-items:center;gap:8px} .sto-l{flex:1} .sto-dot{width:11px;height:11px;border-radius:50%;flex:none}
+.nbt-card,.med-day{display:grid;gap:10px;border:1.5px solid var(--gold-line)}
+.nbt-head{display:flex;align-items:center;gap:10px}.nbt-head h3{margin:0}.nbt-head p{margin:2px 0 0}
+.nbt-ic{flex:none;display:grid;place-items:center;font-size:1.6rem}
+.med-day.due{border-color:#f59e0b;background:linear-gradient(180deg,color-mix(in srgb,#f59e0b 9%,var(--surface)),var(--surface))}
+.med-day.ok{border-color:color-mix(in srgb,#22c55e 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,#22c55e 8%,var(--surface)),var(--surface))}
+.med-keep{margin:4px 0 0;color:var(--warn-ink);font-weight:700}.med-go{justify-self:start}
+.nbt-prog{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.nbt-track{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.nbt-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#10b981,#0ea5e9)}
+.nbt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nbt-row{background:var(--surface-2);border-radius:14px;padding:8px 10px;display:grid;gap:6px}
+.nbt-row.done{background:color-mix(in srgb,#22c55e 7%,var(--surface-2))}
+.nbt-line{display:flex;align-items:center;gap:8px}
+.nbt-who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.nbt-who .avatar{border:2px solid var(--gold-2)}
+.nbt-nm{display:grid;min-width:0}.nbt-nm b{font-size:.95rem}.nbt-nm small{font-size:.78rem;line-height:1.5}
+.nbt-btns{display:flex;gap:6px;flex:none}
+.btn.nbt-like{background:color-mix(in srgb,#0ea5e9 14%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,#0ea5e9 35%,transparent);box-shadow:none}
+.btn.nbt-word{background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--gold-ink);border:1px solid var(--gold-line);box-shadow:none}
+.nbt-done{flex:none;font-size:.8rem;font-weight:700;color:var(--ok-ink);background:color-mix(in srgb,#22c55e 16%,transparent);border-radius:999px;padding:5px 10px}
+.nbt-said{margin:0;color:var(--gold-ink)}
+.nbt-box{display:grid;gap:6px;background:var(--surface);border:1.5px solid var(--gold-2);border-radius:14px;padding:8px}
+.nbt-box textarea{width:100%;box-sizing:border-box}
+.nbt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.nbt-all{width:100%;justify-content:center}.nbt-foot{margin:0}.nbt-none{margin:0}
 .nb-cheer{display:grid;gap:4px;margin-top:6px} .nb-cheer .row{gap:6px} .nb-like.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
 .nb-said{color:var(--gold-ink)} .nb-word-box input{flex:1;min-width:160px}
 .nb-fword{border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
@@ -4403,7 +4427,7 @@ function priestToday(all){
   const overdueV = all.filter(p => !p.lastVisit || daysBetween(parseYmd(p.lastVisit),TODAY) > visitDays());
   const reqs = all.filter(p=>p.request||p.visitReq), fresh = all.filter(p=>p.isNew);
   const stat = (n,label,tab,alert,ic) => h("button",{class:"stat"+(alert&&n?" alert":""), onclick:()=>{S.tab=tab; render();}}, icon(ic), h("b",null,arDigits(n)), h("span",null,label));
-  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), supCard(true), pushCard(true), pendingCard());
+  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), supCard(true), pushCard(true), pendingCard(), medTodayCard(), nbTodayCard());
   const lb = S.meta && S.meta.lastBackup, lbDays = lb ? daysBetween(parseYmd(lb), TODAY) : null;
   // on the server the data is kept there and the admin takes the backups, so only the single-file version nags أبونا
   if (Store.mode !== "demo" && Store.mode !== "cloud" && (!S.account || accRole() === "admin") && (lbDays === null || lbDays > 7) && all.length) wrap.append(h("div",{class:"warnbox"},
@@ -4576,7 +4600,7 @@ async function routeNotify(stops, r, etas){
     toast("تم إبلاغ "+arDigits(items.length)+" بمواعيدهم في البرنامج.");
   } catch(e){ toast(typeof cloudMsg === "function" ? cloudMsg(e) : "تعذّر الإبلاغ، برجاء المحاولة مرة أخرى."); }
 }
-let visitApi = null, nbApi = null, photoApi = null, statsApi = null, nbWhoApi = null;
+let visitApi = null, nbApi = null, photoApi = null, statsApi = null, nbWhoApi = null, nbTodayApi = null, medApi = null;
 // who was not visited goes first next time; whoever was visited leaves that list
 function routeCarry(stops, r){
   const missed = stops.filter(p => !visitedOn(p, r.date)).map(p => p.id), inTrip = new Set(stops.map(p => p.id));
@@ -5809,6 +5833,7 @@ function priestMeditations(all){
     if (to === "all") await Store.set("meditations/"+newId(), doc);
     else await Store.set("members/"+to+"/inbox/"+newId(), Object.assign({type:"meditation"}, doc));
     S.draft.medLast = {title, text}; S.draft.mTitle=""; S.draft.mText=""; S.draft.medTo="all";
+    if (S.medSt && S.medSt.date === TODAY_S && !S.medSt.today) S.medSt.today = true; setTimeout(() => medStLoad(true), 1500);
     toast(to==="all" ? (Store.mode === "cloud" ? "وصل التأمل إلى كل أبنائك على البرنامج" : "التأمل وصل لكل الناس") : "وصل التأمل"); render();
   };
   wrap.append(h("div",{class:"card form"},
@@ -5859,7 +5884,8 @@ function medWaPanel(all){
         h("div",{class:"who"}, h("strong",null, p.name), h("span",{class:"small muted num", dir:"ltr"}, p.phone)),
         sent.has(p.id) ? h("span",{class:"pill mw-ok"},"✓ تم") : null,
         h("a",{class:"btn sm wa mw-go", href:waLink(p.phone, text), target:"_blank", rel:"noopener", "data-id":p.id,
-          onclick:() => { if (!sent.has(p.id)){ d.medSent = [...sent, p.id]; setTimeout(render, 300); } }}, sent.has(p.id) ? "إعادة" : "💬 إرسال")))),
+          onclick:() => { if (!sent.has(p.id)){ d.medSent = [...sent, p.id]; setTimeout(render, 300); }
+            if (medApi && !Store.preview && !(S.medSt && S.medSt.today && S.medSt.date === TODAY_S)){ medApi.wa().then(() => medStLoad(true)).catch(() => {}); if (S.medSt) S.medSt.today = true; } }}, sent.has(p.id) ? "إعادة" : "💬 إرسال")))),
       preview,
       h("div",{class:"row"}, h("button",{class:"btn sm ghost", type:"button", onclick:()=>{ d.medStep = "pick"; render(); }},"✏️ تعديل الاختيار"),
         done === list.length ? h("button",{class:"btn sm", type:"button", onclick:close},"تم") : null));
@@ -7975,7 +8001,7 @@ function calCard(){
 }
 function priestSettings(){
   const st = S.settings || {};
-  const wrap = h("div",{style:"display:grid;gap:18px"}, sectionHead("الإعدادات"), newsRow(), supCard(false), pushCard(false), waCard(), idleCard(), calCard());
+  const wrap = h("div",{style:"display:grid;gap:18px"}, sectionHead("الإعدادات"), newsRow(), supCard(false), pushCard(false), medRemindCard(), waCard(), idleCard(), calCard());
   const admScreen = S.role === "admin" && accRole() === "admin";
   if (admScreen){ const inv = inviteCard(), ppc = passportCard(); if (inv) wrap.append(inv); if (ppc) wrap.append(ppc); }
   const manyFathers = Store.mode === "cloud";
@@ -8889,7 +8915,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-11-19a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-11-24a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🛡️","شاشة مشرف تجريبية","بجوار «👀 شاشة أب تجريبية» في أعلى شاشة الأدمن زر جديد «🛡️ شاشة مشرف تجريبية». يفتح شاشة المشرف كما يراها هو تمامًا، ببيانات وهمية: حسابات، وحسابات في انتظار الموافقة، وطلبات كلمة سر، وسجل نشاط. يمكن تجربة كل الأزرار فيها، ولا يُحفظ منها شيء. للعودة اضغط «🛠️ رجوع لشاشة الأدمن»."],
     ["🔍","البحث بالرقم القومي","في «الحسابات» اكتب الرقم القومي (أو جزءًا منه، ٦ أرقام على الأقل) في خانة البحث فيظهر صاحبه مباشرة. وإذا لم يكن الرقم مسجّلًا يظهر تنبيه بذلك."],
@@ -8932,6 +8958,8 @@ const NEWS = {id:"2026-11-19a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["📝","أبناؤك الذين كتبوا في النوتة اليوم","في أعلى «اليوم» كارت بأسماء أبنائك الذين كتبوا في النوتة الروحية اليوم وما سجّلوه. بجوار كل اسم زر «👍» بضغطة واحدة، وزر «✍️ كلمة» لكتابة كلمة تشجيع أو اختيار جملة جاهزة، وزر «👍 تشجيع الجميع». يصل التشجيع إلى الابن رسالةً وتنبيهًا على هاتفه، ويظهر بجوار اسمه «✓ تم التشجيع»."],
+    ["🕊️","تأمل اليوم","في أعلى «اليوم» يظهر إن كنت قد أرسلت تأمل اليوم لأبنائك أم لا، مع زر «✍️ كتابة تأمل اليوم» وعدد الأيام المتتالية. وإذا لم يُرسَل التأمل يصلك تنبيه على الهاتف في الموعد الذي تختاره من «الإعدادات» ← «🔔 تذكيري بتأمل اليوم» (الموعد الأساسي ٥ مساءً، ويمكن إيقافه)."],
     ["🔍","البحث بالرقم القومي","في «أولادي» يمكن البحث بالرقم القومي (٦ أرقام على الأقل) بين أبنائك في الاعتراف فقط."],
     ["🕯️","مصباحك الروحي","في «النوتة الروحية» مصباح يزداد نوره مع كل يوم تُسجَّل فيه النوتة خلال الأسبوع، ويصير شكله أجمل مع كل أسبوع مثمر (ثلاثة أيام أو أكثر)، حتى يبلغ «مصباح العذارى الحكيمات». ويظهر لك مصباح كل ابن صغيرًا في كارته تحت «النوتة الروحية»."],
     ["📝","الاسم بالحروف العربية فقط","عند كتابة اسم معترف جديد أو تعديل اسمه يُقبل بالحروف العربية فقط. إذا كُتب حرف إنجليزي أو رقم أو رمز يظهر تنبيه بجوار الخانة، ولا يتم الحفظ حتى يُصحَّح."],
@@ -9527,7 +9555,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.11.20-1";
+const APP_VERSION = "2026.11.24-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10075,6 +10103,98 @@ function nbWhoSplit(rows){
   did.sort((a, b) => String(b.last).localeCompare(String(a.last)) || String(a.name).localeCompare(String(b.name), "ar"));
   not.sort((a, b) => String(a.last || "").localeCompare(String(b.last || "")) || String(a.name).localeCompare(String(b.name), "ar"));
   return {did, not};
+}
+// «أبناؤك الذين كتبوا في النوتة اليوم» (2026-11-24): on the father's «اليوم», with 👍 / a word through the same nb_note
+const NBT_WORDS = ["الرب يقويك، استمر", "فرحتُ بأمانتك", "اذكرني في صلاتك", "الرب يبارك جهادك"];
+const fatherOops = text => schedMsg({title:"تعذّر الإرسال", text:[text, "تأكد من اتصال الإنترنت ثم حاول مرة أخرى."]});
+function nbTodayLoad(force){
+  if (!nbTodayApi || Store.preview) return;
+  const T = S.nbT; if (!force && T && (T.busy || (T.date === TODAY_S && Date.now() - T.at < 120000))) return;
+  S.nbT = Object.assign(T || {}, {busy:true});
+  nbTodayApi.list(TODAY_S).then(r => { S.nbT = {rows:(r && r.rows) || [], n:(r && r.n) || 0, at:Date.now(), date:TODAY_S}; scheduleRender(); })
+    .catch(() => { S.nbT = {rows:null, at:Date.now(), date:TODAY_S, err:true}; scheduleRender(); });
+}
+function nbTodayCard(){
+  if (S.role !== "priest" || accRole() !== "priest" || !nbTodayApi || Store.preview) return null;
+  nbTodayLoad();
+  const T = S.nbT; if (!T || !T.rows || T.date !== TODAY_S || !T.n) return null;
+  const rows = T.rows, rest = rows.filter(r => !r.ch), pct = Math.round(rows.length * 100 / T.n);
+  const head = h("div",{class:"nbt-head"}, h("span",{class:"nbt-ic", "aria-hidden":"true"}, "📝"),
+    h("div",null, h("h3",null, "أبناؤك الذين كتبوا في النوتة اليوم"), h("p",{class:"small muted"}, "كلمة تشجيع منك تُفرحهم وتُعينهم على الاستمرار.")));
+  if (!rows.length) return h("div",{class:"card nbt-card empty-day", id:"nbToday"}, head, h("p",{class:"small muted nbt-none"}, "لم يكتب أحد من أبنائك في النوتة اليوم بعد."));
+  const send = async (r, like, text) => {
+    await nbApi.note(r.uid, TODAY_S, like, text); r.ch = {like:!!like, text:text || ""};
+    if (S.nbNotes && S.nbNotes.uid === r.uid) S.nbNotes.m[TODAY_S] = r.ch;
+  };
+  const one = async (r, like, text) => { try { await send(r, like, text); S.draft.nbtW = null; S.draft.nbtTxt = ""; toast("تم الإرسال، ووصل له تنبيه"); render(); }
+    catch(e){ fatherOops("لم يصل التشجيع إلى " + r.name + "."); } };
+  const all = async () => { if (S.draft.nbtAll) return; S.draft.nbtAll = true; render(); let ok = 0, bad = [];
+    for (const r of rest){ try { await send(r, true, ""); ok++; } catch(e){ bad.push(r.name); } }
+    S.draft.nbtAll = false; render();
+    if (bad.length) fatherOops("لم يصل التشجيع إلى: " + bad.join("، ") + "."); else toast("تم تشجيع " + arDigits(ok) + "، ووصل لكل واحد تنبيه"); };
+  const what = r => { const it = r.items || {}, t = NOTE_ITEMS.filter(([k]) => it[k]).map(([, l]) => l);
+    if (+r.met) t.push(arDigits(+r.met) + " ميطانية"); if (r.portion) t.push("القراءة اليومية"); if (r.refl) t.push("تأمل"); return t.join("، ") || "كتب في النوتة"; };
+  const person = r => Object.assign({}, (S.members || []).find(m => m.id === r.uid) || {}, {id:r.uid, name:r.name});
+  const open = id => { selectPerson(id); render(); window.scrollTo({top:0}); };
+  const row = r => { const w = S.draft.nbtW === r.uid;
+    return h("li",{class:"nbt-row" + (r.ch ? " done" : "") + (w ? " open" : ""), "data-id":r.uid},
+      h("div",{class:"nbt-line"},
+        h("button",{type:"button", class:"nbt-who", onclick:() => open(r.uid), "aria-label":"فتح نوتة " + r.name}, avatar(person(r), "sm"),
+          h("span",{class:"nbt-nm"}, h("b",null, r.name), h("small",{class:"muted"}, what(r)))),
+        r.ch ? h("span",{class:"nbt-done", title:r.ch.text || ""}, "✓ تم التشجيع")
+          : h("span",{class:"nbt-btns"},
+              h("button",{type:"button", class:"btn sm nbt-like", "aria-label":"👍 تشجيع " + r.name, onclick:() => one(r, true, "")}, "👍"),
+              h("button",{type:"button", class:"btn sm nbt-word", onclick:() => { S.draft.nbtW = w ? null : r.uid; S.draft.nbtTxt = ""; render(); if (!w) setTimeout(() => { const x = $("#nbtTxt"); if (x) x.focus(); }, 30); }}, "✍️ كلمة"))),
+      r.ch && r.ch.text ? h("p",{class:"small nbt-said"}, "🕊️ كتبت له: «" + r.ch.text + "»") : null,
+      w && !r.ch ? h("div",{class:"nbt-box"},
+        h("div",{class:"nbt-chips"}, NBT_WORDS.map(t => h("button",{type:"button", class:"chip-btn", onclick:() => { const x = $("#nbtTxt"); if (x){ x.value = t; S.draft.nbtTxt = t; x.focus(); } }}, t))),
+        h("textarea",{id:"nbtTxt", rows:"2", maxlength:"300", placeholder:"اكتب كلمة قصيرة…", oninput:e => S.draft.nbtTxt = e.target.value}, S.draft.nbtTxt || ""),
+        h("div",{class:"row"},
+          h("button",{type:"button", class:"btn sm", id:"nbtSend", onclick:() => { const t = ($("#nbtTxt").value || "").trim(); if (!t){ toast("اكتب كلمة أولًا"); return; } one(r, true, t); }}, "إرسال"),
+          h("button",{type:"button", class:"btn sm quiet", onclick:() => { S.draft.nbtW = null; render(); }}, "إلغاء"))) : null);
+  };
+  return h("div",{class:"card nbt-card", id:"nbToday"}, head,
+    h("div",{class:"nbt-prog"}, h("span",null, "كتب ", h("b",{class:"num"}, arDigits(rows.length)), " من ", h("b",{class:"num"}, arDigits(T.n))),
+      h("span",{class:"nbt-track"}, h("i",{style:"width:" + Math.max(3, pct) + "%"})), h("b",{class:"num"}, arDigits(pct) + "٪")),
+    h("ul",{class:"nbt-list"}, rows.map(row)),
+    rest.length > 1 ? h("button",{type:"button", class:"btn nbt-all", id:"nbtAll", disabled:!!S.draft.nbtAll, onclick:all},
+      S.draft.nbtAll ? "جارٍ الإرسال…" : "👍 تشجيع الجميع (" + arDigits(rest.length) + " لم يصلهم تشجيع بعد)") : null,
+    h("p",{class:"small muted nbt-foot"}, "يصل التشجيع إلى الابن رسالةً وتنبيهًا على هاتفه. اضغط على الاسم لفتح نوتته كاملة."));
+}
+// «تأمل اليوم» (2026-11-24): the father sees whether today's meditation went out, and gets a phone reminder at his time if not
+const medDaysTxt = n => n === 1 ? "يومًا واحدًا" : n === 2 ? "يومين" : n <= 10 ? arDigits(n) + " أيام" : arDigits(n) + " يومًا";
+function medStLoad(force){
+  if (!medApi || Store.preview) return;
+  const M = S.medSt; if (!force && M && (M.busy || (M.date === TODAY_S && Date.now() - M.at < 120000))) return;
+  S.medSt = Object.assign(M || {}, {busy:true});
+  medApi.status().then(r => { S.medSt = Object.assign({}, r || {}, {at:Date.now(), date:TODAY_S}); scheduleRender(); })
+    .catch(() => { S.medSt = {err:true, at:Date.now(), date:TODAY_S}; scheduleRender(); });
+}
+function medTodayCard(){
+  if (S.role !== "priest" || accRole() !== "priest" || !medApi || Store.preview) return null;
+  medStLoad();
+  const M = S.medSt; if (!M || M.err || M.date !== TODAY_S || M.today === undefined || !M.kids) return null;
+  const k = +M.streak || 0;
+  if (M.today) return h("div",{class:"card med-day ok", id:"medToday"}, h("div",{class:"nbt-head"}, h("span",{class:"nbt-ic", "aria-hidden":"true"}, "✅"),
+    h("div",null, h("h3",null, "تم إرسال تأمل اليوم"), h("p",{class:"small muted"}, k > 1 ? "أرسلتَ تأملًا " + medDaysTxt(k) + " متتالية 🌿" : "الرب يبارك خدمتك 🌿"))));
+  const y = ymd(new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - 1));
+  const last = M.last ? " · آخر تأمل: " + (M.last === y ? "أمس" : fmtShort(M.last)) : "";
+  return h("div",{class:"card med-day due", id:"medToday"}, h("div",{class:"nbt-head"}, h("span",{class:"nbt-ic", "aria-hidden":"true"}, "🕊️"),
+      h("div",null, h("h3",null, "لم يُرسَل تأمل اليوم بعد"), h("p",{class:"small muted"}, "أبناؤك في انتظار كلمتك" + last),
+        k ? h("p",{class:"small med-keep"}, "أرسلتَ تأملًا " + medDaysTxt(k) + " متتالية، فلا تقطع السلسلة اليوم.") : null)),
+    h("button",{type:"button", class:"btn med-go", id:"medGo", onclick:() => { S.tab = "meditations"; render(); window.scrollTo({top:0}); setTimeout(() => { const x = $("#mText"); if (x) x.focus(); }, 60); }}, "✍️ كتابة تأمل اليوم"));
+}
+const MED_TIMES = [["09:00","٩ صباحًا"],["12:00","١٢ ظهرًا"],["17:00","٥ مساءً"],["20:00","٨ مساءً"],["off","إيقاف"]];
+function medRemindCard(){
+  if (S.role !== "priest" || accRole() !== "priest" || !medApi || Store.preview) return null;
+  medStLoad();
+  const M = S.medSt || {}, cur = M.remind || "17:00";
+  const pick = async v => { try { await medApi.remind(v); S.medSt = Object.assign(S.medSt || {}, {remind:v}); toast(v === "off" ? "تم إيقاف التذكير" : "سيصلك التذكير " + MED_TIMES.find(x => x[0] === v)[1] + " إذا لم يُرسَل تأمل اليوم"); render(); }
+    catch(e){ schedMsg({title:"لم يُحفظ موعد التذكير", text:["تعذّر حفظ موعد تذكير تأمل اليوم.", "تأكد من اتصال الإنترنت ثم حاول مرة أخرى."]}); } };
+  return h("div",{class:"card form med-rem", id:"medRemind"}, h("h3",null, "🔔 تذكيري بتأمل اليوم"),
+    h("p",{class:"small muted", style:"margin:0"}, "يصلك تنبيه على الهاتف في هذا الموعد إذا لم تكن قد أرسلت تأمل اليوم لأبنائك، داخل البرنامج أو عبر واتساب."),
+    h("div",{class:"row nbt-chips"}, MED_TIMES.map(([v, l]) => h("button",{type:"button", class:"chip-btn", "data-t":v, "aria-pressed":String(cur === v), onclick:() => pick(v)}, l))),
+    M.today === undefined && !M.err ? null : h("p",{class:"small muted", style:"margin:0"}, "يلزم تفعيل «تنبيهات الهاتف» على هذا الجهاز ليصل التذكير."));
 }
 function nbWhoCard(mode, open){
   nbWhoLoad();
@@ -11573,6 +11693,8 @@ dbApi = { usage: () => Cloud.rpc("db_usage"), detail: () => Cloud.rpc("storage_u
 onlineApi = { list: () => Cloud.rpc("online_list"), since: s => Cloud.rpc("online_since", {p_since:s}) };
 statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
+nbTodayApi = { list: d => Cloud.rpc("nb_today", {p_date:d}) };
+medApi = { status: () => Cloud.rpc("med_status"), wa: () => Cloud.rpc("med_wa_mark"), remind: t => Cloud.rpc("med_remind_set", {p_t:t}) };
 reqSumApi = { get: (from, to) => Cloud.rpc("req_summary", {p_from:from, p_to:to}) };
 // «🛟 الدعم الفني» (2026-11-10)
 // pictures as files (2026-11-11): one file in this project's storage, in the church's folder, under a random name;
