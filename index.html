@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-ltNMl6KlXKRrE/XpPt+UfRK9ryL6P5e/DAxH7SFzM7o=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-jMGK1x8LKEtP+BAR2vQaHWERSyTkk0qCkJ54sG2IFW8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-z/rsUF1/nVG8QTBn3DZvf/7oyVzBBTAJDusyVh3QAjI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-+sfnRPW5m90xYRmTFAnrtPNza5n/8CtgSF4ku5n0oaw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -696,7 +696,11 @@ body.locked .band, body.locked nav.tabs, body.locked main, body.locked footer{di
 .speed-samples li.slow{border-color:#fca5a5}
 .speed-hint{margin:0;padding:8px 10px;border-radius:10px;background:#fef9c3;color:#713f12}
 .mw{gap:10px}
-.mw-pick,.mw-q{max-height:420px;overflow:auto}
+.mw-pick,.mw-q{max-height:none;overflow:visible}
+.mw-next{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:7;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1.5px solid #16a34a;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mw-next .who{flex:1;min-width:0;display:grid;gap:2px}
+.mw-next .who strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media not all and (max-width:720px){@media not all and (orientation:landscape) and (max-height:520px){.mw-next{top:auto;bottom:12px;order:99}}}
 .mw-chk{display:flex;align-items:center;gap:10px;cursor:pointer;width:100%}
 .mw-chk input{width:20px;height:20px;accent-color:#16a34a;flex:none}
 .mw-row{display:flex;align-items:center;gap:8px}
@@ -5861,6 +5865,9 @@ function priestMeditations(all){
    the message written and a closing line naming him and the program (WhatsApp lets no program send to many people in one tap) */
 function medWaStart(m){ S.draft.medWa = m; S.draft.medSel = []; S.draft.medSent = []; S.draft.medQ = ""; S.draft.medStep = "pick"; render();
   setTimeout(() => { const el = $("#medWa"); if (el) el.scrollIntoView({block:"start", behavior:"smooth"}); }, 40); }
+function medWaToNext(){ const r = document.querySelector("#medWa .mw-row.next"); if (!r) return;
+  const bar = $("#mwNext"), top = r.getBoundingClientRect().top - (bar ? bar.offsetHeight + 24 : 80);
+  window.scrollBy({top, behavior:"smooth"}); }
 function medWaText(m){
   const church = (S.church && S.church.name) || (S.settings && S.settings.churchName) || "";
   const who = String(fatherSign() || "أبونا").replace(/^\s*[-–—]\s*/, "");
@@ -5876,16 +5883,21 @@ function medWaPanel(all){
   if (!kids.length) return h("div",{class:"card form mw", id:"medWa"}, head, h("div",{class:"empty"},"لا يوجد أحد من أبنائك مسجل له رقم موبايل."));
   if (d.medStep === "send"){
     const list = kids.filter(p => sel.has(p.id)), done = list.filter(p => sent.has(p.id)).length, next = list.find(p => !sent.has(p.id));
+    // (2026-11-25, user: only the first names showed out of 133) the whole list is in the page; after each send the page moves to the next name,
+    // and a bar that stays on top names the next person with his own send button
+    const goBtn = (p, cls, label) => h("a",{class:"btn sm wa "+cls, href:waLink(p.phone, text), target:"_blank", rel:"noopener", "data-id":p.id,
+      onclick:() => { if (!sent.has(p.id)){ d.medSent = [...sent, p.id]; setTimeout(() => { render(); medWaToNext(); }, 300); }
+        if (medApi && !Store.preview && !(S.medSt && S.medSt.today && S.medSt.date === TODAY_S)){ medApi.wa().then(() => medStLoad(true)).catch(() => {}); if (S.medSt) S.medSt.today = true; } }}, label);
     return h("div",{class:"card form mw", id:"medWa"}, head,
+      next ? h("div",{class:"mw-next", id:"mwNext"}, h("div",{class:"who"}, h("span",{class:"small muted"},"التالي ("+arDigits(done + 1)+" من "+arDigits(list.length)+"):"),
+        h("strong",null, next.name)), goBtn(next, "mw-go-next", "💬 إرسال")) : null,
       h("div",{class:"mw-prog"}, h("div",{class:"mw-bar"}, h("i",{style:"width:"+Math.round(done * 100 / list.length)+"%"})),
         h("span",{class:"small"}, done === list.length ? "✓ تم الإرسال إلى الجميع ("+arDigits(list.length)+")" : "تم "+arDigits(done)+" من "+arDigits(list.length))),
       h("p",{class:"small muted", style:"margin:0"},"اضغط على كل اسم، فيُفتح واتساب على محادثته والرسالة مكتوبة، ثم اضغط «إرسال» في واتساب وارجع إلى البرنامج."),
       h("ul",{class:"list mw-q"}, list.map(p => h("li",{class:"mw-row"+(sent.has(p.id) ? " done" : "")+(next === p ? " next" : "")},
         h("div",{class:"who"}, h("strong",null, p.name), h("span",{class:"small muted num", dir:"ltr"}, p.phone)),
         sent.has(p.id) ? h("span",{class:"pill mw-ok"},"✓ تم") : null,
-        h("a",{class:"btn sm wa mw-go", href:waLink(p.phone, text), target:"_blank", rel:"noopener", "data-id":p.id,
-          onclick:() => { if (!sent.has(p.id)){ d.medSent = [...sent, p.id]; setTimeout(render, 300); }
-            if (medApi && !Store.preview && !(S.medSt && S.medSt.today && S.medSt.date === TODAY_S)){ medApi.wa().then(() => medStLoad(true)).catch(() => {}); if (S.medSt) S.medSt.today = true; } }}, sent.has(p.id) ? "إعادة" : "💬 إرسال")))),
+        goBtn(p, "mw-go", sent.has(p.id) ? "إعادة" : "💬 إرسال")))),
       preview,
       h("div",{class:"row"}, h("button",{class:"btn sm ghost", type:"button", onclick:()=>{ d.medStep = "pick"; render(); }},"✏️ تعديل الاختيار"),
         done === list.length ? h("button",{class:"btn sm", type:"button", onclick:close},"تم") : null));
@@ -8915,7 +8927,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-11-24a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-11-25a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🛡️","شاشة مشرف تجريبية","بجوار «👀 شاشة أب تجريبية» في أعلى شاشة الأدمن زر جديد «🛡️ شاشة مشرف تجريبية». يفتح شاشة المشرف كما يراها هو تمامًا، ببيانات وهمية: حسابات، وحسابات في انتظار الموافقة، وطلبات كلمة سر، وسجل نشاط. يمكن تجربة كل الأزرار فيها، ولا يُحفظ منها شيء. للعودة اضغط «🛠️ رجوع لشاشة الأدمن»."],
     ["🔍","البحث بالرقم القومي","في «الحسابات» اكتب الرقم القومي (أو جزءًا منه، ٦ أرقام على الأقل) في خانة البحث فيظهر صاحبه مباشرة. وإذا لم يكن الرقم مسجّلًا يظهر تنبيه بذلك."],
@@ -8958,6 +8970,7 @@ const NEWS = {id:"2026-11-24a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["💬","إرسال التأمل عبر واتساب لكل الأبناء","عند اختيار عدد كبير من الأبناء تظهر الأسماء كلها في الصفحة وتنزل بها كالمعتاد. وبعد الإرسال لكل شخص والرجوع إلى البرنامج تنتقل الصفحة تلقائيًا إلى الاسم التالي، ويبقى في الأعلى شريط «التالي» فيه اسمه وزر «💬 إرسال» حتى تُكمل الإرسال للجميع بسهولة."],
     ["📝","أبناؤك الذين كتبوا في النوتة اليوم","في أعلى «اليوم» كارت بأسماء أبنائك الذين كتبوا في النوتة الروحية اليوم وما سجّلوه. بجوار كل اسم زر «👍» بضغطة واحدة، وزر «✍️ كلمة» لكتابة كلمة تشجيع أو اختيار جملة جاهزة، وزر «👍 تشجيع الجميع». يصل التشجيع إلى الابن رسالةً وتنبيهًا على هاتفه، ويظهر بجوار اسمه «✓ تم التشجيع»."],
     ["🕊️","تأمل اليوم","في أعلى «اليوم» يظهر إن كنت قد أرسلت تأمل اليوم لأبنائك أم لا، مع زر «✍️ كتابة تأمل اليوم» وعدد الأيام المتتالية. وإذا لم يُرسَل التأمل يصلك تنبيه على الهاتف في الموعد الذي تختاره من «الإعدادات» ← «🔔 تذكيري بتأمل اليوم» (الموعد الأساسي ٥ مساءً، ويمكن إيقافه)."],
     ["🔍","البحث بالرقم القومي","في «أولادي» يمكن البحث بالرقم القومي (٦ أرقام على الأقل) بين أبنائك في الاعتراف فقط."],
@@ -9555,7 +9568,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.11.24-1";
+const APP_VERSION = "2026.11.25-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
