@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-z/rsUF1/nVG8QTBn3DZvf/7oyVzBBTAJDusyVh3QAjI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-+sfnRPW5m90xYRmTFAnrtPNza5n/8CtgSF4ku5n0oaw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-Yy6uLOIOJXnwX5+59t64V8TooapUpMj+G3VM9A+xV/w=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-+sfnRPW5m90xYRmTFAnrtPNza5n/8CtgSF4ku5n0oaw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -4053,7 +4053,10 @@ const Store = {
   async update(path, data){ if (this.ext && !this.preview) return this.ext.update(path, data); return this.mode==="live" ? this.db.doc(path).update(data) : Mem.set(path, Object.assign({}, Mem.data.get(path)||{}, data)); },
   async del(path){ if (this.ext && !this.preview) return this.ext.del(path); return this.mode==="live" ? this.db.doc(path).delete() : Mem.del(path); }
 };
-for (const k of ["set","update","del"]){ const f = Store[k]; Store[k] = async function(...a){ const r = await f.apply(this, a); Store.wroteAt = Date.now(); return r; }; }
+// (2026-11-30) a save the server refused because of the daily limit or the size: a centred box says so plainly
+function quotaStop(e){ const m = String((e && e.message) || e || ""); if (!/daily limit|too big/.test(m)) return false;
+  if (!document.getElementById("scMsg")) schedMsg({title:"لم يتم الحفظ", text:cloudMsg(e), buttons:[["ok","حسنًا",""]]}); return true; }
+for (const k of ["set","update","del"]){ const f = Store[k]; Store[k] = async function(...a){ let r; try { r = await f.apply(this, a); } catch(e){ quotaStop(e); throw e; } Store.wroteAt = Date.now(); return r; }; }
 // save on top of the latest copy on the server, so another device (or a screen that hasn't refreshed yet) never undoes a change:
 // editDoc builds the new document from the fresh one; patchDoc writes only the fields a form changed
 async function editDoc(path, fn){
@@ -9568,7 +9571,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.11.25-1";
+const APP_VERSION = "2026.11.30-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10760,6 +10763,8 @@ function cloudMsg(e){
   if (/PGRST202|Could not find the function|p_kind/.test(m)) return "السيرفر محتاج تحديث: الأدمن يشغّل ملف SQL الجديد.";
   if (/name taken/.test(m)) return "الاسم ده مستخدم لشخص تاني في الكنيسة. اكتبه بشكل مختلف (مثلًا زوّد اسم الجد).";
   if (/name not arabic/.test(m)) return AR_NAME_MSG+".";
+  if (/daily limit/.test(m)) return "تم الوصول إلى الحد اليومي للحفظ لهذا الحساب، لذلك لم يتم حفظ هذا التعديل. برجاء المحاولة غدًا، أو التواصل مع إدارة البرنامج من «الدعم الفني».";
+  if (/too big/.test(m)) return "حجم هذه البيانات أكبر من المسموح، لذلك لم يتم حفظها. برجاء تقليل النص أو اختيار صورة أصغر، ثم الحفظ مرة أخرى.";
   if (/name too long/.test(m)) return "الاسم طويل جدًا لاسم الدخول (أقصى حد ٦٠ حرف).";
   if (/already registered|already exists|already a member|duplicate key/i.test(m)) return "فيه حساب بالاسم ده.";
   if (/bad passport code/.test(m)) return "كود الباسبور غلط أو خلص. خد كود جديد من أدمن الكنيسة.";
@@ -11024,7 +11029,7 @@ const Cloud = {
       if (path.startsWith("log/")){ const s0 = this.sess, t = s0 && s0.expires_at - 60 >= Date.now()/1000 ? s0.access_token : await this.token();
         await this.http("/rest/v1/docs", {method:"POST", headers:{Prefer:"return=minimal"}, body}, t); }
       else await this.req("/rest/v1/docs?on_conflict=church_id,path", {method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body});
-    } catch(e){ if (!path.startsWith("log/")) toast(cloudMsg(e)); throw e; }
+    } catch(e){ if (!path.startsWith("log/") && !/daily limit|too big/.test(String(e && e.message))) toast(cloudMsg(e)); throw e; }
     this.refresh(path);
   },
   async update(path, patch){ const cur = await this.get(path); return this.set(path, Object.assign({}, cur||{}, patch)); },
@@ -11032,7 +11037,7 @@ const Cloud = {
     if (path.startsWith("pwreq/")) return dismissPwreq(path.split("/")[1]);
     if (path.startsWith("accounts/")) throw new Error("use account functions");
     try { await this.req("/rest/v1/docs?church_id=eq."+this.q(this.church())+"&path=eq."+this.q(path), {method:"DELETE", headers:{Prefer:"return=minimal"}}); }
-    catch(e){ toast(cloudMsg(e)); throw e; }
+    catch(e){ if (!/daily limit|too big/.test(String(e && e.message))) toast(cloudMsg(e)); throw e; }
     this.refresh(path);
   }
 };
@@ -11148,9 +11153,53 @@ function cloudAccount(me){
 const GM_NAME = "ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ";
 const isGM = () => !!(Cloud.me && Cloud.me.gm);
 let gmShown = null, gmQ = "";
+// the access token says whether the phone code was given in this session (aal2)
+const jwtAal = t => { try { return JSON.parse(decodeURIComponent(escape(atob(String(t || "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))).aal || ""; } catch(e){ return ""; } };
+// first time: a QR for Google Authenticator; every time: the 6-digit code. Resolves when the session is aal2, throws if cancelled
+async function mfaStep(){
+  const u = await Cloud.req("/auth/v1/user", {});
+  const fs = (u && u.factors) || [];
+  let f = fs.find(x => x.factor_type === "totp" && x.status === "verified"), qr = null;
+  if (!f){
+    for (const x of fs.filter(x => x.factor_type === "totp")) await Cloud.req("/auth/v1/factors/" + x.id, {method:"DELETE"}).catch(() => {});
+    f = await Cloud.req("/auth/v1/factors", {method:"POST", body:JSON.stringify({factor_type:"totp", friendly_name:"menrit-dev-" + Date.now()})});
+    qr = f.totp || {};
+  }
+  let note = "";
+  for (let i = 0; i < 5; i++){
+    const inp = h("input",{id:"mfaCode", dir:"ltr", inputmode:"numeric", autocomplete:"one-time-code", maxlength:"6", placeholder:"123456", "aria-label":"كود التحقق",
+      style:"width:100%;text-align:center;font-size:1.4rem;letter-spacing:.3em;padding:10px;border-radius:12px"});
+    const nodes = [];
+    if (qr){
+      const src = /^data:/.test(qr.qr_code || "") ? qr.qr_code : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qr.qr_code || "");
+      nodes.push(h("img",{src, alt:"كود QR لتطبيق Google Authenticator", width:"200", height:"200", style:"display:block;margin:6px auto;background:#fff;padding:8px;border-radius:12px"}),
+        h("p",{class:"small muted", dir:"ltr", style:"text-align:center;word-break:break-all"}, qr.secret || ""));
+    }
+    if (note) nodes.push(h("p",{class:"gate-err"}, note));
+    nodes.push(inp);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); const b = document.querySelector('#scMsg [data-k="ok"]'); if (b) b.click(); } });
+    setTimeout(() => inp.focus(), 60);
+    const k = await schedMsg({title:"التحقق بخطوتين", icon:"🔐", info:true,
+      text: qr ? ["افتح تطبيق Google Authenticator، واضغط «+»، ثم «مسح رمز QR»، وامسح الرمز التالي (أو اكتب الكود المكتوب تحته).", "ثم اكتب الأرقام الستة التي تظهر في التطبيق."]
+               : ["اكتب الأرقام الستة التي تظهر الآن في تطبيق Google Authenticator."],
+      nodes, buttons:[["ok","تأكيد",""],["no","إلغاء","quiet"]]});
+    const code = String(inp.value || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+    if (k !== "ok"){ const x = new Error("تم إلغاء الدخول. الدخول إلى «" + GM_NAME + "» يحتاج إلى كود التحقق من الموبايل."); x.ui = true; throw x; }
+    if (code.length !== 6){ note = "برجاء كتابة الكود المكوّن من ستة أرقام."; continue; }
+    try {
+      const ch = await Cloud.req("/auth/v1/factors/" + f.id + "/challenge", {method:"POST"});
+      const j = await Cloud.req("/auth/v1/factors/" + f.id + "/verify", {method:"POST", body:JSON.stringify({challenge_id:ch.id, code})});
+      Cloud.setSess(Object.assign({user:{id:Cloud.sess && Cloud.sess.uid}}, j)); qr = null; return;
+    } catch(e){ if (e.offline) throw e; note = "الكود غير صحيح أو انتهى وقته. برجاء كتابة الكود الظاهر الآن في التطبيق."; }
+  }
+  const x = new Error("تم إدخال كود غير صحيح أكثر من مرة. برجاء المحاولة مرة أخرى بعد قليل."); x.ui = true; throw x;
+}
 async function gmSignIn(email, pw){
   try { await Cloud.signIn(email.trim().toLowerCase(), pw); }
   catch(e){ if (!e.offline) lockFail(); if ($("#gPw")) $("#gPw").value = ""; throw e; }
+  if (jwtAal(Cloud.sess && Cloud.sess.access_token) !== "aal2"){
+    try { await mfaStep(); } catch(e){ await Cloud.signOut(); if ($("#gPw")) $("#gPw").value = ""; throw e; }
+  }
   let g = null; try { g = await Cloud.rpc("gm_me"); } catch(e){ if (e.offline || /PGRST202|Could not find the function|gm_me/.test(e.message||"")){ await Cloud.signOut(); if (e.offline) throw e; const x = new Error("السيرفر محتاج تحديث: شغّل ملف SQL الجديد (2026.11.13-3) في Supabase."); x.ui = true; throw x; } }
   if (!g || !g.dev){ await Cloud.signOut(); lockFail(); if ($("#gPw")) $("#gPw").value = ""; const x = new Error("الاسم أو كلمة السر مش صح."); x.ui = true; throw x; }
   lockOk(); await gmHome();
@@ -11337,6 +11386,7 @@ async function restoreCloudSession(){
   const s = Cloud.loadSess(); if (!s || !ssGet(okKey())) return false;
   Cloud.sess = s;
   try { const me = await Cloud.rpc("me"); if (!me || !me.active || me.must_change) throw new Error("x");
+    if (me.gm && jwtAal(Cloud.sess && Cloud.sess.access_token) !== "aal2") throw new Error("x");
     Cloud.me = me; applyAccount(cloudAccount(me)); watchApproval(); return true; }
   catch(e){ Cloud.setSess(null); return false; }
 }
