@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-3FsyY0NMrDhb/ZiLrezSJdGs2ph95xpaIlqnfV3nW98=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-+sfnRPW5m90xYRmTFAnrtPNza5n/8CtgSF4ku5n0oaw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-4dPmr08FoxcCfXpijRQ5WI9aNVw4m2dN97Cj6WA2Vps=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-78Iy7u57RHPuXbsiX0dKqobmxPXgXKFEMuXDhGoJHA0=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -507,8 +507,33 @@ body.chat-open .chat-fab{display:none}
 @media (max-width:420px){.lamp-card{gap:10px}.lamp-card .lamp-art{width:86px}.lamp-dots i{width:23px;height:23px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){.lamp-svg .lamp-rays{animation:none}.lamp-svg .lamp-flame,.lamp-svg .lamp-core,.lamp-svg .lamp-halo{animation-duration:3.6s}}
 .nb-sum{border-color:var(--gold)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface))}
-.nb-sum-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
-.nb-sum-t{display:grid;gap:2px;text-align:center;padding:10px 6px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)} .nb-sum-t b{font-size:1.4rem;color:var(--gold-ink)} .nb-sum-t span{font-size:.8rem}
+.nb-sum.nbs2{padding:0;overflow:hidden;border:2px solid transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gold-grad) border-box}
+.nbs-hero{background:linear-gradient(135deg,var(--a),var(--a2) 50%,var(--b));color:#fff;padding:14px 16px 16px;position:relative}
+.nbs-hero h3{margin:0;font-size:1.12rem;color:#fff;padding-inline-end:36px} .nbs-sub{font-size:.85rem;opacity:.88}
+.nbs-hero .chat-x{position:absolute;inset-inline-end:12px;top:12px;background:rgba(255,255,255,.18);color:#fff;border:0}
+.nbs-row{display:flex;align-items:center;gap:14px;margin-top:10px}
+.nbs-ring{position:relative;width:104px;height:104px;flex:none} .nbs-ring svg{transform:rotate(-90deg);display:block}
+.nbs-ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
+.nbs-ring b{font-family:var(--f-head);font-size:1.85rem} .nbs-ring small{font-size:.74rem;opacity:.92}
+.nbs-cal-w{flex:1;min-width:0} .nbs-cal-t{font-weight:700;font-size:.9rem}
+.nbs-cal{display:grid;gap:4px;margin-top:4px} .nbs-cal i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.16)}
+.nbs-cal i.on{background:linear-gradient(180deg,#f2d06b,#d4a630);box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.nbs-streak{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(242,208,107,.6);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-top:8px}
+.nbs-streak svg{width:15px;height:15px;fill:none;stroke:#f2d06b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nbs-items{padding:14px 16px 4px;display:grid;gap:11px}
+.nbs-it{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center}
+.nbs-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.nbs-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nbs-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:.92rem}
+.nbs-top em{font-style:normal;font-family:var(--f-head);color:var(--gold-ink);font-size:.92rem;white-space:nowrap}
+.nbs-bar{height:9px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin-top:3px}
+.nbs-bar span{display:block;height:100%;border-radius:9px;transform-origin:right;animation:nbsGrow .9s ease-out both}
+@keyframes nbsGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.nbs-bar span{animation:none}}
+.nbs-chips{display:flex;gap:8px;flex-wrap:wrap;padding:6px 16px 4px}
+.nbs-chip{display:inline-flex;gap:6px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem} .nbs-chip b{font-family:var(--f-head);color:var(--gold-ink)}
+.nbs2 .nb-verse{margin:10px 12px 14px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,var(--surface)),var(--surface));border:1px solid var(--gold-line);font-size:1.05rem;color:var(--ink)}
+.nbs2 .nbs-empty{padding:12px 16px 14px;margin:0}
 .nb-verse{margin:0;font-family:var(--f-scripture,inherit);color:var(--ink-2);text-align:center}
 .sto-shrink{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 .sto-all{border-top:1px dashed var(--line);padding-top:8px;margin-bottom:8px}
@@ -7690,7 +7715,7 @@ const CH = {room:null, msgs:new Map(), since:null, members:[], pin:null, open:fa
 const chatTitle = r => r === "priests" ? "💬 شات الآباء" : "💬 شات الإدارة";
 const chatSeenKey = () => "menrit_chatseen_"+(S.account ? S.account.id : "")+"_"+CH.room;
 const chatSeenAt = () => { try { return Number(localStorage.getItem(chatSeenKey())) || 0; } catch(e){ return 0; } };
-const chatMyRoom = () => !chatApi || Store.mode !== "cloud" || Store.preview || !S.account ? null : accRole() === "priest" ? "priests" : ["admin","supervisor"].includes(accRole()) ? "admins" : null;
+const chatMyRoom = () => !chatApi || Store.mode !== "cloud" || Store.preview || !S.account || (Cloud.me && Cloud.me.gm) ? null : accRole() === "priest" ? "priests" : ["admin","supervisor"].includes(accRole()) ? "admins" : null;
 function chatSync(){
   const r = chatMyRoom();
   if (r !== CH.room){ chatStop(); if (!r) return; CH.room = r; CH.first = true; chatMount(); chatPoll(); }
@@ -8391,20 +8416,44 @@ function nbMonthSum(home){
   const C = S.nbMonths || (S.nbMonths = {}), ck = S.uid + "|" + mon, oldest = (S.notebook || []).length ? S.notebook[S.notebook.length - 1].date : "9999";
   if (oldest > from && S.notebook.length >= 60){ if (!C[ck]){ C[ck] = {loading:true, rows:[]}; Store.range("members/" + S.uid + "/notebook", from, to).then(r => { C[ck] = {rows:r || []}; scheduleRender(); }).catch(() => { delete C[ck]; }); }
     if (C[ck].loading) return null; rows = C[ck].rows; }
-  const cnt = k => rows.filter(r => r.items && r.items[k]).length, met = rows.reduce((a, r) => a + (+r.metanias || 0), 0), read = rows.filter(r => (r.portion || "").trim()).length;
-  const top = NOTE_ITEMS.map(([k, l]) => [l, cnt(k)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  // v2026.12.01-1: new look — gold ring + day grid + longest run, one coloured bar per item, «قراءة الكتاب المقدس» = ticked OR a portion written
+  const did = (r, k) => !!(r.items && r.items[k]) || (k === "bible" && !!(r.portion || "").trim());
+  const cnt = k => rows.filter(r => did(r, k)).length, met = rows.reduce((a, r) => a + (+r.metanias || 0), 0);
+  const items = NOTE_ITEMS.map(([k, l]) => [k, l.replace(/\s*\(شخصية\)/, ""), cnt(k)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]);
+  const on = new Set(rows.map(r => +String(r.date).slice(8, 10))); let run = 0, best = 0;
+  for (let i = 1; i <= days; i++){ run = on.has(i) ? run + 1 : 0; if (run > best) best = run; }
   const mName = arDigits(pm.toLocaleDateString(timeLoc(), {month:"long"}));
   const close = h("button",{type:"button", class:"chat-x sm", id:"nbSumX", "aria-label":"إغلاق", onclick:()=>{ lsSet(key, "1"); render(); }}, "✕");
-  if (!rows.length) return h("div",{class:"card nb-sum", id:"nbSum"}, h("div",{class:"row between"}, h("h3",{style:"margin:0"}, "📊 رحلتك في شهر " + mName), close),
-    h("p",null, "لم تُسجَّل النوتة في الشهر الماضي. هذا شهر جديد، ابدأ اليوم ولو ببند واحد 🌱"), home ? h("button",{class:"btn sm", onclick:()=>{ S.tab = "notebook"; render(); }}, "سجّل نوتة اليوم") : null);
-  return h("div",{class:"card nb-sum", id:"nbSum"}, h("div",{class:"row between"}, h("h3",{style:"margin:0"}, "📊 رحلتك في شهر " + mName), close),
-    h("div",{class:"nb-sum-g"},
-      h("div",{class:"nb-sum-t"}, h("b",{class:"num"}, arDigits(rows.length)), h("span",null, "يوم سجّلت فيه من " + arDigits(days))),
-      ...top.map(([l, n]) => h("div",{class:"nb-sum-t"}, h("b",{class:"num"}, arDigits(n)), h("span",null, l))),
-      met ? h("div",{class:"nb-sum-t"}, h("b",{class:"num"}, arDigits(met)), h("span",null, "ميطانية")) : null,
-      read ? h("div",{class:"nb-sum-t"}, h("b",{class:"num"}, arDigits(read)), h("span",null, "يوم قراءة في الكتاب")) : null),
+  const hero = kids => h("div",{class:"nbs-hero"}, close, h("h3",null, "رحلتك في شهر " + mName), h("div",{class:"nbs-sub"}, "حصاد شهر من الجهاد الروحي"), kids);
+  if (!rows.length) return h("div",{class:"card nb-sum nbs2", id:"nbSum"}, hero(null),
+    h("p",{class:"nbs-empty"}, "لم تُسجَّل النوتة في الشهر الماضي. هذا شهر جديد، ابدأ اليوم ولو ببند واحد 🌱"), home ? h("div",{style:"padding:0 16px 14px"}, h("button",{class:"btn sm", onclick:()=>{ S.tab = "notebook"; render(); }}, "سجّل نوتة اليوم")) : null);
+  return h("div",{class:"card nb-sum nbs2", id:"nbSum"},
+    hero(h("div",{class:"nbs-row"}, nbsRing(on.size, days),
+      h("div",{class:"nbs-cal-w"}, h("div",{class:"nbs-cal-t"}, "أيام تسجيل النوتة"),
+        h("div",{class:"nbs-cal", style:"grid-template-columns:repeat(" + Math.ceil(days / 3) + ",1fr)", "aria-hidden":"true"},
+          Array.from({length:days}, (_, i) => h("i",{class:on.has(i + 1) ? "on" : null, title:arDigits(i + 1)}))),
+        best > 1 ? h("div",{class:"nbs-streak"}, nbsIc("flame"), "أطول مواظبة: " + nbsDays(best) + " متتالية") : null))),
+    h("div",{class:"nbs-items"}, items.map(([k, l, n]) => { const c = NBS_IC[k] || ["notebook","#0f766e"];
+      return h("div",{class:"nbs-it", "data-k":k}, h("div",{class:"nbs-ic", style:"background:" + c[1]}, nbsIc(c[0])),
+        h("div",null, h("div",{class:"nbs-top"}, h("span",null, l), h("em",null, nbsDays(n))),
+          h("div",{class:"nbs-bar"}, h("span",{style:"width:" + Math.round(n / days * 100) + "%;background:linear-gradient(90deg," + c[1] + "99," + c[1] + ")"})))); })),
+    met ? h("div",{class:"nbs-chips"}, h("span",{class:"nbs-chip"}, h("b",null, arDigits(met)), " ميطانية خلال الشهر")) : null,
     h("p",{class:"nb-verse"}, NB_VERSES[pm.getMonth() % NB_VERSES.length]));
 }
+const NBS_IC = {bakr:["sunrise","#ea580c"], noum:["moon","#7c3aed"], agpeya:["cross","#0f766e"], bible:["book","#2563eb"], khloa:["heart","#db2777"], liturgy:["church","#b45309"], fast:["leaf","#16a34a"], spiritual:["sparkles","#0891b2"]};
+// Arabic counting: 1 يوم واحد، 2 يومان، 3–10 أيام، 11+ يومًا
+const nbsDays = n => n === 1 ? "يوم واحد" : n === 2 ? "يومان" : arDigits(n) + (n <= 10 ? " أيام" : " يومًا");
+function nbsIc(name){ const ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), pa = document.createElementNS(ns, "path");
+  sv.setAttribute("viewBox", "0 0 24 24"); sv.setAttribute("aria-hidden", "true"); pa.setAttribute("d", IC[name] || IC.cross); sv.append(pa); return sv; }
+function nbsRing(n, days){ const ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), C = 2 * Math.PI * 44, id = "nbsg" + (++LAMP_N);
+  const el = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  sv.setAttribute("width", "104"); sv.setAttribute("height", "104"); sv.setAttribute("aria-hidden", "true");
+  const g = el("linearGradient", {id}); g.append(el("stop", {offset:"0", "stop-color":"#f2d06b"}), el("stop", {offset:"1", "stop-color":"#d4a630"}));
+  const d = el("defs", {}); d.append(g);
+  sv.append(d, el("circle", {cx:52, cy:52, r:44, fill:"none", stroke:"rgba(255,255,255,.2)", "stroke-width":10}),
+    el("circle", {cx:52, cy:52, r:44, fill:"none", stroke:"url(#" + id + ")", "stroke-width":10, "stroke-linecap":"round", "stroke-dasharray":(C * Math.min(1, n / days)).toFixed(1) + " " + C.toFixed(1)}));
+  return h("div",{class:"nbs-ring", role:"img", "aria-label":"سُجِّلت النوتة " + nbsDays(n) + " من " + arDigits(days)}, sv,
+    h("div",{class:"in"}, h("b",{class:"num"}, arDigits(n)), h("small",null, "من " + arDigits(days) + " يومًا"))); }
 const PREP_GUIDE = [
   ["🕯️","صلّي قبل الاعتراف واطلب من ربنا ينوّر قلبك ويكشف لك أخطاءك."],
   ["🪞","حاسب نفسك بصدق عن الفترة من آخر اعتراف لحد النهارده."],
@@ -8930,8 +8979,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-11-25a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-01a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🛡️","شاشة مشرف تجريبية","بجوار «👀 شاشة أب تجريبية» في أعلى شاشة الأدمن زر جديد «🛡️ شاشة مشرف تجريبية». يفتح شاشة المشرف كما يراها هو تمامًا، ببيانات وهمية: حسابات، وحسابات في انتظار الموافقة، وطلبات كلمة سر، وسجل نشاط. يمكن تجربة كل الأزرار فيها، ولا يُحفظ منها شيء. للعودة اضغط «🛠️ رجوع لشاشة الأدمن»."],
     ["🔍","البحث بالرقم القومي","في «الحسابات» اكتب الرقم القومي (أو جزءًا منه، ٦ أرقام على الأقل) في خانة البحث فيظهر صاحبه مباشرة. وإذا لم يكن الرقم مسجّلًا يظهر تنبيه بذلك."],
     ["🕯️","مصباح النوتة الروحية","يظهر للأبناء في «النوتة الروحية» مصباح يزداد نوره مع كل يوم يسجّلون فيه، ويصير أجمل مع كل أسبوع مثمر. لا يحتاج إلى أي إعداد."],
@@ -8973,6 +9023,7 @@ const NEWS = {id:"2026-11-25a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["💬","إرسال التأمل عبر واتساب لكل الأبناء","عند اختيار عدد كبير من الأبناء تظهر الأسماء كلها في الصفحة وتنزل بها كالمعتاد. وبعد الإرسال لكل شخص والرجوع إلى البرنامج تنتقل الصفحة تلقائيًا إلى الاسم التالي، ويبقى في الأعلى شريط «التالي» فيه اسمه وزر «💬 إرسال» حتى تُكمل الإرسال للجميع بسهولة."],
     ["📝","أبناؤك الذين كتبوا في النوتة اليوم","في أعلى «اليوم» كارت بأسماء أبنائك الذين كتبوا في النوتة الروحية اليوم وما سجّلوه. بجوار كل اسم زر «👍» بضغطة واحدة، وزر «✍️ كلمة» لكتابة كلمة تشجيع أو اختيار جملة جاهزة، وزر «👍 تشجيع الجميع». يصل التشجيع إلى الابن رسالةً وتنبيهًا على هاتفه، ويظهر بجوار اسمه «✓ تم التشجيع»."],
     ["🕊️","تأمل اليوم","في أعلى «اليوم» يظهر إن كنت قد أرسلت تأمل اليوم لأبنائك أم لا، مع زر «✍️ كتابة تأمل اليوم» وعدد الأيام المتتالية. وإذا لم يُرسَل التأمل يصلك تنبيه على الهاتف في الموعد الذي تختاره من «الإعدادات» ← «🔔 تذكيري بتأمل اليوم» (الموعد الأساسي ٥ مساءً، ويمكن إيقافه)."],
@@ -9008,6 +9059,7 @@ const NEWS = {id:"2026-11-25a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🕯️","مصباحك عند فتح البرنامج","عند أول فتح للبرنامج في اليوم، وإذا كانت نوتة اليوم فارغة، يظهر مصباحك في وسط الشاشة مع زر «✍️ سجّل نوتة اليوم» لتسجيلها مباشرة."],
     ["🕯️","مصباحك الروحي","في «النوتة الروحية» مصباح يزداد نوره مع كل يوم تسجّل فيه خلال الأسبوع، ويصير شكله أجمل مع كل أسبوع مثمر (ثلاثة أيام أو أكثر): نحاسي ثم ذهبي ثم منقوش بالصليب، حتى «مصباح العذارى الحكيمات». وإذا غبت أسبوعًا لا يرجع شكله، بل يخفت نوره فقط حتى تعود."],
     ["📝","الاسم بالحروف العربية فقط","يُكتب الاسم في «بياناتي» وعند التسجيل بالحروف العربية فقط، ويظهر تنبيه بجوار الخانة إذا كُتب حرف إنجليزي أو رقم أو رمز."],
@@ -9571,7 +9623,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.11.30-1";
+const APP_VERSION = "2026.12.01-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10362,10 +10414,10 @@ const SLOW_MS = 5000;
 const secs = ms => arDigits((ms/1000).toFixed(1).replace(/\.0$/, ""));
 function speedStats(){
   const wk = Date.now() - 7*864e5, rows = [];
-  for (const d of S.speed || []){ const xs = (d.samples||[]).filter(x => x && x.at > wk && x.ms >= 0 && x.ms < 600000); if (!xs.length) continue;
+  for (const d of S.speed || []){ if (d.name === "ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ") continue; const xs = (d.samples||[]).filter(x => x && x.at > wk && x.ms >= 0 && x.ms < 600000); if (!xs.length) continue;
     const ms = xs.map(x => x.ms).sort((a,b) => a-b);
     rows.push({id:d.id, name:d.name||"", n:xs.length, med:ms[Math.floor(ms.length/2)], last:xs[xs.length-1]}); }
-  const all = rows.flatMap(r => (S.speed.find(d => d.id === r.id).samples||[]).filter(x => x && x.at > wk).map(x => x.ms));
+  const all = rows.flatMap(r => (S.speed.find(d => d.id === r.id && d.name !== "ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ").samples||[]).filter(x => x && x.at > wk).map(x => x.ms));
   const avg = all.length ? all.reduce((a,b) => a+b, 0) / all.length : 0;
   return {rows:rows.sort((a,b) => b.med - a.med), avg, n:all.length};
 }
@@ -11866,7 +11918,7 @@ pfamApi = {
 // how long the app took to show its data on this phone (2026-11-07): the last 10 times, kept for the admin's «سرعة التحميل» card
 speedApi = {
   async save(ms, cached, det){
-    if (!Cloud.me || Store.preview || !Cloud.church()) return;
+    if (!Cloud.me || Cloud.me.gm || Store.preview || !Cloud.church()) return;
     const k = "menrit_speed_"+Cloud.me.uid; let list = [];
     try { list = JSON.parse(localStorage.getItem(k) || "[]"); } catch(e){}
     list = (Array.isArray(list) ? list : []).filter(x => x && x.at > Date.now() - 14*864e5).slice(-9);
