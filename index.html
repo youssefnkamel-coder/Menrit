@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-4dPmr08FoxcCfXpijRQ5WI9aNVw4m2dN97Cj6WA2Vps=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-78Iy7u57RHPuXbsiX0dKqobmxPXgXKFEMuXDhGoJHA0=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-m6CikEyqIIZ8BfV6r/PsBZPPJOXCLK5E4W4ZN0AgCo4=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-yT9/aS5b6ge2eDRNykfzhsmTDjH8IU2z3ktF9lhkIY4=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -516,8 +516,9 @@ body.chat-open .chat-fab{display:none}
 .nbs-ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}
 .nbs-ring b{font-family:var(--f-head);font-size:1.85rem} .nbs-ring small{font-size:.74rem;opacity:.92}
 .nbs-cal-w{flex:1;min-width:0} .nbs-cal-t{font-weight:700;font-size:.9rem}
-.nbs-cal{display:grid;gap:4px;margin-top:4px} .nbs-cal i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.16)}
-.nbs-cal i.on{background:linear-gradient(180deg,#f2d06b,#d4a630);box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.nbs-cal{display:grid;gap:5px;margin-top:4px} .nbs-cal i{aspect-ratio:1;background:rgba(255,255,255,.2);clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+.nbs-cal i.on{background:linear-gradient(160deg,#fff1b8,#f2d06b 35%,#d4a630 70%,#a8741a)}
+.nbs-open{justify-self:start;display:inline-flex;align-items:center;gap:6px}
 .nbs-streak{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(242,208,107,.6);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-top:8px}
 .nbs-streak svg{width:15px;height:15px;fill:none;stroke:#f2d06b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nbs-items{padding:14px 16px 4px;display:grid;gap:11px}
@@ -534,6 +535,7 @@ body.chat-open .chat-fab{display:none}
 .nbs-chip{display:inline-flex;gap:6px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem} .nbs-chip b{font-family:var(--f-head);color:var(--gold-ink)}
 .nbs2 .nb-verse{margin:10px 12px 14px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,var(--surface)),var(--surface));border:1px solid var(--gold-line);font-size:1.05rem;color:var(--ink)}
 .nbs2 .nbs-empty{padding:12px 16px 14px;margin:0}
+@media (min-width:640px){.nb-sum.nbs2{width:100%;max-width:520px;justify-self:center;margin-inline:auto}}
 .nb-verse{margin:0;font-family:var(--f-scripture,inherit);color:var(--ink-2);text-align:center}
 .sto-shrink{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 .sto-all{border-top:1px dashed var(--line);padding-top:8px;margin-bottom:8px}
@@ -8285,7 +8287,8 @@ function memberNotebook(){
   wrap.append(h("p",{class:"small muted"}, "سجّل ممارساتك كل يوم. أب اعترافك بيقدر يشوف النوتة عشان يتابعك."));
   { const fw = (S.inbox || []).find(m => m.type === "nbnote" && m.date === date);
     if (fw) wrap.append(h("div",{class:"card nb-fword", id:"nbFword"}, h("b",null, "🕊️ أبونا شاف نوتتك"), fw.text ? h("p",{style:"margin:4px 0 0"}, "«" + fw.text + "»") : h("p",{style:"margin:4px 0 0"}, "👍 ربنا يقويك، كمّل"))); }
-  { const ms = nbMonthSum(); if (ms) wrap.append(ms); }
+  { const ms = nbMonthSum(false, !!S.draft.nbsOpen); if (ms) wrap.append(ms);
+    else if (S.uid && !Store.preview && (S.notebook || []).length) wrap.append(h("button",{type:"button", class:"btn sm quiet nbs-open", id:"nbsOpen", onclick:()=>{ S.draft.nbsOpen = true; render(); }}, "📊 حصاد الشهر الماضي")); }
   { const lc = lampCard(); if (lc) wrap.append(lc); }
   wrap.append(h("div",{class:"checks"}, NOTE_ITEMS.map(([k,l]) => h("label",{class:"check"},
     h("input",{type:"checkbox", id:"nb_"+k, checked:!!nb.items[k], onchange:e=>{ nb.items[k]=e.target.checked; }}), l))));
@@ -8406,11 +8409,11 @@ function nbRemindRow(){
 // «📊 رحلتك هذا الشهر» (2026-11-11): in the first week of a month, what the last month held
 const NB_VERSES = ["«لاَ نَفْشَلْ فِي عَمَلِ الْخَيْرِ لأَنَّنَا سَنَحْصُدُهُ فِي وَقْتِهِ إِنْ كُنَّا لاَ نَكِلُّ» (غل ٦: ٩)", "«اقْتَرِبُوا إِلَى اللهِ فَيَقْتَرِبَ إِلَيْكُمْ» (يع ٤: ٨)",
   "«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي» (في ٤: ١٣)", "«كُنْ أَمِينًا إِلَى الْمَوْتِ فَسَأُعْطِيكَ إِكْلِيلَ الْحَيَاةِ» (رؤ ٢: ١٠)"];
-function nbMonthSum(home){
+function nbMonthSum(home, force){
   if (!S.uid || Store.preview) return null;
-  const d = new Date(TODAY); if (d.getDate() > 7) return null;
+  const d = new Date(TODAY); if (d.getDate() > 7 && !force) return null;
   const pm = new Date(d.getFullYear(), d.getMonth() - 1, 1), mon = pm.getFullYear() + "-" + P2(pm.getMonth() + 1), key = "menrit_nbsum_" + S.uid + "_" + mon;
-  if (lsGet(key) === "1") return null;
+  if (lsGet(key) === "1" && !force) return null;
   const days = new Date(pm.getFullYear(), pm.getMonth() + 1, 0).getDate(), from = mon + "-01", to = mon + "-" + P2(days);
   let rows = (S.notebook || []).filter(r => (r.date || "") >= from && (r.date || "") <= to);
   const C = S.nbMonths || (S.nbMonths = {}), ck = S.uid + "|" + mon, oldest = (S.notebook || []).length ? S.notebook[S.notebook.length - 1].date : "9999";
@@ -8423,7 +8426,7 @@ function nbMonthSum(home){
   const on = new Set(rows.map(r => +String(r.date).slice(8, 10))); let run = 0, best = 0;
   for (let i = 1; i <= days; i++){ run = on.has(i) ? run + 1 : 0; if (run > best) best = run; }
   const mName = arDigits(pm.toLocaleDateString(timeLoc(), {month:"long"}));
-  const close = h("button",{type:"button", class:"chat-x sm", id:"nbSumX", "aria-label":"إغلاق", onclick:()=>{ lsSet(key, "1"); render(); }}, "✕");
+  const close = h("button",{type:"button", class:"chat-x sm", id:"nbSumX", "aria-label":"إغلاق", onclick:()=>{ lsSet(key, "1"); S.draft.nbsOpen = false; render(); }}, "✕");
   const hero = kids => h("div",{class:"nbs-hero"}, close, h("h3",null, "رحلتك في شهر " + mName), h("div",{class:"nbs-sub"}, "حصاد شهر من الجهاد الروحي"), kids);
   if (!rows.length) return h("div",{class:"card nb-sum nbs2", id:"nbSum"}, hero(null),
     h("p",{class:"nbs-empty"}, "لم تُسجَّل النوتة في الشهر الماضي. هذا شهر جديد، ابدأ اليوم ولو ببند واحد 🌱"), home ? h("div",{style:"padding:0 16px 14px"}, h("button",{class:"btn sm", onclick:()=>{ S.tab = "notebook"; render(); }}, "سجّل نوتة اليوم")) : null);
