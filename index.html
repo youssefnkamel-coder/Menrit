@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-LKv38exCFVdby+Zng07JGk+qDKeS/VBn5c8NakRyTnI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-ynLevXbUfIC49Bgq/H4jbnzfWsG4Xrt17+6QVXn5CSg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-VVU2rEv/5moqIfHFzAkSXWJKa4b9rfhVZCyFvTJTx4g=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-jvLFTffe/EAr2UR/Fv2/jCEdAQgjeKfCQKGaFNYLTQw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1567,10 +1567,19 @@ body.crop-open{overflow:hidden}
 .pht-names li .who{flex:1;min-width:0;display:grid}
 .phs-num{font-size:1.7rem;font-weight:700;letter-spacing:.06em;direction:ltr;text-align:center;color:var(--gold-ink);margin:4px 0 8px}
 .phs-box .row{justify-content:center;flex-wrap:wrap}
-.pht-self{border:1px solid var(--gold,#c9a227);border-radius:12px;padding:8px;margin:8px 0;background:rgba(16,185,129,.05)}
-.pht-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.pht-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;cursor:pointer;font:inherit;text-align:center}
-.pht-tile b{font-size:1.25rem}.pht-tile.on{outline:2px solid #10b981}.pht-tile:disabled{opacity:.55;cursor:default}
+.pht-self{border:1px solid var(--gold-line);border-radius:16px;padding:10px;margin:8px 0;background:var(--surface-2)}
+.pht-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pht-tile{--c:#10b981;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border:1px solid color-mix(in oklab,var(--c) 35%,var(--line));border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in oklab,var(--c) 16%,var(--surface)),var(--surface));color:var(--ink);cursor:pointer;font:inherit;text-align:center;min-width:0;transition:transform .15s,box-shadow .15s}
+.pht-tile.t-selffix{--c:#0891b2}.pht-tile.t-notyet{--c:#f59e0b}
+.pht-tile:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in oklab,var(--c) 25%,transparent)}
+.pht-tile.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.pht-ic{font-size:1.9rem;line-height:1}
+.pht-tile b{font-size:1.6rem;line-height:1.1;color:color-mix(in oklab,var(--c) 75%,var(--ink))}
+.pht-lb{font-weight:700;font-size:.9rem;color:var(--ink)}
+.pht-sub{font-size:.75rem;color:var(--ink-2)}
+.pht-tile:disabled{cursor:default}.pht-tile.zero{filter:saturate(.35);opacity:.8}
+@media (max-width:480px){.pht-ic{font-size:1.5rem}.pht-tile b{font-size:1.3rem}.pht-lb{font-size:.8rem}}
 .phs-in{font-size:1.5rem;text-align:center;letter-spacing:.06em;width:100%;max-width:300px;display:block;margin:6px auto}
 .phs-err{color:#b3261e;text-align:center;min-height:1.2em;margin:4px 0;font-weight:600}
 .phs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:6px 0}
@@ -8890,12 +8899,13 @@ function phtLine(k, x){
 // «كام واحد اتفاعل» (2026-12-03, user): what the confessees did with «تأكيد رقم الموبايل» since the update
 function phtSelfRow(L, key){
   const today = L.self.filter(x => String(x.chk_at || "").slice(0, 10) === TODAY_S).length;
-  const tile = (k, emo, n, label, sub) => h("button",{type:"button", class:"pht-tile" + (key === k ? " on" : ""), "data-k":k, "aria-expanded":String(key === k), disabled:!n,
-    onclick:() => { S.draft.phtOpen = key === k ? null : k; render(); }}, h("b",{class:"num"}, emo + " " + arDigits(n)), h("span",null, label), sub ? h("small",{class:"muted"}, sub) : null);
+  const tile = (k, emo, n, label, sub) => h("button",{type:"button", class:"pht-tile t-" + k + (key === k ? " on" : "") + (n ? "" : " zero"), "data-k":k, "aria-expanded":String(key === k), disabled:!n,
+    onclick:() => { S.draft.phtOpen = key === k ? null : k; render(); }}, h("span",{class:"pht-ic", "aria-hidden":"true"}, emo), h("b",{class:"num"}, arDigits(n)),
+    h("span",{class:"pht-lb"}, label), h("small",{class:"pht-sub"}, sub || "\u00a0"));
   return h("div",{class:"pht-self"}, h("div",{class:"small", style:"font-weight:700"}, "📞 تأكيد الرقم بأنفسهم (منذ التحديث)"),
     h("div",{class:"pht-tiles"},
       tile("self", "✅", L.self.length, "أكّدوا بأنفسهم", today ? "منهم " + arDigits(today) + " اليوم" : ""),
-      tile("selffix", "🛠️", L.selffix.length, "صحّحوا أرقامهم", ""),
+      tile("selffix", "✏️", L.selffix.length, "صحّحوا أرقامهم", ""),
       tile("notyet", "⏳", L.notyet.length, "لم يؤكدوا بعد", "")));
 }
 function phtLists(mode){
