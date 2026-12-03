@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-LAhVDm9DnsanbKIrYOTwq2EkeM6BgsN/6mYqbyvoQpE=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-Z7JLo/+42FdCKnoIgjiVlvmLp//NBQIZ/xgE/G3+QBY=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-LKv38exCFVdby+Zng07JGk+qDKeS/VBn5c8NakRyTnI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-ynLevXbUfIC49Bgq/H4jbnzfWsG4Xrt17+6QVXn5CSg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1565,6 +1565,16 @@ body.crop-open{overflow:hidden}
 .pht-card{display:grid;gap:10px} .pht-names{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .pht-names li>button{width:100%;display:flex;align-items:center;gap:8px;text-align:start;padding:6px 8px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer}
 .pht-names li .who{flex:1;min-width:0;display:grid}
+.phs-num{font-size:1.7rem;font-weight:700;letter-spacing:.06em;direction:ltr;text-align:center;color:var(--gold-ink);margin:4px 0 8px}
+.phs-box .row{justify-content:center;flex-wrap:wrap}
+.pht-self{border:1px solid var(--gold,#c9a227);border-radius:12px;padding:8px;margin:8px 0;background:rgba(16,185,129,.05)}
+.pht-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.pht-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;cursor:pointer;font:inherit;text-align:center}
+.pht-tile b{font-size:1.25rem}.pht-tile.on{outline:2px solid #10b981}.pht-tile:disabled{opacity:.55;cursor:default}
+.phs-in{font-size:1.5rem;text-align:center;letter-spacing:.06em;width:100%;max-width:300px;display:block;margin:6px auto}
+.phs-err{color:#b3261e;text-align:center;min-height:1.2em;margin:4px 0;font-weight:600}
+.phs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:6px 0}
+.phs-two .phs-num{font-size:1.3rem}.phs-old{color:var(--ink,#333)}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -8727,7 +8737,9 @@ function memberMe(){
         if (phoneDigits(v("pPhone2")) !== phoneDigits(data.phone)){ await phoneStop("mismatch", "pPhone2"); return; }
         if (!(await phoneGuard(data.phone, null, "pPhone"))) return; }
       if (!data.joined) data.joined = TODAY_S;
-      try { await patchDoc("members/"+S.uid, S.profile || {}, data); S.draft.meForm = {}; S.draft.myKids = (data.children||[]).map(k => Object.assign({}, k)); S.draft.myKidsFor = S.uid; toast("تم حفظ بياناتك"); if (!S.profile){ S.tab="today"; } if (Store.mode === "cloud" && renameApi) renameApi.refresh(); }
+      const phNew = String(data.phone || "").trim() && phoneDigits(data.phone) !== phoneDigits(p.phone || "");
+      try { await patchDoc("members/"+S.uid, S.profile || {}, data);
+        if (phNew && phoneApi && Store.mode === "cloud" && !Store.preview) phoneApi.selfOk().then(r => { if (S.profile) S.profile.phoneChk = {p:r.phone, by:"بنفسه", at:TODAY_S}; }).catch(() => {}); S.draft.meForm = {}; S.draft.myKids = (data.children||[]).map(k => Object.assign({}, k)); S.draft.myKidsFor = S.uid; toast("تم حفظ بياناتك"); if (!S.profile){ S.tab="today"; } if (Store.mode === "cloud" && renameApi) renameApi.refresh(); }
       catch(e){ toast(/name taken|name too long/.test(String(e && e.message || e)) && typeof cloudMsg === "function" ? cloudMsg(e) : "تعذّر الحفظ. تأكد أن أبونا أضافك إلى البرنامج."); }
     }},"حفظ"))));
   { const pcb = phCodeBox(); if (pcb) wrap.insertBefore(pcb, wrap.children[1] || null); }
@@ -8864,18 +8876,35 @@ function phTrackLoad(force){
     .catch(() => { S.phTrack = {rows:null, fixed:[], at:Date.now(), err:true}; scheduleRender(); });
 }
 const phtDay = v => v ? fmtShort(String(v).length > 10 ? ymd(new Date(v)) : String(v)).split(" · ")[0] : "";
+const PHT_SELF = {self:"أكّدوا أرقامهم بأنفسهم", selffix:"صحّحوا أرقامهم بأنفسهم", notyet:"لم يؤكدوا أرقامهم بعد"};
 function phtLine(k, x){
-  if (k === "checked") return "أكّد " + (x.chk_by === "كود واتساب" ? "بكود واتساب" : x.chk_by ? "بواسطة " + x.chk_by : "") + (x.chk_at ? "، " + phtDay(x.chk_at) : "");
+  if (k === "self") return phtLine("checked", x);
+  if (k === "selffix") return phtLine("fixed", x);
+  if (k === "notyet") return x.state === "problem" ? phWhyText({why:x.why, n:1}) : "لم يؤكد رقمه بعد";
+  if (k === "checked") return "أكّد " + (x.chk_by === "بنفسه" ? "بنفسه" : x.chk_by === "كود واتساب" ? "بكود واتساب" : x.chk_by ? "بواسطة " + x.chk_by : "") + (x.chk_at ? "، " + phtDay(x.chk_at) : "");
   if (k === "sent") return "أُرسل الكود " + phtDay(x.sent) + (x.expired ? " · انتهت صلاحية الكود" : "") + (x.tries ? "، " + arDigits(x.tries) + " محاولة خاطئة" : "");
   if (k === "problem") return phWhyText({why:x.why, n:1});
   if (k === "fixed") return "من " + phIso(x.old || "—") + " إلى " + phIso(x.new) + "، " + (x.by === "بنفسه" ? "صحّحه بنفسه" : "صحّحه " + (x.by || "")) + "، " + phtDay(x.at);
   return "";
+}
+// «كام واحد اتفاعل» (2026-12-03, user): what the confessees did with «تأكيد رقم الموبايل» since the update
+function phtSelfRow(L, key){
+  const today = L.self.filter(x => String(x.chk_at || "").slice(0, 10) === TODAY_S).length;
+  const tile = (k, emo, n, label, sub) => h("button",{type:"button", class:"pht-tile" + (key === k ? " on" : ""), "data-k":k, "aria-expanded":String(key === k), disabled:!n,
+    onclick:() => { S.draft.phtOpen = key === k ? null : k; render(); }}, h("b",{class:"num"}, emo + " " + arDigits(n)), h("span",null, label), sub ? h("small",{class:"muted"}, sub) : null);
+  return h("div",{class:"pht-self"}, h("div",{class:"small", style:"font-weight:700"}, "📞 تأكيد الرقم بأنفسهم (منذ التحديث)"),
+    h("div",{class:"pht-tiles"},
+      tile("self", "✅", L.self.length, "أكّدوا بأنفسهم", today ? "منهم " + arDigits(today) + " اليوم" : ""),
+      tile("selffix", "🛠️", L.selffix.length, "صحّحوا أرقامهم", ""),
+      tile("notyet", "⏳", L.notyet.length, "لم يؤكدوا بعد", "")));
 }
 function phtLists(mode){
   const T = S.phTrack, fid = mode === "admin" ? (S.draft.stF || "") : "";
   const inF = x => !fid || (fid === "none" ? !x.father : x.father === fid);
   const rows = T.rows.filter(inF), L = {fixed:(T.fixed || []).filter(inF)};
   for (const [k] of PHT) if (k !== "fixed") L[k] = rows.filter(x => x.state === k);
+  L.self = L.checked.filter(x => x.chk_by === "بنفسه"); L.selffix = L.fixed.filter(x => x.by === "بنفسه");
+  L.notyet = rows.filter(x => x.state !== "checked");
   return {rows, L};
 }
 function phTrackCard(mode, open){
@@ -8891,10 +8920,10 @@ function phTrackCard(mode, open){
       h("span",{class:"st-l", title:label}, emo + " " + short), h("span",{class:"st-track"}, h("i",{style:"width:" + Math.max(n ? 3 : 0, k === "fixed" ? (n ? 100 : 0) : stPct(n, N)) + "%;background:" + color})),
       h("b",{class:"num"}, arDigits(n)), h("small",{class:"muted num"}, k === "fixed" ? "" : arDigits(stPct(n, N)) + "٪"))); }));
   const list = key && L[key] && L[key].length ? h("div",{class:"pht-open", id:"phtOpen"},
-    h("h4",{style:"margin:4px 0 0"}, (PHT.find(x => x[0] === key) || [])[2] + ": " + arDigits(L[key].length)),
+    h("h4",{style:"margin:4px 0 0"}, (PHT_SELF[key] || (PHT.find(x => x[0] === key) || [])[2]) + ": " + arDigits(L[key].length)),
     h("ul",{class:"pht-names", "data-k":key}, L[key].map(x => h("li",null, h("button",{type:"button", "data-id":x.uid, onclick:() => open(x.uid)},
       h("div",{class:"who"}, h("strong",null, x.name), h("small",{class:"muted"}, phtLine(key, x)),
-        h("small",{class:"muted"}, x.phone && key !== "fixed" ? h("bdi",{dir:"ltr"}, x.phone) : null, mode === "admin" && x.fname ? " · أب الاعتراف: " + x.fname : "")))))),
+        h("small",{class:"muted"}, x.phone && key !== "fixed" && key !== "selffix" ? h("bdi",{dir:"ltr"}, x.phone) : null, mode === "admin" && x.fname ? " · أب الاعتراف: " + x.fname : "")))))),
     ["sent","none"].includes(key) ? h("div",{class:"row"}, h("button",{type:"button", class:"btn sm", id:"phtSend", onclick:() => {
         S.draft.phAll = true; S.phAll = key === "sent" ? {rows:null, done:{}, skip:{}, cur:null, resend:true} : null;
         if (mode === "admin"){ S.tab = "apeople"; render(); setTimeout(() => { const c = document.getElementById("phAll"); if (c) c.scrollIntoView({block:"start"}); }, 80); }
@@ -8902,7 +8931,7 @@ function phTrackCard(mode, open){
       key === "sent" ? "🔐 إعادة إرسال الكود لهم" : "🔐 إرسال الكود لهم")) : null) : null;
   return h("div",{class:"card pht-card", id:"phTrack"}, head,
     h("p",{class:"small muted", style:"margin:0"}, arDigits(N) + " معترف" + (mode === "admin" && S.draft.stF ? " (حسب أب الاعتراف المختار)" : "") + ". اضغط على أي سطر لعرض الأسماء، وعلى الاسم لفتح بياناته."),
-    bars, list,
+    phtSelfRow(L, key), bars, list,
     h("small",{class:"muted"}, "تُسجَّل التصحيحات بدءًا من ٣ ديسمبر ٢٠٢٦."));
 }
 async function phTrackExcel(mode){
@@ -9236,8 +9265,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-03c", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-03d", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["📞","كل شخص يؤكد رقمه بنفسه","عند فتح البرنامج يُطلب من كل معترف أن يكتب رقم موبايله (دون أن يرى الرقم المسجَّل). إذا طابق المسجَّل يتأكد مباشرة، وإذا اختلف يُعرض الرقمان ويُسأل أيهما الصحيح، ويُحفظ الرقم الصحيح. ولا يمكنه استخدام البرنامج قبل أن يجيب. وفي «📊 متابعة أرقام الموبايل» ثلاثة مربعات توضح عدد من أكّدوا أرقامهم بأنفسهم (ومنهم اليوم)، ومن صحّحوا أرقامهم، ومن لم يؤكدوا بعد، واضغط على أي مربع لعرض الأسماء. تظهر النتيجة في «الإحصائيات» ← «📊 متابعة أرقام الموبايل»: من أكّد بنفسه، ومن صحّح رقمه، ومن لم يؤكد بعد. ولا حاجة لإرسال أكواد."],
     ["📊","متابعة أرقام الموبايل","في «الإحصائيات» كارت جديد «📊 متابعة أرقام الموبايل» يوضح: من أكّد رقمه (ومتى وكيف)، ومن أُرسل إليه الكود ولم يؤكد بعد، ومن لم يُرسل إليه كود، ومن رقمه به مشكلة، ومن كانت به مشكلة وتم تصحيحها ومن صحّحها. اضغط على أي سطر لعرض الأسماء، ويمكن تنزيل القائمة كاملة في ملف Excel."],
     ["🔐","إرسال كود التأكيد للكل","في «الحسابات» زر «🔐 إرسال كود التأكيد للكل» يعرض كل من رقمه غير مؤكَّد. اضغط «💬 إرسال الكود» فيفتح واتساب والرسالة مكتوبة بالكود، اضغط إرسال ثم ارجع إلى البرنامج فيكون الشخص التالي جاهزًا. يتأكد رقم كل شخص عندما يكتب الكود في «بياناتي»."],
     ["📵","أرقام الموبايل الخاطئة","في «الحسابات» زر جديد «📵 أرقام تحتاج مراجعة» يعرض من رقمه غير صحيح، أو يبدو غير حقيقي، أو مسجَّل لأكثر من شخص، مع السبب. افتح كارت الشخص واضغط «✏️ تعديل البيانات» لتصحيح الرقم، أو «🔐 إرسال كود تأكيد» فيصله كود على واتساب يكتبه في «بياناتي» فيتأكد رقمه تلقائيًا، أو «✅ تم التأكد من الرقم» إذا تواصلت معه وكان صحيحًا. وعند التسجيل أو تغيير الرقم يُكتب الرقم مرتين، ولا تُقبل الأرقام غير الحقيقية، وإذا حفظ شخص رقمًا مسجَّلًا لغيره تصلك رسالة تلقائية في «🛟 الدعم الفني»."],
@@ -9321,6 +9351,7 @@ const NEWS = {id:"2026-12-03c", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["📞","تأكيد رقم الموبايل","عند فتح البرنامج يظهر رقم موبايلك المسجَّل. إذا كان صحيحًا اضغط «نعم، هذا رقمي»، وإذا كان خطأً اضغط «تعديل الرقم» واكتب الرقم الصحيح مرتين ثم «حفظ»."],
     ["📵","تأكيد رقم الموبايل","عند تغيير رقم الموبايل في «بياناتي» يُطلب كتابته مرة ثانية للتأكد من عدم وجود خطأ. وإذا أرسل إليك أب الاعتراف أو الأدمن كود تأكيد على واتساب، اكتبه في «بياناتي» في خانة «كود تأكيد رقم الموبايل»."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🕯️","مصباحك عند فتح البرنامج","عند أول فتح للبرنامج في اليوم، وإذا كانت نوتة اليوم فارغة، يظهر مصباحك في وسط الشاشة مع زر «✍️ سجّل نوتة اليوم» لتسجيلها مباشرة."],
@@ -9389,6 +9420,60 @@ function lampDayCheck(){
       h("button",{class:"btn lampday-go", id:"lampDayGo", onclick:go}, "✍️ سجّل نوتة اليوم"),
       h("button",{class:"btn quiet sm", id:"lampDayLater", onclick:() => box.remove()}, "لاحقًا"),
       h("p",{class:"lamp-verse small"}, "«لِتَكُنْ أَحْقَاؤُكُمْ مُمَنْطَقَةً وَسُرُجُكُمْ مُوقَدَةً» (لو ١٢: ٣٥)")));
+  document.body.append(box);
+}
+// «تأكيد رقم الموبايل» (2026-12-03, user chose «كل واحد يأكّد بنفسه», then «مفيش لاحقًا» and «يكتب رقمه الأول، لو مختلف يسأله»):
+// a confessee whose number is not confirmed types his number when he opens the app (the saved number is not shown).
+// The same number → confirmed. Another number → both are shown and he picks the right one (a new one is saved, then confirmed).
+// No «لاحقًا» and no Escape: it comes back on every screen except «بياناتي» until the number is confirmed.
+function phSelfCheck(){
+  if (Store.mode !== "cloud" || Store.preview || !phoneApi || !S.uid || S.role !== "member" || !S.profileLoaded || !S.profile || S.tab === "me") return;
+  if (!(accRole() === "user" || (["admin","supervisor"].includes(accRole()) && S.account && S.account.father))) return;
+  if ($("#phSelf") || $("#newsBox") || $("#renameBox") || $("#lampDay") || document.querySelector(".news-wrap")) return;
+  const p = S.profile; if (phoneChecked(p) || S.phSelfOff) return;
+  const pp = /^[A-Z0-9]{6,20}$/.test(String(p.passport || ""));
+  const valid = x => (phoneOk(x) || (pp && /^\d{8,15}$/.test(x))) && !phoneFake(x);
+  const old = phoneDigits(p.phone || ""), oldGood = valid(old);
+  const box = h("div",{class:"news-wrap phs-wrap", id:"phSelf", role:"alertdialog", "aria-modal":"true", "aria-label":"تأكيد رقم الموبايل"});
+  const card = h("div",{class:"news-box phs-box"}); box.append(card);
+  const done = () => { p.phoneChk = {p:phoneDigits(p.phone || ""), by:"بنفسه", at:TODAY_S}; box.remove(); toast("✅ شكرًا لك، تم تأكيد رقم موبايلك"); render(); };
+  const fail = x => { S.phSelfOff = true; box.remove(); phoneFail(cloudMsg(x)); };   // not again until the app is opened again
+  const busy = on => card.querySelectorAll("button,input").forEach(el => { el.disabled = on; });
+  const confirmOld = async () => { busy(true); try { await phoneApi.selfOk(); done(); } catch(x){ fail(x); } };
+  const saveNew = async ph => {
+    busy(true); box.style.display = "none";
+    const go = await phoneGuard(ph, null, null); box.style.display = "";
+    if (!go){ busy(false); step1(ph); return; }
+    try { await patchDoc("members/" + S.uid, {phone:p.phone || ""}, {phone:ph}); p.phone = ph; await phoneApi.selfOk(); done(); }
+    catch(x){ fail(x); } };
+  const step1 = val => {
+    const err = h("p",{class:"phs-err", id:"phSelfErr", role:"alert"});
+    const inpEl = h("input",{id:"phSelfIn", type:"tel", inputmode:"numeric", dir:"ltr", maxlength:"20", autocomplete:"tel", class:"phs-in", placeholder:"01xxxxxxxxx", value:val || ""});
+    const go = () => { const ph = phoneDigits(inpEl.value);
+      if (!ph){ err.textContent = "يُرجى كتابة رقم الموبايل."; inpEl.focus(); return; }
+      if (phoneFake(ph)){ err.textContent = "الرقم المكتوب يبدو رقمًا غير حقيقي. يُرجى كتابة رقم موبايلك الصحيح."; inpEl.focus(); return; }
+      if (!valid(ph)){ err.textContent = "رقم الموبايل يجب أن يتكون من ١١ رقمًا ويبدأ بـ 010 أو 011 أو 012 أو 015."; inpEl.focus(); return; }
+      if (ph === old) confirmOld(); else step2(ph); };
+    inpEl.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); go(); } });
+    inpEl.addEventListener("input", () => { err.textContent = ""; });
+    card.replaceChildren(h("div",{class:"sc-msg-ic", "aria-hidden":"true"}, "📞"), h("h2",null, "تأكيد رقم الموبايل"),
+      h("p",null, "يُرجى كتابة رقم موبايلك الشخصي، ليتمكن أب الاعتراف والكنيسة من التواصل معك."),
+      inpEl, err, h("div",{class:"row"}, h("button",{type:"button", class:"btn", id:"phSelfGo", onclick:go}, "✅ تأكيد")));
+    setTimeout(() => inpEl.focus(), 60); };
+  const step2 = ph => {
+    const back = h("button",{type:"button", class:"btn quiet", id:"phSelfBack", onclick:() => step1("")}, "✏️ إعادة كتابة الرقم");
+    if (!old) card.replaceChildren(h("div",{class:"sc-msg-ic", "aria-hidden":"true"}, "📞"), h("h2",null, "هل هذا رقم موبايلك؟"),
+      h("div",{class:"phs-num"}, ph), h("p",null, "سيتم حفظ هذا الرقم في بياناتك."),
+      h("div",{class:"row"}, h("button",{type:"button", class:"btn", id:"phSelfNew", onclick:() => saveNew(ph)}, "✅ نعم، احفظ هذا الرقم"), back));
+    else card.replaceChildren(h("div",{class:"sc-msg-ic", "aria-hidden":"true"}, "⚠️"), h("h2",null, "الرقم مختلف عن الرقم المسجَّل"),
+      h("p",null, "الرقم الذي كتبته يختلف عن رقم الموبايل المسجَّل في بياناتك. أيّ الرقمين هو رقمك الصحيح؟"),
+      h("div",{class:"phs-two"},
+        h("div",null, h("div",{class:"small muted"}, "الرقم الذي كتبته"), h("div",{class:"phs-num"}, ph)),
+        h("div",null, h("div",{class:"small muted"}, "الرقم المسجَّل"), h("div",{class:"phs-num phs-old"}, old))),
+      h("div",{class:"row"}, h("button",{type:"button", class:"btn", id:"phSelfNew", onclick:() => saveNew(ph)}, "الرقم الذي كتبته هو الصحيح"),
+        oldGood ? h("button",{type:"button", class:"btn ghost", id:"phSelfOld", onclick:confirmOld}, "الرقم المسجَّل هو الصحيح") : null),
+      h("div",{class:"row"}, back)); };
+  step1("");
   document.body.append(box);
 }
 // the sign-in name follows the name (2026-11-10, user): a big notice the first time he opens the app, until he confirms he read it
@@ -9738,7 +9823,7 @@ function render(){
     if (el.type !== "file") keep.push([el.id, el.type === "checkbox" || el.type === "radio" ? {c:el.checked} : {v:el.value}]);
   render.scope = scope;
   app.replaceChildren(view);
-  if (!renameCheck()){ newsCheck(); lampDayCheck(); }
+  if (!renameCheck()){ newsCheck(); phSelfCheck(); lampDayCheck(); }
   for (const [id, k] of keep){ const el = document.getElementById(id); if (!el || !app.contains(el)) continue;
     if ("c" in k) el.checked = k.c; else el.value = k.v; el.dataset.dirty = "1"; }
 }
@@ -9887,7 +9972,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.03-3";
+const APP_VERSION = "2026.12.03-4";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -12093,7 +12178,7 @@ nbWhoApi = { list: () => Cloud.rpc("nb_who") };
 phoneApi = { review: () => Cloud.rpc("phone_review"), verify: (uid, on) => Cloud.rpc("phone_verify", {p_uid:uid, p_on:on !== false}),
   taken: (ph, uid) => Cloud.rpc("phone_taken", uid ? {p_phone:ph, p_uid:uid} : {p_phone:ph}),
   codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}),
-  unconfirmed: () => Cloud.rpc("phone_unconfirmed"), track: () => Cloud.rpc("phone_track") };
+  unconfirmed: () => Cloud.rpc("phone_unconfirmed"), track: () => Cloud.rpc("phone_track"), selfOk: () => Cloud.rpc("phone_self_ok") };
 nbTodayApi = { list: d => Cloud.rpc("nb_today", {p_date:d}) };
 medApi = { status: () => Cloud.rpc("med_status"), wa: () => Cloud.rpc("med_wa_mark"), remind: t => Cloud.rpc("med_remind_set", {p_t:t}) };
 reqSumApi = { get: (from, to) => Cloud.rpc("req_summary", {p_from:from, p_to:to}) };
