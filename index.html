@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-T04JthiKCis4+EWI+mByIu3hm5el+2KhyXGv93N5pGg=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-t5tIEDWm3C/GWgt0jO5I0d4Us6NpQGyUXZ7QwVJdbxg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-fRXZ3bPRLPLF152Vvj4Kd6RC79SBbOpvm3RXAkNhgYc=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-v1XnBT5iaGDM8V14UrzSV0eEqdd2CYYUZuPoocwk+EM=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1555,6 +1555,13 @@ body.crop-open{overflow:hidden}
 .ph-why,.acc-ph{color:var(--bad)} .ph-okline{color:var(--ok,#059669)}
 .ph-code-box{display:grid;gap:8px;border-color:var(--gold)!important} .ph-code-box input{max-width:200px;letter-spacing:.3em;text-align:center}
 .ph-code-big{font-size:1.8rem;font-weight:700;letter-spacing:.35em;text-align:center;direction:ltr;color:var(--gold-ink)}
+.pha-card{display:grid;gap:10px;border-color:var(--gold)!important}
+.pha-cur{position:sticky;bottom:10px;z-index:3;display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--surface);border:2px solid var(--gold);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.pha-cur .btn.wa{justify-self:stretch;text-align:center}
+.pha-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:none}
+.pha-list li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.pha-list li .who{flex:1;min-width:0;display:grid} .pha-list li.done{opacity:.6} .pha-list li.now{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.pha-st{font-size:.8rem;white-space:nowrap}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -5837,7 +5844,9 @@ function priestRequests(all){
     k==="confession"
       ? h("button",{class:"btn sm ghost up-done", onclick:async()=>{ if (!isPast(when)) return void apptDoneAsk(p, k, when); const d = doneDay(when); await editDoc(PP()+"/"+p.id, cur => Object.assign(cur, {lastConfession:maxD(cur.lastConfession, d), nextConfession:"", nextConfessionMins:undefined, confessions:[...new Set([...(cur.confessions||[]), d])].sort()})); S.reqSum = null; toast("تم تسجيل الاعتراف"+(d !== TODAY_S ? " بتاريخ "+fmtShort(d) : "")); }},"اعترف")
       : h("button",{class:"btn sm ghost up-done", onclick:async()=>{ if (!isPast(when)) return void apptDoneAsk(p, k, when); const d = doneDay(when); await editDoc(PP()+"/"+p.id, cur => { const vs = [...(cur.visits||[]), {date:d, type:"زيارة منزلية", note:""}]; return Object.assign(cur, {lastVisit:maxD(cur.lastVisit, d), nextVisit:"", nextVisitMins:undefined, visits:vs}); }); S.reqSum = null; toast("تم تسجيل الافتقاد"+(d !== TODAY_S ? " بتاريخ "+fmtShort(d) : "")); }},"تم الافتقاد"))))));
-  if (accRole() === "priest"){ const pr = phoneRevCard(id => { selectPerson(id); render(); window.scrollTo({top:0}); }); if (pr) wrap.append(pr); }
+  if (accRole() === "priest"){ const pr = phoneRevCard(id => { selectPerson(id); render(); window.scrollTo({top:0}); }); if (pr) wrap.append(pr);
+    const pa = phAllCard(); wrap.append(pa || h("div",{class:"card pha-card"}, h("h3",{style:"margin:0"}, "🔐 تأكيد أرقام موبايل أبنائك"),
+      h("p",{class:"small muted", style:"margin:0"}, "أرسل لكل ابن كود تأكيد على واتساب، فيكتبه في «بياناتي» ويتأكد رقمه تلقائيًا."), h("div",{class:"row"}, phAllOpenBtn()))); }
   if (accRole() === "priest") wrap.append(nbWhoCard("father", id => { selectPerson(id); render(); window.scrollTo({top:0}); }));
   return wrap;
 }
@@ -8783,16 +8792,71 @@ function phVerifyBtn(r, name){
     catch(x){ b.disabled = false; phoneFail(cloudMsg(x)); } }}, "✅ تم التأكد من الرقم");
 }
 // «🔐 إرسال كود تأكيد» (user chose «الأدمن يبعت الكود»): a one-time code to the person's WhatsApp; he types it in «بياناتي»
+const phCodeText = (name, code) => "سلام ونعمة يا " + String(name || "").split(" ")[0] + "،\nكود تأكيد رقم موبايلك في برنامج ⲙⲉⲛⲣⲓⲧ هو: " + code
+  + "\nافتح البرنامج، ثم «بياناتي»، واكتب الكود في خانة «كود تأكيد رقم الموبايل». الكود صالح لمدة ٤٨ ساعة.";
+// «🔐 إرسال الكود للكل» (2026-12-03, user: «عاوز أبعت الكود لكل الناس»): WhatsApp lets no program send by itself, so the list goes one
+// by one: the next person's code is always ready, one tap opens WhatsApp with the message written, and the next one is made at once.
+// The admin: the whole church; a father: his own confessees. Whoever already has a code waiting (48 hours) is left out unless asked.
+function phAllOpenBtn(){
+  if (!phoneApi || Store.preview || !["admin","priest"].includes(accRole())) return null;
+  return h("button",{type:"button", class:"chip-btn pha-open", id:"phAllBtn", "aria-pressed":S.draft.phAll ? "true" : "false",
+    onclick:()=>{ S.draft.phAll = !S.draft.phAll; if (!S.draft.phAll) S.phAll = null; render(); if (S.draft.phAll) setTimeout(() => { const c = document.getElementById("phAll"); if (c) c.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); }},
+    "🔐 إرسال كود التأكيد للكل");
+}
+async function phAllPrep(){
+  const A = S.phAll; if (!A || !A.rows || A.busy || A.cur || A.err) return;
+  const r = A.rows.find(x => !A.done[x.uid] && !A.skip[x.uid] && (A.resend || !x.sent));
+  if (!r) return;
+  A.busy = true;
+  try { const c = await phoneApi.codeNew(r.uid); if (S.phAll === A) A.cur = {uid:r.uid, name:r.name, phone:c.phone, code:c.code}; }
+  catch(e){ A.err = cloudMsg(e); }
+  A.busy = false; scheduleRender();
+}
+function phAllCard(){
+  if (!S.draft.phAll || !phoneApi || Store.preview || !["admin","priest"].includes(accRole())) return null;
+  const A = S.phAll || (S.phAll = {rows:null, done:{}, skip:{}, cur:null});
+  if (!A.rows && !A.loading){ A.loading = true;
+    phoneApi.unconfirmed().then(r => { A.rows = r || []; A.loading = false; scheduleRender(); phAllPrep(); })
+      .catch(e => { A.loading = false; A.rows = []; A.err = cloudMsg(e); scheduleRender(); }); }
+  const head = h("div",{class:"row between", style:"align-items:center"}, h("h3",{style:"margin:0"}, "🔐 إرسال كود التأكيد للكل"),
+    h("button",{type:"button", class:"chat-x sm", id:"phAllX", "aria-label":"إغلاق", onclick:()=>{ S.draft.phAll = false; S.phAll = null; render(); }},"✕"));
+  if (!A.rows) return h("div",{class:"card pha-card", id:"phAll"}, head, h("p",{class:"small muted"}, "جارٍ التحميل…"));
+  const rows = A.rows, inQ = x => A.resend || !x.sent, sentBefore = rows.filter(x => x.sent && !A.done[x.uid]).length;
+  const todo = rows.filter(x => inQ(x) && !A.done[x.uid] && !A.skip[x.uid]), doneN = rows.filter(x => A.done[x.uid]).length, all = rows.filter(inQ).length;
+  if (!A.cur && !A.busy && !A.err && todo.length) setTimeout(phAllPrep);
+  const send = () => { const c = A.cur; if (!c) return; A.done[c.uid] = true; A.cur = null; setTimeout(() => { phAllPrep(); render(); }, 250); };
+  const cur = A.err ? h("div",{class:"pha-cur", id:"phAllCur"}, h("p",{class:"small acc-ph", style:"margin:0"}, "⚠️ " + A.err),
+      h("button",{type:"button", class:"btn sm", onclick:()=>{ A.err = null; phAllPrep(); render(); }}, "إعادة المحاولة"))
+    : A.cur ? h("div",{class:"pha-cur", id:"phAllCur"},
+      h("div",{class:"row between", style:"align-items:center"}, h("strong",null, A.cur.name), h("span",{class:"small muted num"}, arDigits(doneN + 1) + " من " + arDigits(all))),
+      h("span",{class:"small muted", dir:"ltr"}, A.cur.phone),
+      h("a",{class:"btn wa", id:"phAllSend", href:waLink(A.cur.phone, phCodeText(A.cur.name, A.cur.code)), target:"_blank", rel:"noopener", onclick:send}, "💬 إرسال الكود إلى " + A.cur.name.split(" ")[0] + " على واتساب"),
+      h("button",{type:"button", class:"btn sm quiet", id:"phAllSkip", onclick:()=>{ A.skip[A.cur.uid] = true; A.cur = null; phAllPrep(); render(); }}, "تخطي هذا الشخص"))
+    : todo.length ? h("div",{class:"pha-cur", id:"phAllCur"}, h("p",{class:"small muted", style:"margin:0"}, "جارٍ تجهيز الكود…"))
+    : h("div",{class:"pha-cur", id:"phAllCur"}, h("strong",null, rows.length ? "✅ تم الانتهاء من القائمة" : "✅ جميع الأرقام مؤكَّدة"),
+        h("p",{class:"small muted", style:"margin:0"}, rows.length ? "أُرسل الكود إلى " + arDigits(doneN) + " شخص. يتأكد رقم كل شخص عندما يكتب الكود في «بياناتي»." : "لا يوجد أحد رقمه غير مؤكَّد."));
+  const st = x => A.done[x.uid] ? ["done", "✅ أُرسل"] : A.cur && A.cur.uid === x.uid ? ["now", "الآن"] : A.skip[x.uid] ? ["done", "تم التخطي"]
+    : !inQ(x) ? ["done", "⏳ أُرسل من قبل"] : ["", ""];
+  return h("div",{class:"card pha-card", id:"phAll"}, head,
+    h("p",{class:"small muted", style:"margin:0"}, "واتساب لا يسمح لأي برنامج بالإرسال تلقائيًا، لذلك يتم الإرسال لكل شخص على حدة: اضغط «💬 إرسال الكود» فيفتح واتساب والرسالة مكتوبة، اضغط إرسال ثم ارجع إلى البرنامج، فيكون الشخص التالي جاهزًا."),
+    h("div",{class:"st-bar static"}, h("span",{class:"st-l"}, "أُرسل إلى " + arDigits(doneN) + " من " + arDigits(all)),
+      h("span",{class:"st-track"}, h("i",{style:"width:" + (all ? Math.round(doneN * 100 / all) : 100) + "%;background:#10b981"})), h("b",{class:"num"}, arDigits(all ? Math.round(doneN * 100 / all) : 100) + "٪")),
+    sentBefore && !A.resend ? h("div",{class:"row"}, h("button",{type:"button", class:"chip-btn", id:"phAllResend", onclick:()=>{ A.resend = true; phAllPrep(); render(); }},
+      "🔄 إعادة الإرسال إلى " + arDigits(sentBefore) + " أُرسل إليهم كود من قبل ولم يؤكدوا بعد")) : null,
+    cur,
+    rows.length ? h("ul",{class:"pha-list"}, rows.map(x => { const [c, t] = st(x);
+      return h("li",{class:c, "data-id":x.uid}, h("div",{class:"who"}, h("strong",null, x.name),
+          h("small",{class:"muted"}, h("bdi",{dir:"ltr"}, x.phone), accRole() === "admin" && x.father ? " · أب الاعتراف: " + x.father : "")),
+        h("span",{class:"pha-st"}, t)); })) : null);
+}
 function phCodeBtn(uid, name, ph){
   if (!phoneApi || Store.preview || !uid || !phDialable(phoneDigits(ph))) return null;
   return h("button",{type:"button", class:"btn sm ghost ph-code", onclick:async e => { e.stopPropagation(); const b = e.currentTarget; b.disabled = true;
     let r; try { r = await phoneApi.codeNew(uid); } catch(x){ b.disabled = false; phoneFail(cloudMsg(x)); return; }
     b.disabled = false;
-    const first = String(r.name || name || "").split(" ")[0];
-    const txt = "سلام ونعمة يا " + first + "،\nكود تأكيد رقم موبايلك في برنامج ⲙⲉⲛⲣⲓⲧ هو: " + r.code
-      + "\nافتح البرنامج، ثم «بياناتي»، واكتب الكود في خانة «كود تأكيد رقم الموبايل». الكود صالح لمدة ٤٨ ساعة.";
+    const txt = phCodeText(r.name || name, r.code);
     schedMsg({title:"كود تأكيد رقم " + (r.name || name), info:true, icon:"🔐",
-      nodes:[h("div",{class:"ph-code-big"}, r.code), h("p",{class:"small muted"}, "سيُرسَل الكود على واتساب إلى الرقم ⁦" + r.phone + "⁩. عندما يكتبه صاحب الحساب في «بياناتي» يتم تأكيد رقمه تلقائيًا، وتصلك رسالة بذلك في «🛟 الدعم الفني»."),
+      nodes:[h("div",{class:"ph-code-big"}, r.code), h("p",{class:"small muted"}, "سيُرسَل الكود على واتساب إلى الرقم ⁦" + r.phone + "⁩. عندما يكتبه صاحب الحساب في «بياناتي» يتم تأكيد رقمه تلقائيًا، ويظهر في كارته «✅ رقم الموبايل مؤكَّد»."),
         h("a",{class:"btn wa", href:waLink(r.phone, txt), target:"_blank", rel:"noopener"}, "💬 إرسال الكود على واتساب")],
       buttons:[["ok","إغلاق","quiet"]]});
   }}, "🔐 إرسال كود تأكيد");
@@ -9104,8 +9168,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-03a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-03b", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["🔐","إرسال كود التأكيد للكل","في «الحسابات» زر «🔐 إرسال كود التأكيد للكل» يعرض كل من رقمه غير مؤكَّد. اضغط «💬 إرسال الكود» فيفتح واتساب والرسالة مكتوبة بالكود، اضغط إرسال ثم ارجع إلى البرنامج فيكون الشخص التالي جاهزًا. يتأكد رقم كل شخص عندما يكتب الكود في «بياناتي»."],
     ["📵","أرقام الموبايل الخاطئة","في «الحسابات» زر جديد «📵 أرقام تحتاج مراجعة» يعرض من رقمه غير صحيح، أو يبدو غير حقيقي، أو مسجَّل لأكثر من شخص، مع السبب. افتح كارت الشخص واضغط «✏️ تعديل البيانات» لتصحيح الرقم، أو «🔐 إرسال كود تأكيد» فيصله كود على واتساب يكتبه في «بياناتي» فيتأكد رقمه تلقائيًا، أو «✅ تم التأكد من الرقم» إذا تواصلت معه وكان صحيحًا. وعند التسجيل أو تغيير الرقم يُكتب الرقم مرتين، ولا تُقبل الأرقام غير الحقيقية، وإذا حفظ شخص رقمًا مسجَّلًا لغيره تصلك رسالة تلقائية في «🛟 الدعم الفني»."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🛡️","شاشة مشرف تجريبية","بجوار «👀 شاشة أب تجريبية» في أعلى شاشة الأدمن زر جديد «🛡️ شاشة مشرف تجريبية». يفتح شاشة المشرف كما يراها هو تمامًا، ببيانات وهمية: حسابات، وحسابات في انتظار الموافقة، وطلبات كلمة سر، وسجل نشاط. يمكن تجربة كل الأزرار فيها، ولا يُحفظ منها شيء. للعودة اضغط «🛠️ رجوع لشاشة الأدمن»."],
@@ -9149,6 +9214,7 @@ const NEWS = {id:"2026-12-03a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🔐","تأكيد أرقام أبنائك","في «الطلبات» كارت «🔐 تأكيد أرقام موبايل أبنائك»: يرسل لكل ابن كود تأكيد على واتساب واحدًا بعد الآخر، فيكتبه في «بياناتي» ويتأكد رقمه."],
     ["📵","أرقام موبايل تحتاج مراجعة","في «الطلبات» يظهر كارت بأبنائك الذين رقم موبايلهم غير صحيح أو مكرر، مع أزرار الاتصال وواتساب و«✏️ تعديل» و«🔐 إرسال كود تأكيد» و«✅ تم التأكد من الرقم». ولا يظهر الكارت إذا كانت كل الأرقام سليمة."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["💬","إرسال التأمل عبر واتساب لكل الأبناء","عند اختيار عدد كبير من الأبناء تظهر الأسماء كلها في الصفحة وتنزل بها كالمعتاد. وبعد الإرسال لكل شخص والرجوع إلى البرنامج تنتقل الصفحة تلقائيًا إلى الاسم التالي، ويبقى في الأعلى شريط «التالي» فيه اسمه وزر «💬 إرسال» حتى تُكمل الإرسال للجميع بسهولة."],
@@ -9752,7 +9818,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.03-1";
+const APP_VERSION = "2026.12.03-2";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10837,11 +10903,13 @@ function adminView(all, part){
         h("button",{type:"button", role:"tab", class:"chip-btn acc-tab", "aria-selected":grp === k ? "true" : "false", "aria-pressed":grp === k ? "true" : "false", "data-group":k, onclick:()=>{ S.draft.accGroup = k; render(); }}, l+" · "+arDigits(n))),
       cloudAdm && !S.membersReady ? h("span",{class:"chip-btn acc-miss-wait", id:"accMissWait"},"⏳ جارٍ تحميل البيانات…") : null,
       missN ? h("button",{type:"button", class:"chip-btn acc-miss-btn", "aria-pressed":onlyMiss ? "true" : "false", onclick:()=>{ S.draft.accMiss = !onlyMiss; render(); }},"📝 بياناته ناقصة · "+arDigits(missN)) : null,
+      cloudAdm ? phAllOpenBtn() : null,
       phN ? h("button",{type:"button", class:"chip-btn acc-ph-btn", id:"accPhBtn", "aria-pressed":onlyPh ? "true" : "false", onclick:()=>{ S.draft.accPh = !onlyPh; render(); }},"📵 أرقام تحتاج مراجعة · "+arDigits(phN)) : null),
     ff ? h("div",{class:"row father-on", style:"margin-top:8px;align-items:center"}, h("span",{class:"pill ok"}, ff === "none" ? "اللي من غير أب بس" : "أولاد "+((fathers.find(f => f.id === ff)||{}).name||"")+" بس"),
       h("button",{type:"button", class:"btn sm quiet father-clear", onclick:()=>{ S.draft.accFather = ""; S.draft.accGroup = "all"; render(); }},"✕ عرض الكل")) : null,
     h("input",{id:"accSearch", type:"search", placeholder: accRole()==="admin" ? "🔍 دوّر بالاسم أو الرقم القومي" : "🔍 دوّر بالاسم", style:"margin:10px 0", oninput:sift}),
     h("p",{id:"accNidNone", class:"small acc-miss", hidden:true, style:"margin:0 0 8px"},"لا يوجد أحد مسجّل بهذا الرقم القومي في الكنيسة. تأكّد من الأرقام."),
+    cloudAdm ? phAllCard() : null,
     lists));
   if (onlyMiss || onlyPh) setTimeout(sift);
   // add account
