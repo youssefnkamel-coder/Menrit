@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-m6CikEyqIIZ8BfV6r/PsBZPPJOXCLK5E4W4ZN0AgCo4=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-yT9/aS5b6ge2eDRNykfzhsmTDjH8IU2z3ktF9lhkIY4=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-T04JthiKCis4+EWI+mByIu3hm5el+2KhyXGv93N5pGg=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-t5tIEDWm3C/GWgt0jO5I0d4Us6NpQGyUXZ7QwVJdbxg=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1549,6 +1549,12 @@ body.crop-open{overflow:hidden}
 .on-pick .chk{display:inline-flex;align-items:center;gap:4px;font-weight:400}
 .adm-msg div+div{margin-top:8px}
 .map-btn.approx{border-style:dashed}
+.ph-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.ph-row{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.ph-row .who{display:grid;gap:2px;min-width:0} .ph-row>.row{grid-column:1/-1;flex-wrap:wrap}
+.ph-why,.acc-ph{color:var(--bad)} .ph-okline{color:var(--ok,#059669)}
+.ph-code-box{display:grid;gap:8px;border-color:var(--gold)!important} .ph-code-box input{max-width:200px;letter-spacing:.3em;text-align:center}
+.ph-code-big{font-size:1.8rem;font-weight:700;letter-spacing:.35em;text-align:center;direction:ltr;color:var(--gold-ink)}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -4634,7 +4640,7 @@ async function routeNotify(stops, r, etas){
     toast("تم إبلاغ "+arDigits(items.length)+" بمواعيدهم في البرنامج.");
   } catch(e){ toast(typeof cloudMsg === "function" ? cloudMsg(e) : "تعذّر الإبلاغ، برجاء المحاولة مرة أخرى."); }
 }
-let visitApi = null, nbApi = null, photoApi = null, statsApi = null, nbWhoApi = null, nbTodayApi = null, medApi = null;
+let visitApi = null, nbApi = null, photoApi = null, statsApi = null, nbWhoApi = null, nbTodayApi = null, medApi = null, phoneApi = null;
 // who was not visited goes first next time; whoever was visited leaves that list
 function routeCarry(stops, r){
   const missed = stops.filter(p => !visitedOn(p, r.date)).map(p => p.id), inTrip = new Set(stops.map(p => p.id));
@@ -5831,6 +5837,7 @@ function priestRequests(all){
     k==="confession"
       ? h("button",{class:"btn sm ghost up-done", onclick:async()=>{ if (!isPast(when)) return void apptDoneAsk(p, k, when); const d = doneDay(when); await editDoc(PP()+"/"+p.id, cur => Object.assign(cur, {lastConfession:maxD(cur.lastConfession, d), nextConfession:"", nextConfessionMins:undefined, confessions:[...new Set([...(cur.confessions||[]), d])].sort()})); S.reqSum = null; toast("تم تسجيل الاعتراف"+(d !== TODAY_S ? " بتاريخ "+fmtShort(d) : "")); }},"اعترف")
       : h("button",{class:"btn sm ghost up-done", onclick:async()=>{ if (!isPast(when)) return void apptDoneAsk(p, k, when); const d = doneDay(when); await editDoc(PP()+"/"+p.id, cur => { const vs = [...(cur.visits||[]), {date:d, type:"زيارة منزلية", note:""}]; return Object.assign(cur, {lastVisit:maxD(cur.lastVisit, d), nextVisit:"", nextVisitMins:undefined, visits:vs}); }); S.reqSum = null; toast("تم تسجيل الافتقاد"+(d !== TODAY_S ? " بتاريخ "+fmtShort(d) : "")); }},"تم الافتقاد"))))));
+  if (accRole() === "priest"){ const pr = phoneRevCard(id => { selectPerson(id); render(); window.scrollTo({top:0}); }); if (pr) wrap.append(pr); }
   if (accRole() === "priest") wrap.append(nbWhoCard("father", id => { selectPerson(id); render(); window.scrollTo({top:0}); }));
   return wrap;
 }
@@ -7977,16 +7984,17 @@ function childEdit(uid, m){
     if (d.name.split(" ").length < 3){ toast("اكتب الاسم ثلاثيًا"); return; }
     if (d.name !== (m.name || "") && nameNotAr(d.name)){ await arNameStop(d.name, "ceName"); return; }
     d.phone = m.passport && !phoneOk(d.phone) ? nidDigits(d.phone) : phoneDigits(d.phone);
-    if (!(phoneOk(d.phone) || (m.passport && /^\d{8,15}$/.test(d.phone)))){ toast("رقم الموبايل يجب أن يكون ١١ رقمًا ويبدأ بـ 01"); return; }
+    if (!(phoneOk(d.phone) || (m.passport && /^\d{8,15}$/.test(d.phone)))){ await phoneStop("format", "cePhone"); return; }
     if (d.nid){ const x = parseNid(d.nid); if (x.error){ toast(x.error); return; } d.nid = x.nid; } else delete d.nid;
     if (d.loc && !locOk(d.loc)){ toast("موقع البيت يجب أن يكون رابط https من خرائط جوجل أو واتساب"); return; }
     if (!d.birthday) delete d.birthday; if (!d.sex) delete d.sex;
     const patch = {}; for (const k in d) if (String(m[k] || "") !== d[k]) patch[k] = d[k];
     if (!Object.keys(patch).length){ S.draft.chEdit = null; render(); toast("لم يتغير شيء"); return; }
+    if (patch.phone && !(await phoneGuard(patch.phone, uid, "cePhone"))) return;
     btn.disabled = true;
-    try { await childApi.set(uid, patch); S.draft.chEdit = null; toast("✅ تم تعديل البيانات وتسجيلها في «النشاط»، وسيصل إشعار لصاحبها."); render();
+    try { await childApi.set(uid, patch); S.draft.chEdit = null; S.phRev = null; toast("✅ تم تعديل البيانات وتسجيلها في «النشاط»، وسيصل إشعار لصاحبها."); render();
       if (patch.name) renameWa(patch.name, d.phone || m.phone || ""); }
-    catch(err){ btn.disabled = false; toast(cloudMsg(err)); }
+    catch(err){ btn.disabled = false; phoneFail(cloudMsg(err)); }
   };
   return h("div",{class:"card form ch-form", onclick:e => e.stopPropagation()},
     h("h3",null,"✏️ تعديل البيانات"),
@@ -8673,7 +8681,11 @@ function memberMe(){
     h("div",{class:"two"},
       h("label",null, nidNeeded ? "الاسم ثلاثي (مطلوب)" : "الاسم", inp("pName", p.name||S.draft.loginName||(S.account && S.account.name)||"", {autocomplete:"name"})),
       h("label",null,"الوظيفة", inp("pJob", p.job, {placeholder:"مثلاً: مهندس، مدرّسة، طالب"})),
-      h("label",null, nidNeeded ? "الموبايل (مطلوب)" : "التليفون", inp("pPhone", p.phone, {inputmode:"tel"})),
+      h("label",null, nidNeeded ? "الموبايل (مطلوب)" : "التليفون", (() => { const i = inp("pPhone", p.phone, {inputmode:"tel"});
+        i.addEventListener("input", () => { const w = document.getElementById("pPhone2W"); const same = phoneDigits(i.value) === phoneDigits(p.phone || ""); if (w) w.hidden = same; const ok = document.getElementById("phOkLine"); if (ok) ok.hidden = !same; }); return i; })(),
+        phoneChecked(p) ? h("small",{class:"ph-okline", id:"phOkLine"}, "✅ رقم موبايل مؤكَّد") : null),
+      h("label",{id:"pPhone2W", hidden:!("pPhone" in md) || phoneDigits(md.pPhone) === phoneDigits(p.phone || "")}, "تأكيد رقم الموبايل (اكتبه مرة أخرى)",
+        inp("pPhone2", "", {inputmode:"tel", dir:"ltr", autocomplete:"off"})),
       h("label",null, nidNeeded ? "تاريخ الميلاد (مطلوب)" : "تاريخ الميلاد", inp("pBirth", p.birthday, {type:"date"})),
       h("label",null, nidNeeded ? "العنوان (مطلوب)" : "العنوان", inp("pAddr", p.address, {placeholder:"عشان أبونا يعرف يفتقدك"})),
       h("label",null,"لوكيشن البيت (اختياري)", inp("pLoc", p.loc, {dir:"ltr", inputmode:"url", placeholder:"الصق رابط موقعك من جوجل ماب أو واتساب"})),
@@ -8699,10 +8711,14 @@ function memberMe(){
       if (nidNeeded){ data.phone = phoneOk(data.phone) || !p.passport ? phoneDigits(data.phone) : nidDigits(data.phone); data.name = data.name.replace(/\s+/g, " ");
         const miss = profileMissing(data, S.account && S.account.photo);
         if (miss.length){ toast("ما زال ناقصًا: "+miss.join("، ")); return; } }
+      if (String(data.phone || "").trim() && phoneDigits(data.phone) !== phoneDigits(p.phone || "")){
+        if (phoneDigits(v("pPhone2")) !== phoneDigits(data.phone)){ await phoneStop("mismatch", "pPhone2"); return; }
+        if (!(await phoneGuard(data.phone, null, "pPhone"))) return; }
       if (!data.joined) data.joined = TODAY_S;
       try { await patchDoc("members/"+S.uid, S.profile || {}, data); S.draft.meForm = {}; S.draft.myKids = (data.children||[]).map(k => Object.assign({}, k)); S.draft.myKidsFor = S.uid; toast("تم حفظ بياناتك"); if (!S.profile){ S.tab="today"; } if (Store.mode === "cloud" && renameApi) renameApi.refresh(); }
       catch(e){ toast(/name taken|name too long/.test(String(e && e.message || e)) && typeof cloudMsg === "function" ? cloudMsg(e) : "تعذّر الحفظ. تأكد أن أبونا أضافك إلى البرنامج."); }
     }},"حفظ"))));
+  { const pcb = phCodeBox(); if (pcb) wrap.insertBefore(pcb, wrap.children[1] || null); }
   const fq = freqCard(); if (fq) wrap.append(fq);
   { const sc = supCard(false); if (sc) wrap.append(sc); }
   const pc = pushCard(false); if (pc) wrap.append(pc);
@@ -8717,6 +8733,112 @@ const profileFilled = () => !!(S.profile && S.profile.name && (S.profile.joined 
 // a new sign-up reaches أبونا only with all of this filled (the server checks the same in profile_ok)
 const phoneDigits = s => nidDigits(s).replace(/^(\+?20|0020)(?=1)/, "0");
 const phoneOk = s => /^01[0125]\d{8}$/.test(phoneDigits(s));
+// «أرقام تليفون غلط» (2026-12-03): a number that is clearly not real (one digit eight times, or 12345678 / 87654321 after 010/011/012/015);
+// the server refuses the same (phone_fake)
+const phoneFake = s => { const p = phoneDigits(s); if (!/^01[0125]\d{8}$/.test(p)) return false; const t = p.slice(3);
+  return /^(\d)\1{7}$/.test(t) || "01234567890123456789".includes(t) || "98765432109876543210".includes(t); };
+// a number the admin or the father confirmed (or the person with the WhatsApp code) while it is still the same number
+const phoneChecked = m => !!(m && m.phoneChk && m.phoneChk.p && m.phoneChk.p === phoneDigits(m.phone));
+// a save that did not happen because of the number: a box in the middle of the screen that says why (formal Arabic)
+function phoneStop(kind, focusId, ph){
+  const T = {
+    fake:["رقم الموبايل غير صحيح", "الرقم المكتوب" + (ph ? " (⁦" + ph + "⁩)" : "") + " يبدو رقمًا غير حقيقي، لذلك لم يتم الحفظ.", "يُرجى كتابة رقم الموبايل الصحيح ثم المحاولة مرة أخرى."],
+    mismatch:["رقما الموبايل غير متطابقين", "الرقم المكتوب في خانة «تأكيد رقم الموبايل» لا يطابق الرقم الأول، لذلك لم يتم الحفظ.", "يُرجى كتابة الرقم نفسه في الخانتين، للتأكد من عدم وجود خطأ في الكتابة."],
+    format:["رقم الموبايل غير صحيح", "رقم الموبايل يجب أن يتكون من ١١ رقمًا ويبدأ بـ 010 أو 011 أو 012 أو 015، لذلك لم يتم الحفظ.", "يُرجى مراجعة الرقم ثم المحاولة مرة أخرى."]}[kind];
+  return schedMsg({title:T[0], text:T[1], after:T[2], icon:"📵"}).then(() => { const el = focusId && document.getElementById(focusId); if (el) el.focus(); });
+}
+const phoneFail = msg => schedMsg({title:"لم يتم الحفظ", text:msg, icon:"⚠️"});
+// before saving a new number: clearly not real → stop; someone else's in the church → ask (uid: the person whose number the admin / father edits)
+async function phoneGuard(ph, uid, focusId){
+  if (phoneFake(ph)){ await phoneStop("fake", focusId, phoneDigits(ph)); return false; }
+  if (!phoneApi || Store.mode !== "cloud" || Store.preview) return true;
+  let taken = false; try { taken = await phoneApi.taken(phoneDigits(ph), uid || null); } catch(e){ taken = false; }
+  if (!taken) return true;
+  const k = await schedMsg({title:"هذا الرقم مسجَّل لشخص آخر", icon:"📵",
+    text:"رقم الموبايل ⁦" + phoneDigits(ph) + "⁩ مسجَّل لحساب آخر في الكنيسة." + (uid ? "" : " هل أنت متأكد أنه رقمك الشخصي؟"),
+    after: uid ? "هل تريد الحفظ على الرغم من ذلك؟" : "إذا تم الحفظ فسيصل تنبيه إلى أدمن الكنيسة لمراجعة الرقم.",
+    buttons:[["save","نعم، الرقم صحيح",""],["fix","تعديل الرقم","quiet"]]});
+  if (k !== "save"){ const el = focusId && document.getElementById(focusId); if (el) el.focus(); return false; }
+  return true;
+}
+// «📵 أرقام تحتاج مراجعة»: the admin (whole church) and a father (his own confessees), from the server (phone_review)
+const PH_WHY = {empty:"لا يوجد رقم موبايل", format:"الرقم غير صحيح (يجب أن يتكون من ١١ رقمًا ويبدأ بـ 010 أو 011 أو 012 أو 015)", fake:"الرقم يبدو غير حقيقي"};
+function phWhyText(r){
+  if (!r) return "";
+  if (r.why !== "dup") return PH_WHY[r.why] || "";
+  if (r.others && r.others.length) return "الرقم نفسه مسجَّل أيضًا لـ: " + r.others.map(o => o.name).join("، ");
+  return "الرقم نفسه مسجَّل " + (r.n === 1 ? "لشخص آخر" : r.n === 2 ? "لشخصين آخرين" : "لـ" + arDigits(r.n) + " أشخاص آخرين") + " في الكنيسة";
+}
+function phRevLoad(){
+  if (!phoneApi || Store.preview || (S.phRev && (S.phRev.busy || Date.now() - S.phRev.at < 60000))) return;
+  S.phRev = Object.assign(S.phRev || {}, {busy:true});
+  phoneApi.review().then(r => { S.phRev = {rows:r || [], at:Date.now()}; scheduleRender(); }).catch(() => { S.phRev = {rows:null, at:Date.now()}; });
+}
+const phRevOf = id => S.phRev && S.phRev.rows ? S.phRev.rows.find(r => r.uid === id) || null : null;
+const phDialable = ph => /^01[0125]\d{8}$/.test(ph || "") || /^\d{8,15}$/.test(ph || "");
+function phVerifyBtn(r, name){
+  if (!r || !["fake","dup"].includes(r.why) || !phoneApi) return null;
+  return h("button",{type:"button", class:"btn sm ghost ph-ok", onclick:async e => { e.stopPropagation(); const b = e.currentTarget; b.disabled = true;
+    try { await phoneApi.verify(r.uid); S.phRev = null; toast("✅ تم تسجيل التأكد من رقم " + name); render(); }
+    catch(x){ b.disabled = false; phoneFail(cloudMsg(x)); } }}, "✅ تم التأكد من الرقم");
+}
+// «🔐 إرسال كود تأكيد» (user chose «الأدمن يبعت الكود»): a one-time code to the person's WhatsApp; he types it in «بياناتي»
+function phCodeBtn(uid, name, ph){
+  if (!phoneApi || Store.preview || !uid || !phDialable(phoneDigits(ph))) return null;
+  return h("button",{type:"button", class:"btn sm ghost ph-code", onclick:async e => { e.stopPropagation(); const b = e.currentTarget; b.disabled = true;
+    let r; try { r = await phoneApi.codeNew(uid); } catch(x){ b.disabled = false; phoneFail(cloudMsg(x)); return; }
+    b.disabled = false;
+    const first = String(r.name || name || "").split(" ")[0];
+    const txt = "سلام ونعمة يا " + first + "،\nكود تأكيد رقم موبايلك في برنامج ⲙⲉⲛⲣⲓⲧ هو: " + r.code
+      + "\nافتح البرنامج، ثم «بياناتي»، واكتب الكود في خانة «كود تأكيد رقم الموبايل». الكود صالح لمدة ٤٨ ساعة.";
+    schedMsg({title:"كود تأكيد رقم " + (r.name || name), info:true, icon:"🔐",
+      nodes:[h("div",{class:"ph-code-big"}, r.code), h("p",{class:"small muted"}, "سيُرسَل الكود على واتساب إلى الرقم ⁦" + r.phone + "⁩. عندما يكتبه صاحب الحساب في «بياناتي» يتم تأكيد رقمه تلقائيًا، وتصلك رسالة بذلك في «🛟 الدعم الفني»."),
+        h("a",{class:"btn wa", href:waLink(r.phone, txt), target:"_blank", rel:"noopener"}, "💬 إرسال الكود على واتساب")],
+      buttons:[["ok","إغلاق","quiet"]]});
+  }}, "🔐 إرسال كود تأكيد");
+}
+// the father: his confessees whose number needs a look, in «الطلبات» (nothing shown while every number is fine)
+function phoneRevCard(open){
+  if (!phoneApi || Store.preview || accRole() !== "priest") return null;
+  phRevLoad(); const R = S.phRev; if (!R || !R.rows || !R.rows.length) return null;
+  const who = id => (S.members || []).find(m => m.id === id) || {};
+  return h("div",{class:"card ph-card", id:"phRev"}, h("h3",null, "📵 أرقام موبايل تحتاج مراجعة · " + arDigits(R.rows.length)),
+    h("p",{class:"small muted", style:"margin:0"}, "أبناؤك الذين رقم موبايلهم غير صحيح أو مكرر. بعد التواصل مع الشخص اضغط «✏️ تعديل» لتصحيح الرقم، أو «🔐 إرسال كود تأكيد» ليؤكده بنفسه، أو «✅ تم التأكد من الرقم» إذا كان صحيحًا."),
+    h("ul",{class:"ph-list"}, R.rows.map(r => { const m = who(r.uid), name = m.name || r.name || "", dial = phDialable(r.phone);
+      return h("li",{class:"ph-row", "data-id":r.uid}, avatar(Object.assign({}, m, {id:r.uid, name}), "sm"),
+        h("div",{class:"who"}, h("strong",null, name), h("span",{class:"small ph-why"}, phWhyText(r)), r.phone ? h("span",{class:"small muted", dir:"ltr"}, r.phone) : null),
+        h("div",{class:"row", style:"gap:6px"},
+          dial ? h("a",{class:"btn sm ghost", href:"tel:" + telOf(r.phone)}, "📞 اتصال") : null,
+          dial ? h("a",{class:"btn sm wa", href:waLink(r.phone, "سلام ونعمة، برجاء مراجعة رقم الموبايل المسجَّل لك في برنامج ⲙⲉⲛⲣⲓⲧ من صفحة «بياناتي»."), target:"_blank", rel:"noopener"}, "💬 واتساب") : null,
+          h("button",{type:"button", class:"btn sm ghost", onclick:() => { S.draft.chEdit = r.uid; open(r.uid); }}, "✏️ تعديل"),
+          phCodeBtn(r.uid, name, r.phone), phVerifyBtn(r, name))); })));
+}
+// the person: a code waiting in «بياناتي»
+function phCodeBox(){
+  if (!phoneApi || Store.preview || Store.mode !== "cloud") return null;
+  const C = S.phCode;
+  if (!C || (!C.busy && Date.now() - C.at > 60000)){ S.phCode = Object.assign(C || {}, {busy:true});
+    phoneApi.codeMine().then(r => { const was = C && C.pending; S.phCode = {pending:!!(r && r.pending), at:Date.now()}; if (S.phCode.pending !== !!was) scheduleRender(); })
+      .catch(() => { S.phCode = {pending:false, at:Date.now()}; }); }
+  if (!C || !C.pending) return null;
+  const go = async e => { const v = nidDigits(($("#phCodeIn")||{}).value || "");
+    if (v.length !== 6){ await schedMsg({title:"الكود غير مكتمل", text:"كود التأكيد يتكون من ٦ أرقام. يُرجى كتابته كما وصل في رسالة واتساب.", icon:"🔐"}); $("#phCodeIn") && $("#phCodeIn").focus(); return; }
+    let r; try { r = await phoneApi.codeUse(v); } catch(x){ phoneFail(cloudMsg(x)); return; }
+    if (r && r.ok){ S.phCode = {pending:false, at:Date.now()}; if (S.profile) S.profile.phoneChk = {p:r.phone, by:"كود واتساب", at:TODAY_S};
+      await schedMsg({title:"تم تأكيد رقم موبايلك", text:"شكرًا لك. تم تأكيد الرقم ⁦" + r.phone + "⁩ بنجاح.", info:true, icon:"✅"}); render(); return; }
+    const er = (r && r.error) || "";
+    const M = {"bad code":"الكود المكتوب غير صحيح" + (r && r.left > 0 ? "، ويمكنك المحاولة " + (r.left === 1 ? "مرة واحدة أخرى" : r.left === 2 ? "مرتين أخريين" : arDigits(r.left) + " مرات أخرى") : "") + ". يُرجى مراجعته كما وصل في رسالة واتساب.",
+      "code expired":"انتهت صلاحية هذا الكود (٤٨ ساعة). يُرجى طلب كود جديد من أب الاعتراف أو أدمن الكنيسة.",
+      "too many tries":"تمت المحاولة بكود خاطئ أكثر من مرة. يُرجى طلب كود جديد من أب الاعتراف أو أدمن الكنيسة.",
+      "phone changed":"تم تغيير رقم الموبايل بعد إرسال الكود، لذلك لم يتم التأكيد. يُرجى طلب كود جديد للرقم الحالي.",
+      "no code":"لا يوجد كود تأكيد مرسَل إليك حاليًا."};
+    if (er !== "bad code"){ S.phCode = null; }
+    await schedMsg({title:"لم يتم تأكيد الرقم", text:M[er] || "تعذّر تأكيد الرقم، يُرجى المحاولة مرة أخرى.", icon:"🔐"}); render(); };
+  return h("div",{class:"card ph-code-box", id:"phCodeBox"}, h("h3",{style:"margin:0"}, "🔐 كود تأكيد رقم الموبايل"),
+    h("p",{class:"small", style:"margin:0"}, "أُرسل إليك كود من ٦ أرقام على واتساب. اكتبه هنا لتأكيد أن رقم الموبايل المسجَّل هو رقمك."),
+    h("div",{class:"row", style:"gap:8px;align-items:center"}, h("input",{id:"phCodeIn", inputmode:"numeric", dir:"ltr", maxlength:"8", autocomplete:"one-time-code", placeholder:"••••••", "aria-label":"كود تأكيد رقم الموبايل"}),
+      h("button",{type:"button", class:"btn", onclick:go}, "تأكيد")));
+}
 // «معاك باسبور مش رقم قومي؟» (2026-11-05): the passport number goes in only with a one-time code from the admin
 function passportBox(p){
   if (!passportApi || p.passport || nidCheck(p||{})) return null;
@@ -8982,8 +9104,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-01a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-03a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["📵","أرقام الموبايل الخاطئة","في «الحسابات» زر جديد «📵 أرقام تحتاج مراجعة» يعرض من رقمه غير صحيح، أو يبدو غير حقيقي، أو مسجَّل لأكثر من شخص، مع السبب. افتح كارت الشخص واضغط «✏️ تعديل البيانات» لتصحيح الرقم، أو «🔐 إرسال كود تأكيد» فيصله كود على واتساب يكتبه في «بياناتي» فيتأكد رقمه تلقائيًا، أو «✅ تم التأكد من الرقم» إذا تواصلت معه وكان صحيحًا. وعند التسجيل أو تغيير الرقم يُكتب الرقم مرتين، ولا تُقبل الأرقام غير الحقيقية، وإذا حفظ شخص رقمًا مسجَّلًا لغيره تصلك رسالة تلقائية في «🛟 الدعم الفني»."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🛡️","شاشة مشرف تجريبية","بجوار «👀 شاشة أب تجريبية» في أعلى شاشة الأدمن زر جديد «🛡️ شاشة مشرف تجريبية». يفتح شاشة المشرف كما يراها هو تمامًا، ببيانات وهمية: حسابات، وحسابات في انتظار الموافقة، وطلبات كلمة سر، وسجل نشاط. يمكن تجربة كل الأزرار فيها، ولا يُحفظ منها شيء. للعودة اضغط «🛠️ رجوع لشاشة الأدمن»."],
     ["🔍","البحث بالرقم القومي","في «الحسابات» اكتب الرقم القومي (أو جزءًا منه، ٦ أرقام على الأقل) في خانة البحث فيظهر صاحبه مباشرة. وإذا لم يكن الرقم مسجّلًا يظهر تنبيه بذلك."],
@@ -9026,6 +9149,7 @@ const NEWS = {id:"2026-12-01a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["📵","أرقام موبايل تحتاج مراجعة","في «الطلبات» يظهر كارت بأبنائك الذين رقم موبايلهم غير صحيح أو مكرر، مع أزرار الاتصال وواتساب و«✏️ تعديل» و«🔐 إرسال كود تأكيد» و«✅ تم التأكد من الرقم». ولا يظهر الكارت إذا كانت كل الأرقام سليمة."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["💬","إرسال التأمل عبر واتساب لكل الأبناء","عند اختيار عدد كبير من الأبناء تظهر الأسماء كلها في الصفحة وتنزل بها كالمعتاد. وبعد الإرسال لكل شخص والرجوع إلى البرنامج تنتقل الصفحة تلقائيًا إلى الاسم التالي، ويبقى في الأعلى شريط «التالي» فيه اسمه وزر «💬 إرسال» حتى تُكمل الإرسال للجميع بسهولة."],
     ["📝","أبناؤك الذين كتبوا في النوتة اليوم","في أعلى «اليوم» كارت بأسماء أبنائك الذين كتبوا في النوتة الروحية اليوم وما سجّلوه. بجوار كل اسم زر «👍» بضغطة واحدة، وزر «✍️ كلمة» لكتابة كلمة تشجيع أو اختيار جملة جاهزة، وزر «👍 تشجيع الجميع». يصل التشجيع إلى الابن رسالةً وتنبيهًا على هاتفه، ويظهر بجوار اسمه «✓ تم التشجيع»."],
@@ -9062,6 +9186,7 @@ const NEWS = {id:"2026-12-01a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["📵","تأكيد رقم الموبايل","عند تغيير رقم الموبايل في «بياناتي» يُطلب كتابته مرة ثانية للتأكد من عدم وجود خطأ. وإذا أرسل إليك أب الاعتراف أو الأدمن كود تأكيد على واتساب، اكتبه في «بياناتي» في خانة «كود تأكيد رقم الموبايل»."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
     ["🕯️","مصباحك عند فتح البرنامج","عند أول فتح للبرنامج في اليوم، وإذا كانت نوتة اليوم فارغة، يظهر مصباحك في وسط الشاشة مع زر «✍️ سجّل نوتة اليوم» لتسجيلها مباشرة."],
     ["🕯️","مصباحك الروحي","في «النوتة الروحية» مصباح يزداد نوره مع كل يوم تسجّل فيه خلال الأسبوع، ويصير شكله أجمل مع كل أسبوع مثمر (ثلاثة أيام أو أكثر): نحاسي ثم ذهبي ثم منقوش بالصليب، حتى «مصباح العذارى الحكيمات». وإذا غبت أسبوعًا لا يرجع شكله، بل يخفت نوره فقط حتى تعود."],
@@ -9199,7 +9324,8 @@ function newChildCard(all){
     if (name.split(" ").length < 3){ toast("برجاء كتابة الاسم الثلاثي."); return; }
     if (nameNotAr(name)){ await arNameStop(name, "ncName"); return; }
     if (name.length > 60){ toast("الاسم طويل جدًا (أقصى حد ٦٠ حرفًا)."); return; }
-    if (!NC_PHONE.test(phone)){ toast("برجاء كتابة رقم موبايل صحيح من ١١ رقمًا يبدأ بـ 01."); return; }
+    if (!NC_PHONE.test(phone)){ await phoneStop("format", "ncPhone"); return; }
+    if (phoneFake(phone)){ await phoneStop("fake", "ncPhone", phone); return; }
     btn.disabled = true; btn.setAttribute("aria-busy","true");
     try {
       const r = await inviteApi.create(name, phone);
@@ -9626,7 +9752,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.01-1";
+const APP_VERSION = "2026.12.03-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10581,9 +10707,12 @@ function adminView(all, part){
         a.active===false ? h("span",{class:"pill bad"},"متوقف") : null),
       isAdmin && Store.mode==="cloud" && ["user","pending"].includes(a.role) || (isAdmin && a.pending) ? nidBadge((S.members||[]).find(m => m.id === a.id), a.id, false, !a.pending) : null,
       miss.length ? h("p",{class:"small acc-miss", style:"margin:0;grid-column:1/-1"},"📝 ناقص: "+miss.join("، ")) : null,
+      cloudAdm && phRevOf(a.id) ? h("p",{class:"small acc-ph", style:"margin:0;grid-column:1/-1"},"📵 "+phWhyText(phRevOf(a.id))+(phRevOf(a.id).phone ? " · "+phRevOf(a.id).phone : "")) : null,
+      cloudAdm && phoneChecked(memberOf(a.id)) ? h("p",{class:"small ph-okline", style:"margin:0;grid-column:1/-1"},"✅ رقم الموبايل مؤكَّد ("+(memberOf(a.id).phoneChk.by||"")+")") : null,
       cloudAdm && !self ? h("div",{class:"acc-contact", style:"grid-column:1/-1"}, contactRow(a)) : null);
     if (open && isAdmin && !self && Store.mode==="cloud" && ["user","pending"].includes(a.role)) { const mm = (S.members||[]).find(m => m.id === a.id) || {}, ce = childEdit(a.id, mm);
-      li.append(ce && S.draft.chEdit === a.id ? ce : h("div",{class:"row"}, ce, nidFixBtn(a.id, mm.nid), syncNameBtn(a.id, mm), a.pending ? null : inviteBtn(a.id, mm.phone))); }
+      li.append(ce && S.draft.chEdit === a.id ? ce : h("div",{class:"row"}, ce, nidFixBtn(a.id, mm.nid), syncNameBtn(a.id, mm), a.pending ? null : inviteBtn(a.id, mm.phone),
+        phVerifyBtn(phRevOf(a.id), a.name), phoneChecked(mm) ? null : phCodeBtn(a.id, a.name, mm.phone))); }
     if (open && manage){
       const custom = isAdmin ? h("input",{placeholder:"كلمة سر من اختيارك (اختياري)", dir:"ltr", style:"max-width:220px"}) : h("span",{class:"small muted"},"البرنامج هيعمل كلمة سر، وصاحب الحساب هيغيّرها أول ما يدخل.");
       const roleSel = isAdmin && !self ? h("select",{style:"max-width:160px", onchange:async e=>{ await saveAccount(a, {role:e.target.value}); await logAct("غيّر صلاحية "+a.name+" لـ "+ROLES[e.target.value].label); toast("تم تغيير الصلاحية"); }},
@@ -10644,10 +10773,12 @@ function adminView(all, part){
     else if (part && !loading) wrap.append(h("p",{class:"small muted"},"لا يوجد آباء اعتراف بعد.")); }
   if (!only("people")) return wrap;
   const grp = GROUPS.some(g => g[0] === S.draft.accGroup) ? S.draft.accGroup : "all";
-  const onlyMiss = !!S.draft.accMiss;
+  const onlyMiss = !!S.draft.accMiss, onlyPh = !!S.draft.accPh;
+  if (cloudAdm) phRevLoad();
+  const phN = cloudAdm && S.phRev && S.phRev.rows ? S.phRev.rows.filter(r => accs.some(a => a.id === r.uid)).length : 0;
   const sift = () => { const raw = ($("#accSearch")||{}).value || "", q = arKey(raw), qd = nidDigits(raw), byNid = qd.length >= 6 && /^[\d\s٠-٩۰-۹-]+$/.test(raw.trim()); let first = null;
     document.querySelectorAll("#accLists li.acc-row, #accLists li.dir-row").forEach(li => {
-      li.hidden = (!!q && !(byNid ? (li.dataset.nid||"").includes(qd) : li.dataset.name.includes(q))) || (onlyMiss && !li.dataset.miss); if (!li.hidden && !first) first = li; });
+      li.hidden = (!!q && !(byNid ? (li.dataset.nid||"").includes(qd) : li.dataset.name.includes(q))) || (onlyMiss && !li.dataset.miss) || (onlyPh && !li.dataset.ph); if (!li.hidden && !first) first = li; });
     const none = $("#accNidNone"); if (none) none.hidden = !(byNid && !first);
     document.querySelectorAll("#accLists .acc-group, #accLists .dir-sec").forEach(g => { g.hidden = !g.querySelector("li.acc-row:not([hidden]), li.dir-row:not([hidden])"); });
     document.querySelectorAll(".dir-rail button").forEach(b => { const sec = document.getElementById(b.dataset.to); b.disabled = !sec || sec.hidden; });
@@ -10659,7 +10790,7 @@ function adminView(all, part){
     const sub = a.role === "priest" ? "⛪ أب اعتراف · "+arDigits(accs.filter(x => x.id !== a.id && x.role !== "priest" && x.father === a.id && !x.pending).length)+" معترف"
       : a.role === "user" || a.father ? (a.father ? h("span",{class:"fa-line"}, "أب الاعتراف: ", h("bdi",null,(accs.find(x => x.id === a.father)||{}).name||"؟")) : "من غير أب اعتراف") : (ROLES[a.role]||ROLES.user).label;
     return h("li",{class:"dir-row"+(on ? " on" : ""), role:"button", tabindex:"0", "aria-pressed":on ? "true" : "false", "data-id":a.id,
-        "data-name":arKey(a.name+" "+(m.name||"")), "data-nid":accRole()==="admin" ? (m.nid||"") : "", "data-miss":miss.length ? "1" : "",
+        "data-name":arKey(a.name+" "+(m.name||"")), "data-nid":accRole()==="admin" ? (m.nid||"") : "", "data-miss":miss.length ? "1" : "", "data-ph":phRevOf(a.id) ? "1" : "",
         onclick:()=>{ S.draft.accOpen = on ? null : a.id; S.draft.delAsk = null; render(); },
         onkeydown:e=>{ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); e.currentTarget.click(); } }},
       avatar({name:a.name, photo:a.photo || m.photo}, "sm"),
@@ -10668,6 +10799,7 @@ function adminView(all, part){
       h("span",{class:"dir-marks"},
         a.pending ? h("span",{class:"dir-mark warn", title:"مستني موافقة"},"⏳") : null,
         miss.length ? h("span",{class:"dir-mark miss", title:"ناقص: "+miss.join("، ")},"📝") : null,
+        phRevOf(a.id) ? h("span",{class:"dir-mark ph", title:phWhyText(phRevOf(a.id))},"📵") : null,
         a.active === false ? h("span",{class:"dir-mark bad", title:"متوقف"},"⛔") : null));
   };
   let lists;
@@ -10704,13 +10836,14 @@ function adminView(all, part){
       [["all","الكل", accs.length], ...GROUPS.map(([k, l, f]) => [k, l, accs.filter(f).length])].map(([k, l, n]) =>
         h("button",{type:"button", role:"tab", class:"chip-btn acc-tab", "aria-selected":grp === k ? "true" : "false", "aria-pressed":grp === k ? "true" : "false", "data-group":k, onclick:()=>{ S.draft.accGroup = k; render(); }}, l+" · "+arDigits(n))),
       cloudAdm && !S.membersReady ? h("span",{class:"chip-btn acc-miss-wait", id:"accMissWait"},"⏳ جارٍ تحميل البيانات…") : null,
-      missN ? h("button",{type:"button", class:"chip-btn acc-miss-btn", "aria-pressed":onlyMiss ? "true" : "false", onclick:()=>{ S.draft.accMiss = !onlyMiss; render(); }},"📝 بياناته ناقصة · "+arDigits(missN)) : null),
+      missN ? h("button",{type:"button", class:"chip-btn acc-miss-btn", "aria-pressed":onlyMiss ? "true" : "false", onclick:()=>{ S.draft.accMiss = !onlyMiss; render(); }},"📝 بياناته ناقصة · "+arDigits(missN)) : null,
+      phN ? h("button",{type:"button", class:"chip-btn acc-ph-btn", id:"accPhBtn", "aria-pressed":onlyPh ? "true" : "false", onclick:()=>{ S.draft.accPh = !onlyPh; render(); }},"📵 أرقام تحتاج مراجعة · "+arDigits(phN)) : null),
     ff ? h("div",{class:"row father-on", style:"margin-top:8px;align-items:center"}, h("span",{class:"pill ok"}, ff === "none" ? "اللي من غير أب بس" : "أولاد "+((fathers.find(f => f.id === ff)||{}).name||"")+" بس"),
       h("button",{type:"button", class:"btn sm quiet father-clear", onclick:()=>{ S.draft.accFather = ""; S.draft.accGroup = "all"; render(); }},"✕ عرض الكل")) : null,
     h("input",{id:"accSearch", type:"search", placeholder: accRole()==="admin" ? "🔍 دوّر بالاسم أو الرقم القومي" : "🔍 دوّر بالاسم", style:"margin:10px 0", oninput:sift}),
     h("p",{id:"accNidNone", class:"small acc-miss", hidden:true, style:"margin:0 0 8px"},"لا يوجد أحد مسجّل بهذا الرقم القومي في الكنيسة. تأكّد من الأرقام."),
     lists));
-  if (onlyMiss) setTimeout(sift);
+  if (onlyMiss || onlyPh) setTimeout(sift);
   // add account
   const roleOpts = isAdmin ? Object.keys(ROLES) : ["user"];
   wrap.append(h("div",{class:"card form"}, h("h3",null,"➕ حساب جديد"),
@@ -10833,6 +10966,7 @@ function cloudMsg(e){
   if (/reason short/.test(m)) return "اكتب سبب الطلب (كلمتين على الأقل).";
   if (/already asked/.test(m)) return "عندك طلب لسه مستني رد الأدمن.";
   if (/nid taken/.test(m)) return "هذا الرقم القومي مسجّل لشخص آخر في الكنيسة. تواصل مع أدمن الكنيسة.";
+  if (/phone fake/.test(m)) return "رقم الموبايل المكتوب يبدو رقمًا غير حقيقي. يُرجى كتابة الرقم الصحيح.";
   if (/phone taken/.test(m)) return "رقم الموبايل هذا مسجّل لشخص آخر في الكنيسة. اكتب رقمك الشخصي، أو تواصل مع أدمن الكنيسة.";
   if (/nid mismatch/.test(m)) return "تاريخ الميلاد أو النوع لا يطابق الرقم القومي.";
   if (/bad nid/.test(m)) return "الرقم القومي ده مش صحيح.";
@@ -11465,7 +11599,7 @@ async function showCloudGate(){
   const btn = (label, extra) => h("button",Object.assign({class:"btn", type:"submit", style:"width:100%;padding-block:12px"}, extra||{}), label);
   let newPhoto = "", pickFather = "";
   // what a new sign-up typed so far (kept while the form is redrawn, e.g. after choosing the photo)
-  let rf = {name:"", pw:"", pw2:"", code:"", phone:"", nid:"", passport:"", ppCode:"", birthday:"", sex:"", address:"", job:"", loc:"", pp:false};
+  let rf = {name:"", pw:"", pw2:"", code:"", phone:"", phone2:"", nid:"", passport:"", ppCode:"", birthday:"", sex:"", address:"", job:"", loc:"", pp:false};
   const ppClean = s => String(s||"").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   // since 2026-11-05 a new account needs the church's sign-up code (the link the admin sends can carry it as &k=)
   const needCode = () => !!(info && info.signup);
@@ -11615,6 +11749,8 @@ async function showCloudGate(){
           if (!/^\d{8,15}$/.test(phoneDigits(rf.phone)) && !phoneOk(rf.phone)) m.push("رقم الموبايل");
           if (!/^\d{4}-\d{2}-\d{2}$/.test(rf.birthday)) m.push("تاريخ الميلاد"); if (!["m","f"].includes(rf.sex)) m.push("النوع"); }
         else { if (!phoneOk(rf.phone)) m.push("رقم الموبايل (١١ رقمًا يبدأ بـ 01)"); const x = parseNid(rf.nid); if (x.error) m.push("رقم قومي صحيح"); }
+        if (rf.phone.trim() && phoneDigits(rf.phone2) !== phoneDigits(rf.phone)) m.push("تأكيد رقم الموبايل مطابقًا للرقم الأول");
+        if (phoneFake(rf.phone)) m.push("رقم موبايل حقيقي (الرقم المكتوب يبدو غير حقيقي)");
         if (rf.address.trim().length < 5) m.push("العنوان بالتفصيل");
         if (!newPhoto) m.push("صورتك");
         return m; };
@@ -11627,7 +11763,10 @@ async function showCloudGate(){
         missBox.replaceChildren(...(m.length ? [h("strong",null,"ما زال مطلوبًا:"), h("ul",null, m.map(x => h("li",null, x)))] : [h("span",{class:"ok"},"✅ البيانات مكتملة، يمكنك الإرسال الآن.")]));
         sendBtn.disabled = m.length > 0; };
       const prev = h("div",{class:"gate-photo"}, newPhoto ? h("img",{src:newPhoto, alt:"صورتك"}) : h("span",null,"📷"));
-      form = h("form",{class:"form reg-form", onsubmit:e => { e.preventDefault(); if (nameNotAr(rf.name)){ arNameStop(rf.name.trim(), "gName"); return; } if (missing().length){ refresh(); return; } busy(e.target, async () => {
+      form = h("form",{class:"form reg-form", onsubmit:e => { e.preventDefault(); if (nameNotAr(rf.name)){ arNameStop(rf.name.trim(), "gName"); return; }
+        if (phoneFake(rf.phone)){ phoneStop("fake", "gPhone", phoneDigits(rf.phone)); return; }
+        if (rf.phone.trim() && phoneDigits(rf.phone2) !== phoneDigits(rf.phone)){ phoneStop("mismatch", "gPhone2"); return; }
+        if (missing().length){ refresh(); return; } busy(e.target, async () => {
         const name = rf.name.trim().replace(/\s+/g, " "), pw = rf.pw;
         if (name.length > 60) fail("الاسم طويل جدًا.");
         if (info && info.live === false) fail("انتهت رخصة الكنيسة، ولا يمكن التسجيل الآن.");
@@ -11657,6 +11796,7 @@ async function showCloudGate(){
         fl.length ? h("div",{class:"form", style:"gap:6px"}, h("span",{style:"font-weight:700"},"أب الاعتراف"), fatherPicker(fl),
           h("span",{class:"small muted"},"سيصل طلبك إلى أب الاعتراف هذا فقط، وهو الذي يوافق على حسابك.")) : null,
         field(rf.pp ? "رقم الموبايل" : "رقم الموبايل (١١ رقمًا)","gPhone","phone",{inputmode:"tel", dir:"ltr", autocomplete:"tel", placeholder:"01xxxxxxxxx"}),
+        field("تأكيد رقم الموبايل (اكتبه مرة أخرى)","gPhone2","phone2",{inputmode:"tel", dir:"ltr", autocomplete:"off", placeholder:"01xxxxxxxxx"}),
         rf.pp ? field("رقم الباسبور","gPass","passport",{dir:"ltr", autocomplete:"off", maxlength:"20"}) : field("الرقم القومي","gNid","nid",{inputmode:"numeric", dir:"ltr", maxlength:"20", autocomplete:"off", placeholder:"١٤ رقمًا كما في البطاقة"}),
         rf.pp ? field("كود الباسبور من الأدمن","gPpCode","ppCode",{inputmode:"numeric", dir:"ltr", maxlength:"10", autocomplete:"off"}) : nidHint,
         rf.pp ? field("تاريخ الميلاد","gBirth","birthday",{type:"date"}) : null,
@@ -11812,6 +11952,9 @@ dbApi = { usage: () => Cloud.rpc("db_usage"), detail: () => Cloud.rpc("storage_u
 onlineApi = { list: () => Cloud.rpc("online_list"), since: s => Cloud.rpc("online_since", {p_since:s}) };
 statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
+phoneApi = { review: () => Cloud.rpc("phone_review"), verify: (uid, on) => Cloud.rpc("phone_verify", {p_uid:uid, p_on:on !== false}),
+  taken: (ph, uid) => Cloud.rpc("phone_taken", uid ? {p_phone:ph, p_uid:uid} : {p_phone:ph}),
+  codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}) };
 nbTodayApi = { list: d => Cloud.rpc("nb_today", {p_date:d}) };
 medApi = { status: () => Cloud.rpc("med_status"), wa: () => Cloud.rpc("med_wa_mark"), remind: t => Cloud.rpc("med_remind_set", {p_t:t}) };
 reqSumApi = { get: (from, to) => Cloud.rpc("req_summary", {p_from:from, p_to:to}) };
