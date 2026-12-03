@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-fRXZ3bPRLPLF152Vvj4Kd6RC79SBbOpvm3RXAkNhgYc=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-v1XnBT5iaGDM8V14UrzSV0eEqdd2CYYUZuPoocwk+EM=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-AbukuQyhyQmSE//6N8lI7GA5TPwE9GudI/7oe4Jj1ac=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-v1XnBT5iaGDM8V14UrzSV0eEqdd2CYYUZuPoocwk+EM=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -12022,7 +12022,8 @@ statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
 phoneApi = { review: () => Cloud.rpc("phone_review"), verify: (uid, on) => Cloud.rpc("phone_verify", {p_uid:uid, p_on:on !== false}),
   taken: (ph, uid) => Cloud.rpc("phone_taken", uid ? {p_phone:ph, p_uid:uid} : {p_phone:ph}),
-  codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}) };
+  codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}),
+  unconfirmed: () => Cloud.rpc("phone_unconfirmed") };
 nbTodayApi = { list: d => Cloud.rpc("nb_today", {p_date:d}) };
 medApi = { status: () => Cloud.rpc("med_status"), wa: () => Cloud.rpc("med_wa_mark"), remind: t => Cloud.rpc("med_remind_set", {p_t:t}) };
 reqSumApi = { get: (from, to) => Cloud.rpc("req_summary", {p_from:from, p_to:to}) };
