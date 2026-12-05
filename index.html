@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-VVU2rEv/5moqIfHFzAkSXWJKa4b9rfhVZCyFvTJTx4g=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-jvLFTffe/EAr2UR/Fv2/jCEdAQgjeKfCQKGaFNYLTQw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-quS8Be2MaNLBzdBZjmMx9TbgGT8iKZ9xpcJDusPa1DQ=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dptcpKzIPPHP9KCcfFC1tebQ46uj/PVGL710WmC7lnI=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1584,6 +1584,14 @@ body.crop-open{overflow:hidden}
 .phs-err{color:#b3261e;text-align:center;min-height:1.2em;margin:4px 0;font-weight:600}
 .phs-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:6px 0}
 .phs-two .phs-num{font-size:1.3rem}.phs-old{color:var(--ink,#333)}
+
+/* 2026-12-05 علامة Pinshti المائية: طبقة ثابتة خلف كل المحتوى، بدون حركة. z-index:-1 داخل body (بدون stacking context)
+   = فوق لون الأرضية وتحت كل الكروت والنوافذ، من غير ما نغيّر position أي عنصر */
+.pin-wm{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-size:72px 72px;
+  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="%237a5a14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate%2818 18%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><path d="M-8.5-6.5c0-1.8 1.4-2.4 2.6-1.9h11.8c1.2-.5 2.6.1 2.6 1.9M-5-8.2v15.4M5-8.2v15.4M-7.3 7.3h4.6M2.7 7.3h4.6" stroke-width="2.5"/></g><g transform="translate%2854 54%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><g fill="%237a5a14" stroke="none"><g transform="rotate%280%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%2890%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28180%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28270%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><rect x="-2.5" y="-2.5" width="5" height="5" rx=".6"/></g></g><g fill="%237a5a14" stroke="none"><circle cx="54" cy="18" r="1.3"/><circle cx="18" cy="54" r="1.3"/></g></svg>');opacity:.13}
+:root[data-theme="dark"] .pin-wm{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="%23e9c46a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate%2818 18%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><path d="M-8.5-6.5c0-1.8 1.4-2.4 2.6-1.9h11.8c1.2-.5 2.6.1 2.6 1.9M-5-8.2v15.4M5-8.2v15.4M-7.3 7.3h4.6M2.7 7.3h4.6" stroke-width="2.5"/></g><g transform="translate%2854 54%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><g fill="%23e9c46a" stroke="none"><g transform="rotate%280%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%2890%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28180%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28270%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><rect x="-2.5" y="-2.5" width="5" height="5" rx=".6"/></g></g><g fill="%23e9c46a" stroke="none"><circle cx="54" cy="18" r="1.3"/><circle cx="18" cy="54" r="1.3"/></g></svg>');opacity:.07}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pin-wm{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="%23e9c46a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate%2818 18%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><path d="M-8.5-6.5c0-1.8 1.4-2.4 2.6-1.9h11.8c1.2-.5 2.6.1 2.6 1.9M-5-8.2v15.4M5-8.2v15.4M-7.3 7.3h4.6M2.7 7.3h4.6" stroke-width="2.5"/></g><g transform="translate%2854 54%29 scale%28.85%29"><circle r="15"/><circle r="12.2" stroke-dasharray="1.5 2.5" stroke-width="1.1"/><g fill="%23e9c46a" stroke="none"><g transform="rotate%280%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%2890%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28180%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><g transform="rotate%28270%29"><path d="M-1.6-2.5L-2.8-7.2H2.8L1.6-2.5Z"/><circle cx="0" cy="-9.2" r="1.35"/><circle cx="-2.6" cy="-8.2" r="1.15"/><circle cx="2.6" cy="-8.2" r="1.15"/></g><rect x="-2.5" y="-2.5" width="5" height="5" rx=".6"/></g></g><g fill="%23e9c46a" stroke="none"><circle cx="54" cy="18" r="1.3"/><circle cx="18" cy="54" r="1.3"/></g></svg>');opacity:.07}}
+@media print{.pin-wm{display:none}}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -3887,6 +3895,7 @@ var qrcode = function() {
 </script>
 </head>
 <body>
+<div class="pin-wm" aria-hidden="true"></div>
 
 
 
@@ -9275,8 +9284,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-03d", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-05a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["📞","كل شخص يؤكد رقمه بنفسه","عند فتح البرنامج يُطلب من كل معترف أن يكتب رقم موبايله (دون أن يرى الرقم المسجَّل). إذا طابق المسجَّل يتأكد مباشرة، وإذا اختلف يُعرض الرقمان ويُسأل أيهما الصحيح، ويُحفظ الرقم الصحيح. ولا يمكنه استخدام البرنامج قبل أن يجيب. وفي «📊 متابعة أرقام الموبايل» ثلاثة مربعات توضح عدد من أكّدوا أرقامهم بأنفسهم (ومنهم اليوم)، ومن صحّحوا أرقامهم، ومن لم يؤكدوا بعد، واضغط على أي مربع لعرض الأسماء. تظهر النتيجة في «الإحصائيات» ← «📊 متابعة أرقام الموبايل»: من أكّد بنفسه، ومن صحّح رقمه، ومن لم يؤكد بعد. ولا حاجة لإرسال أكواد."],
     ["📊","متابعة أرقام الموبايل","في «الإحصائيات» كارت جديد «📊 متابعة أرقام الموبايل» يوضح: من أكّد رقمه (ومتى وكيف)، ومن أُرسل إليه الكود ولم يؤكد بعد، ومن لم يُرسل إليه كود، ومن رقمه به مشكلة، ومن كانت به مشكلة وتم تصحيحها ومن صحّحها. اضغط على أي سطر لعرض الأسماء، ويمكن تنزيل القائمة كاملة في ملف Excel."],
     ["🔐","إرسال كود التأكيد للكل","في «الحسابات» زر «🔐 إرسال كود التأكيد للكل» يعرض كل من رقمه غير مؤكَّد. اضغط «💬 إرسال الكود» فيفتح واتساب والرسالة مكتوبة بالكود، اضغط إرسال ثم ارجع إلى البرنامج فيكون الشخص التالي جاهزًا. يتأكد رقم كل شخص عندما يكتب الكود في «بياناتي»."],
@@ -9323,6 +9333,7 @@ const NEWS = {id:"2026-12-03d", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["🔐","تأكيد أرقام أبنائك","في «الطلبات» كارت «🔐 تأكيد أرقام موبايل أبنائك»: يرسل لكل ابن كود تأكيد على واتساب واحدًا بعد الآخر، فيكتبه في «بياناتي» ويتأكد رقمه."],
     ["📵","أرقام موبايل تحتاج مراجعة","في «الطلبات» يظهر كارت بأبنائك الذين رقم موبايلهم غير صحيح أو مكرر، مع أزرار الاتصال وواتساب و«✏️ تعديل» و«🔐 إرسال كود تأكيد» و«✅ تم التأكد من الرقم». ولا يظهر الكارت إذا كانت كل الأرقام سليمة."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
@@ -9361,6 +9372,7 @@ const NEWS = {id:"2026-12-03d", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["📞","تأكيد رقم الموبايل","عند فتح البرنامج يظهر رقم موبايلك المسجَّل. إذا كان صحيحًا اضغط «نعم، هذا رقمي»، وإذا كان خطأً اضغط «تعديل الرقم» واكتب الرقم الصحيح مرتين ثم «حفظ»."],
     ["📵","تأكيد رقم الموبايل","عند تغيير رقم الموبايل في «بياناتي» يُطلب كتابته مرة ثانية للتأكد من عدم وجود خطأ. وإذا أرسل إليك أب الاعتراف أو الأدمن كود تأكيد على واتساب، اكتبه في «بياناتي» في خانة «كود تأكيد رقم الموبايل»."],
     ["📊","«رحلتك في شهر» بشكل جديد","في أول أسبوع من كل شهر يظهر في «النوتة الروحية» حصاد الشهر الماضي بشكل جديد: دائرة بعدد الأيام التي سُجِّلت فيها النوتة، ومربعات أيام الشهر، وأطول مواظبة متتالية، وشريط ملوّن لكل بند بعدد أيامه. وصارت قراءة الكتاب المقدس بندًا واحدًا يُحسب فيه اليوم إذا عُلِّم البند أو كُتب الإصحاح."],
@@ -9982,7 +9994,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.03-4";
+const APP_VERSION = "2026.12.05-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
