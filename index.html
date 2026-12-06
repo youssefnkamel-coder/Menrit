@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-quS8Be2MaNLBzdBZjmMx9TbgGT8iKZ9xpcJDusPa1DQ=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dptcpKzIPPHP9KCcfFC1tebQ46uj/PVGL710WmC7lnI=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-a8ePubrtO6SkQzopMFa/015IwHFgWsvqbLCrxnca7XM=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dptcpKzIPPHP9KCcfFC1tebQ46uj/PVGL710WmC7lnI=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6508,24 +6508,60 @@ function pushCard(compact){
   if (!P.checked){ P.checked = true; pushApi.status().then(r => { P.on = !!(r && r.on); P.ready = true; scheduleRender(); }).catch(() => { P.ready = true; scheduleRender(); }); }
   const hideKey = "ruhiya_pushhint_"+S.account.id;
   if (compact && (!P.ready || P.on || lsGet(hideKey) || !pushApi.supported() || Notification.permission === "denied")) return null;
-  const busy = async (btn, fn) => { btn.disabled = true; try { await fn(); } catch(e){ console.warn("push", e && e.message); toast(e && e.ui ? e.message : /too fast/.test(e && e.message || "") ? cloudMsg(e) : "تعذّر تنفيذ العملية، حاول مرة أخرى."); } finally { btn.disabled = false; render(); } };
+  const busy = async (btn, fn) => { btn.disabled = true; try { await fn(); } catch(e){ console.warn("push", e && e.message); if (e && e.k) pushFail(e); else toast(e && e.ui ? e.message : /too fast/.test(e && e.message || "") ? cloudMsg(e) : "تعذّر تنفيذ العملية، برجاء المحاولة مرة أخرى."); } finally { btn.disabled = false; render(); } };
   const on = h("button",{class:"btn sm", id:"pushOn", onclick:e => busy(e.currentTarget, async () => { await pushApi.enable(); P.on = true; toast("✅ تم تشغيل التنبيهات على هذا الموبايل"); })},"🔔 تشغيل التنبيهات");
   let body;
   if (!pushApi.supported()) body = pushApi.ios() && !pushApi.standalone()
-    ? [h("p",{class:"small"},"على الآيفون: افتح البرنامج من Safari، ودوس على زرار المشاركة، واختار «Add to Home Screen» (إضافة إلى الشاشة الرئيسية). بعد كده افتح البرنامج من الأيقونة اللي على الشاشة وشغّل التنبيهات من هنا.")]
-    : [h("p",{class:"small muted"},"الموبايل أو المتصفح ده مش بيدعم الإشعارات. جرّب من Chrome على أندرويد، أو من البرنامج بعد ما تضيفه للشاشة الرئيسية على الآيفون.")];
-  else if (Notification.permission === "denied") body = [h("p",{class:"small"},"الإشعارات مقفولة للبرنامج ده. افتحها من إعدادات الموبايل (الإشعارات ← المتصفح أو ⲙⲉⲛⲣⲓⲧ) وبعدين ارجع هنا.")];
-  else if (P.on) body = [h("p",{class:"small", style:"font-weight:700;color:var(--ok-ink)"}, pushFather() ? "✅ التنبيهات شغّالة على الموبايل ده. أي طلب اعتراف أو افتقاد جديد هيوصلك إشعار حتى لو البرنامج مقفول." : "✅ التنبيهات شغّالة على الموبايل ده. يوم ميعاد اعترافك أو افتقادك هيوصلك تنبيه الصبح وقبل الميعاد بساعة."),
+    ? [h("p",{class:"small"},"على الآيفون: افتح البرنامج من Safari، واضغط زر المشاركة، واختر «Add to Home Screen» (إضافة إلى الشاشة الرئيسية). بعد ذلك افتح البرنامج من الأيقونة التي على الشاشة، وشغّل التنبيهات من هنا.")]
+    : [h("p",{class:"small muted"},"هذا الجهاز أو المتصفح لا يدعم الإشعارات. جرّب من Chrome على أندرويد، أو من أيقونة البرنامج بعد إضافته إلى الشاشة الرئيسية على الآيفون.")];
+  else if (Notification.permission === "denied") body = [h("p",{class:"small"},"الإشعارات مرفوضة لهذا البرنامج. اسمح بها من إعدادات الموبايل (الإشعارات ← المتصفح أو ⲙⲉⲛⲣⲓⲧ)، ثم ارجع إلى هنا.")];
+  else if (P.on) body = [h("p",{class:"small", style:"font-weight:700;color:var(--ok-ink)"}, pushFather() ? "✅ التنبيهات مفعّلة على هذا الموبايل. يصلك إشعار بكل طلب اعتراف أو افتقاد جديد حتى لو كان البرنامج مغلقًا." : "✅ التنبيهات مفعّلة على هذا الموبايل. في يوم موعد اعترافك أو افتقادك يصلك تنبيه صباحًا، وآخر قبل الموعد بساعة."),
     h("div",{class:"row"},
       pushApi.test ? h("button",{class:"btn sm", id:"pushTest", onclick:e => busy(e.currentTarget, async () => { const r = await pushApi.test();
         toast(!r.server ? "إعداد التنبيهات على السيرفر غير مكتمل (رابط دالة menrit-push غير موجود). راجع خطوات التنبيهات."
           : !r.sent ? "هذا الموبايل غير مسجّل للتنبيهات. اضغط «إيقاف التنبيهات» ثم «تشغيل التنبيهات»."
           : "📨 تم إرسال تنبيه تجريبي. إذا لم يصل خلال دقيقة، فالمشكلة في دالة menrit-push على Supabase."); })},"📨 تجربة التنبيه") : null,
       h("button",{class:"btn sm ghost", id:"pushOff", onclick:e => busy(e.currentTarget, async () => { await pushApi.disable(); P.on = false; toast("تم إيقاف التنبيهات على هذا الموبايل"); })},"إيقاف التنبيهات"))];
-  else body = [h("p",{class:"small"}, pushFather() ? "أول ما حد من أولادك يطلب اعتراف أو افتقاد، هيوصلك إشعار على الموبايل حتى لو البرنامج مقفول." : "يوم ميعاد اعترافك أو افتقادك هيوصلك تنبيه على الموبايل الصبح، وتاني قبل الميعاد بساعة، حتى لو البرنامج مقفول."),
+  else body = [h("p",{class:"small"}, pushFather() ? "عندما يطلب أحد أبنائك اعترافًا أو افتقادًا يصلك إشعار على الموبايل، حتى لو كان البرنامج مغلقًا." : "في يوم موعد اعترافك أو افتقادك يصلك تنبيه على الموبايل صباحًا، وآخر قبل الموعد بساعة، حتى لو كان البرنامج مغلقًا."),
     h("div",{class:"row"}, on, compact ? h("button",{class:"btn sm ghost", onclick:()=>{ lsSet(hideKey, "1"); render(); }},"ليس الآن") : null)];
-  if (pushAdmin()) body.unshift(h("p",{class:"small muted", style:"margin:0"},"للأدمن: أي حساب جديد كمّل بياناته، أو طلب تغيير أب اعتراف، هيوصلك عليه إشعار حتى لو البرنامج مقفول."));
+  if (pushAdmin()) body.unshift(h("p",{class:"small muted", style:"margin:0"},"للأدمن: يصلك إشعار بكل حساب جديد أكمل بياناته، وبكل طلب تغيير أب اعتراف، حتى لو كان البرنامج مغلقًا."));
   return h("section",{class:"card push-card"}, h("h3",null, pushAdmin() ? "🔔 تنبيهات الحسابات الجديدة على الموبايل" : pushFather() ? "🔔 تنبيهات الطلبات على الموبايل" : "🔔 تنبيه بميعادك على الموبايل"), ...body);
+}
+// (2026-12-06) «تشغيل التنبيهات» failed: a centred box with the real reason and what to do, and (not for the admin) an automatic
+// support message with the reason and the device, at most once a day per reason on this device
+function pushFail(e){
+  const ua = navigator.userAgent || "", k = e.k || "other";
+  const android = /Android/.test(ua), ios = pushApi && pushApi.ios();
+  const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/.test(ua);
+  const tech = String((e.name && e.name !== "Error" ? e.name + ": " : "") + (e.message || "")).slice(0, 140);
+  let o;
+  if (k === "server") o = {title:"خدمة التنبيهات غير جاهزة", text:"خدمة التنبيهات غير مُجهّزة على الخادم حاليًا، والمشكلة ليست في جهازك.", list:["برجاء المحاولة لاحقًا، وقد أُبلغت إدارة البرنامج بالمشكلة."]};
+  else if (k === "denied") o = {title:"الإشعارات مرفوضة على هذا الجهاز", text:"سبق رفض الإشعارات لهذا البرنامج، لذلك لا يستطيع الجهاز تشغيلها.", list:[
+    "افتح «الإعدادات» في الموبايل ← «التطبيقات» ← " + (inApp ? "التطبيق الذي فتحت منه البرنامج" : "Chrome (أو ⲙⲉⲛⲣⲓⲧ إذا فتحته من الأيقونة)") + " ← «الإشعارات» ← «سماح».",
+    "ارجع إلى البرنامج واضغط «تشغيل التنبيهات» مرة أخرى."]};
+  else if (k === "ask") o = {info:true, title:"لم تتم الموافقة على الإشعارات", text:"لا تعمل التنبيهات إلا بعد موافقتك.", list:["اضغط «تشغيل التنبيهات» مرة أخرى، واختر «سماح» عندما يسألك الجهاز."]};
+  else if (k === "sw") o = {title:"لم يكتمل تحميل البرنامج", text:"لم يكتمل تحميل البرنامج على هذا الجهاز بعد، فتعذّر تشغيل التنبيهات.", list:["أغلق البرنامج تمامًا وافتحه مرة أخرى، ثم اضغط «تشغيل التنبيهات»."]};
+  else if (k === "save") o = {title:"تعذّر حفظ التسجيل على الخادم", text:"وافق الجهاز على الإشعارات، لكن تعذّر حفظ تسجيله على الخادم: " + cloudMsg(e), list:["تأكد من اتصال الإنترنت، ثم اضغط «تشغيل التنبيهات» مرة أخرى."]};
+  else if (k === "sub" && inApp) o = {title:"البرنامج مفتوح من داخل تطبيق آخر", text:"البرنامج مفتوح الآن داخل تطبيق آخر (مثل واتساب أو فيسبوك)، وهذه التطبيقات لا تسمح بالإشعارات.", list:[
+    "افتح البرنامج من متصفح Chrome، أو من أيقونته على الشاشة الرئيسية.", "ثم اضغط «تشغيل التنبيهات» مرة أخرى."]};
+  else if (k === "sub" && ios) o = {title:"هذا الجهاز لم يقبل التسجيل في الإشعارات", text:"على الآيفون تعمل الإشعارات فقط من أيقونة البرنامج على الشاشة الرئيسية، وعلى نظام iOS 16.4 أو أحدث.", list:[
+    "افتح البرنامج من Safari، واضغط زر المشاركة، واختر «Add to Home Screen».", "افتح البرنامج من الأيقونة، ثم اضغط «تشغيل التنبيهات»."]};
+  else if (k === "sub") o = {title:"هذا الجهاز لم يقبل التسجيل في الإشعارات", text:"رفض الجهاز التسجيل في خدمة إشعارات Google، والمشكلة ليست في بياناتك. أكثر الأسباب شيوعًا:", list:[
+    "موبايل Huawei أو Honor حديث لا توجد به خدمات Google: لا تعمل عليه إشعارات المتصفح، ويمكنك متابعة مواعيدك من داخل البرنامج.",
+    "خدمات Google Play متوقفة أو قديمة: حدّثها من متجر Play، ثم أعد تشغيل الموبايل.",
+    "البرنامج مفتوح من متصفح غير Chrome: افتحه من Chrome أو من أيقونته على الشاشة الرئيسية.",
+    "وضع توفير البيانات أو البطارية مفعّل: أوقفه مؤقتًا ثم حاول مرة أخرى."]};
+  else o = {title:"تعذّر تشغيل التنبيهات", text:"حدث خطأ غير متوقع أثناء تشغيل التنبيهات على هذا الجهاز.", list:["أغلق البرنامج وافتحه مرة أخرى، ثم اضغط «تشغيل التنبيهات». إذا تكررت المشكلة فتواصل مع الدعم الفني."]};
+  // the reason goes to support (the admin sees the device in the request); not for a dismissed question, not for the admin (support_send refuses him)
+  let sent = false;
+  if (k !== "ask" && supApi && accRole() !== "admin" && !(Store.preview)){
+    const day = "menrit_pushfail_" + k + "_" + ymd(new Date());
+    if (!lsGet(day)){ lsSet(day, "1"); sent = true;
+      const info = Object.assign(supInfo(), {pushErr:k + (tech ? " · " + tech : ""), inApp:inApp ? 1 : 0});
+      supApi.send("🔔 رسالة تلقائية: تعذّر تشغيل التنبيهات على جهازي. السبب: " + o.title + "." + (tech ? " (" + tech + ")" : ""), "push", info).catch(() => {}); } }
+  schedMsg({icon:o.info ? "💡" : "🔔", info:!!o.info, title:o.title, text:o.text, list:o.list,
+    nodes:[sent ? h("p",{class:"small muted"},"أُرسل سبب المشكلة ونوع جهازك تلقائيًا إلى الدعم الفني.") : null, tech && k !== "ask" ? h("p",{class:"small muted", dir:"ltr"}, tech) : null].filter(Boolean),
+    buttons:[["ok","حسنًا",""]]});
 }
 // أبونا's phone calendar subscribes once to a private link; every appointment he sends shows up there by itself (2026-11-05)
 let calApi = null;
@@ -7242,7 +7278,7 @@ function supInfoRows(i){
   if (!i || typeof i !== "object") return [];
   const push = i.push === "granted" ? (i.pushOn ? "مفعّلة" : "مسموحة وغير مفعّلة") : i.push === "denied" ? "مرفوضة من الجهاز" : i.push === "none" ? "غير مدعومة" : "لم تُفعّل";
   return [["النسخة", i.v], ["الجهاز", [i.dev, i.os].filter(Boolean).join(" ")], ["المتصفح", i.br], ["على الشاشة الرئيسية", i.app ? "نعم" : "لا"], ["التنبيهات", push],
-    ["الإنترنت", i.online === 0 ? "غير متصل" : i.net ? String(i.net).toUpperCase() : ""], ["الشاشة", i.scr], ["آخر خطأ", i.err]].filter(r => r[1]);
+    ["الإنترنت", i.online === 0 ? "غير متصل" : i.net ? String(i.net).toUpperCase() : ""], ["الشاشة", i.scr], ["داخل تطبيق آخر", i.inApp ? "نعم (واتساب/فيسبوك…)" : ""], ["خطأ التنبيهات", i.pushErr], ["آخر خطأ", i.err]].filter(r => r[1]);
 }
 const supAgo = ts => { const d = Date.now() - new Date(ts).getTime(); if (d < 6e4) return "الآن"; if (d < 36e5) return "منذ " + arDigits(Math.round(d / 6e4)) + " دقيقة";
   if (d < 864e5) return "منذ " + arDigits(Math.round(d / 36e5)) + " ساعة"; return fmtShort(ymd(new Date(ts))); };
@@ -9284,8 +9320,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-05a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-06a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر على أحد تشغيل التنبيهات يظهر له مربع يشرح السبب الحقيقي وطريقة الحل (مثل فتح البرنامج من داخل واتساب أو فيسبوك، أو جهاز بلا خدمات Google، أو رفض الإشعارات سابقًا). ويصلك في «الدعم الفني» طلب تلقائي فيه السبب ونوع الجهاز."],
     ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["📞","كل شخص يؤكد رقمه بنفسه","عند فتح البرنامج يُطلب من كل معترف أن يكتب رقم موبايله (دون أن يرى الرقم المسجَّل). إذا طابق المسجَّل يتأكد مباشرة، وإذا اختلف يُعرض الرقمان ويُسأل أيهما الصحيح، ويُحفظ الرقم الصحيح. ولا يمكنه استخدام البرنامج قبل أن يجيب. وفي «📊 متابعة أرقام الموبايل» ثلاثة مربعات توضح عدد من أكّدوا أرقامهم بأنفسهم (ومنهم اليوم)، ومن صحّحوا أرقامهم، ومن لم يؤكدوا بعد، واضغط على أي مربع لعرض الأسماء. تظهر النتيجة في «الإحصائيات» ← «📊 متابعة أرقام الموبايل»: من أكّد بنفسه، ومن صحّح رقمه، ومن لم يؤكد بعد. ولا حاجة لإرسال أكواد."],
     ["📊","متابعة أرقام الموبايل","في «الإحصائيات» كارت جديد «📊 متابعة أرقام الموبايل» يوضح: من أكّد رقمه (ومتى وكيف)، ومن أُرسل إليه الكود ولم يؤكد بعد، ومن لم يُرسل إليه كود، ومن رقمه به مشكلة، ومن كانت به مشكلة وتم تصحيحها ومن صحّحها. اضغط على أي سطر لعرض الأسماء، ويمكن تنزيل القائمة كاملة في ملف Excel."],
@@ -9333,6 +9370,7 @@ const NEWS = {id:"2026-12-05a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر تشغيل التنبيهات على موبايلك يظهر مربع يشرح السبب وطريقة الحل، ويُرسل السبب تلقائيًا إلى الدعم الفني."],
     ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["🔐","تأكيد أرقام أبنائك","في «الطلبات» كارت «🔐 تأكيد أرقام موبايل أبنائك»: يرسل لكل ابن كود تأكيد على واتساب واحدًا بعد الآخر، فيكتبه في «بياناتي» ويتأكد رقمه."],
     ["📵","أرقام موبايل تحتاج مراجعة","في «الطلبات» يظهر كارت بأبنائك الذين رقم موبايلهم غير صحيح أو مكرر، مع أزرار الاتصال وواتساب و«✏️ تعديل» و«🔐 إرسال كود تأكيد» و«✅ تم التأكد من الرقم». ولا يظهر الكارت إذا كانت كل الأرقام سليمة."],
@@ -9372,6 +9410,7 @@ const NEWS = {id:"2026-12-05a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر تشغيل التنبيهات على موبايلك يظهر مربع يشرح السبب وطريقة الحل، ويُرسل السبب تلقائيًا إلى الدعم الفني."],
     ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
     ["📞","تأكيد رقم الموبايل","عند فتح البرنامج يظهر رقم موبايلك المسجَّل. إذا كان صحيحًا اضغط «نعم، هذا رقمي»، وإذا كان خطأً اضغط «تعديل الرقم» واكتب الرقم الصحيح مرتين ثم «حفظ»."],
     ["📵","تأكيد رقم الموبايل","عند تغيير رقم الموبايل في «بياناتي» يُطلب كتابته مرة ثانية للتأكد من عدم وجود خطأ. وإذا أرسل إليك أب الاعتراف أو الأدمن كود تأكيد على واتساب، اكتبه في «بياناتي» في خانة «كود تأكيد رقم الموبايل»."],
@@ -9994,7 +10033,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.05-1";
+const APP_VERSION = "2026.12.06-3";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -10432,6 +10471,36 @@ function pwWaBtn(sp){
   const link = (typeof inviteLink === "function" && inviteLink() || location.href.split("#")[0]).replace(/([?&])k=[^&]*&?/, "$1").replace(/[?&]$/, "");
   const text = "سلام ونعمة 🌿\nبيانات دخولك على برنامج ⲙⲉⲛⲣⲓⲧ في "+church+":\n\nالرابط: "+link+"\nالاسم: "+sp.name+"\nكلمة السر: "+sp.pw+"\n\nبعد الدخول سيطلب منك البرنامج اختيار كلمة سر جديدة خاصة بك.";
   return h("a",{class:"btn sm wa pw-wa", href: ph ? waLink(ph, text) : "https://wa.me/?text="+encodeURIComponent(text), target:"_blank", rel:"noopener"}, "💬 إرسال عبر واتساب");
+}
+// 2026-12-06 «ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ»: كلمة سر جديدة لأي حساب في الكنيسة بدون شروط وبدون إشعار؛ يغيّرها صاحبها عند أول دخول
+// 2026-12-06 مراجعة الحماية: سجل خاص بالمطوّر وحده (كلمات السر الجديدة، تعديل الرخص، دخول إدارة الكنائس)؛ لا يراه أي أدمن أو أب أو معترف
+function devLogCard(){
+  const ROLE = {admin:"الأدمن", priest:"أب الاعتراف", supervisor:"مشرف", user:"معترف"};
+  const list = h("div",{style:"display:grid;gap:8px;max-height:420px;overflow:auto"}, h("p",{class:"small muted"},"جارٍ التحميل…"));
+  const d = h("details",{class:"gm-card", id:"devLog"}, h("summary",null,"📋 سجل عملياتك (آخر ٩٠ يومًا)"),
+    h("p",{class:"small muted", style:"margin:6px 0"},"كل كلمة سر جديدة، وكل تعديل في الرخص، وكل دخول لإدارة كنيسة، بالتاريخ والساعة. لا يظهر هذا السجل إلا لك."), list);
+  let loaded = false;
+  d.addEventListener("toggle", async () => {
+    if (!d.open || loaded) return; loaded = true;
+    let rows;
+    try { rows = await Cloud.rpc("dev_log_list", {p_days:90}); }
+    catch(e){ loaded = false; list.replaceChildren(h("p",{class:"gate-err"}, /PGRST202|Could not find the function|dev_log_list/.test(e.message||"") ? "يحتاج السيرفر إلى تحديث (تشغيل ملف SQL الجديد)." : cloudMsg(e))); return; }
+    rows = Array.isArray(rows) ? rows : [];
+    if (!rows.length){ list.replaceChildren(h("p",{class:"muted"},"لا توجد عمليات مسجَّلة بعد.")); return; }
+    list.replaceChildren(...rows.map(r => h("div",{class:"devlog-row", style:"display:grid;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px"},
+      h("span",{class:"small muted"}, fmtWhen(r.at)),
+      h("b",null, String(r.action||"")),
+      (r.name || r.church) ? h("span",{class:"small"}, [r.name ? r.name + (ROLE[r.role] ? " (" + ROLE[r.role] + ")" : "") : "", r.church ? "⛪ " + r.church : ""].filter(Boolean).join(" · ")) : null)));
+  });
+  return d;
+}
+async function gmPwAsk(a){
+  const k = await schedMsg({title:"كلمة سر جديدة", info:true, icon:"🔑", text:"سيُنشئ البرنامج كلمة سر جديدة لـ «"+a.name+"»، وسيُطلب منه تغييرها عند أول دخول. ستتوقف جلساته المفتوحة على كل الأجهزة.",
+    buttons:[["go","إنشاء كلمة السر",""],["no","رجوع","quiet"]]});
+  if (k !== "go") return; const pw = genPassword();
+  try { await Cloud.rpc("gm_password", {p_uid:a.id, p_pw:pw}); }
+  catch(x){ schedMsg({title:"لم يتم التنفيذ", text:["لم يتم تغيير كلمة السر.", cloudMsg(x)], buttons:[["ok","حسنًا",""]]}); return; }
+  Cloud.refresh("accounts/x"); Cloud.refresh("pwreq/x"); newPwDialog(a, pw);
 }
 function newPwDialog(acc, pw){
   S.draft.shownPw = {id:acc.id || "", name:acc.name, pw}; render();
@@ -10966,6 +11035,7 @@ function adminView(all, part){
         Store.mode === "cloud" && !self && a.role === "priest" && isGM() ? h("div",{class:"row"}, h("button",{class:"btn sm", id:"gmFatherPw", onclick:async e => {
           if (!confirm("إنشاء كلمة سر جديدة لـ "+a.name+"؟")) return; const b = e.currentTarget; b.disabled = true;
           try { const r = await Cloud.rpc("dev_admin_password", {p_id:S.church.id, p_uid:a.id}); newPwDialog(a, r.password); } catch(x){ toast(cloudMsg(x)); } finally { if (b.isConnected) b.disabled = false; } }},"🔑 كلمة سر جديدة لأب الاعتراف"))
+        : Store.mode === "cloud" && !self && isGM() ? h("div",{class:"row"}, h("span",{class:"small muted"},"سيُنشئ البرنامج كلمة سر جديدة، ويُطلب من صاحب الحساب تغييرها عند أول دخول."), h("button",{class:"btn sm", id:"gmAnyPw", onclick:() => gmPwAsk(a)},"🔑 كلمة سر جديدة"))
         : Store.mode === "cloud" && !self && a.role === "priest" ? h("p",{class:"small muted", style:"margin:0"},"🔒 كلمة سر أبونا محدش في الكنيسة يقدر يغيّرها، عشان ملاحظاته تفضل سر. لو نسيها يكلّم المطوّر على "+DEV.phone+".")
         : isAdmin || Store.mode !== "cloud" || a.mustChange || a.pending ? h("div",{class:"row"}, custom,
           h("button",{class:"btn sm", onclick:async()=>{ const pw = (custom.value||"").trim() || genPassword(); { const pe = pwProblem(pw, a); if (pe){ toast(pe); return; } } await setPassword(a, pw); newPwDialog(a, pw); }},"🔑 كلمة سر جديدة"))
@@ -11734,7 +11804,7 @@ async function gmHome(){
     h("div",{class:"gm-stat"}, h("b",{style:"color:var(--ok-ink)"}, arDigits(live.length)), "رخصة سارية"),
     h("div",{class:"gm-stat"}, h("b",{style:"color:var(--warn-ink)"}, arDigits(live.filter(c => left(c.expires_at) <= 30).length)), "تنتهي خلال شهر"),
     h("div",{class:"gm-stat"}, h("b",null, arDigits(list.reduce((n,c) => n + Number(c.accounts||0), 0))), "حساب")));
-  body.append(egCard());
+  body.append(egCard(), devLogCard());
   if (gmShown){ const sh = gmShown;
     body.append(h("div",{class:"gm-card", id:"gmShown"}, h("h2",null,"✅ "+sh.title), h("div",{class:"gm-code"}, sh.code),
       h("p",{class:"small muted", style:"margin:0"},"لن يظهر هذا مرة أخرى. أرسله الآن."), h("div",{class:"gm-share"}, sh.text),
@@ -12281,17 +12351,21 @@ pushApi = {
       if (r && r.key && new Uint8Array(s.options.applicationServerKey).join() !== this.keyOf(r.key).join()){ await this.enable(); return {on:true, renewed:true}; } } } catch(e){}
     return st; },
   async enable(){
-    const ui = m => { const e = new Error(m); e.ui = true; return e; };
+    // (2026-12-06) every step tags its failure (e.k), so «تشغيل التنبيهات» can explain the real reason in a box (pushFail)
+    const ui = (m, k) => { const e = new Error(m); e.ui = true; e.k = k; return e; };
+    const tag = k => x => { const e = x instanceof Error ? x : new Error(String(x)); if (!e.k) e.k = k; throw e; };
     const r = await fetch(this.fn).then(x => x.ok ? x.json() : null).catch(() => null);
-    if (!r || !r.key) throw ui("التنبيهات لسه متجهزتش على السيرفر. كلّم الأدمن.");
-    if (await Notification.requestPermission() !== "granted") throw ui("لازم توافق على الإشعارات عشان التنبيهات توصلك.");
-    const reg = await navigator.serviceWorker.ready;
+    if (!r || !r.key) throw ui("خدمة التنبيهات غير مُجهّزة على الخادم حاليًا. برجاء إبلاغ إدارة البرنامج.", "server");
+    const perm = await Promise.resolve().then(() => Notification.requestPermission()).catch(tag("perm"));
+    if (perm === "denied") throw ui("الإشعارات مرفوضة لهذا البرنامج على هذا الجهاز.", "denied");
+    if (perm !== "granted") throw ui("لم تتم الموافقة على الإشعارات.", "ask");
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(ui("لم يكتمل تحميل البرنامج على هذا الجهاز.", "sw")), 15000))]);
     const key = this.keyOf(r.key);
     let sub = await reg.pushManager.getSubscription();
     if (sub && sub.options && sub.options.applicationServerKey && new Uint8Array(sub.options.applicationServerKey).join() !== key.join()){ await sub.unsubscribe().catch(()=>{}); sub = null; }
-    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key});
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key}).catch(tag("sub"));
     const j = sub.toJSON();
-    await Cloud.rpc("save_push", {p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth});
+    await Cloud.rpc("save_push", {p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth}).catch(tag("save"));
     try { localStorage.setItem("menrit_push_on", "1"); } catch(e){}
   },
   // «📨 تجربة التنبيه»: registers this phone again when needed, then asks the server to send a test notification
