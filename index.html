@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-a8ePubrtO6SkQzopMFa/015IwHFgWsvqbLCrxnca7XM=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dptcpKzIPPHP9KCcfFC1tebQ46uj/PVGL710WmC7lnI=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-x4v4amVZ3JvVD8TejhxtGXBy+u4rLPeGl9QyBapE+gI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dptcpKzIPPHP9KCcfFC1tebQ46uj/PVGL710WmC7lnI=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -9462,7 +9462,7 @@ function newsBox(again){
       h("div",{class:"row"}, h("button",{class:"btn", id:"newsOk", onclick:close}, "حسنًا"))));
   document.body.append(box);
 }
-function newsCheck(){ if ($("#renameBox")) return; if (!$("#newsBox") && newsDue()) newsBox(false); }
+function newsCheck(){ if ($("#renameBox") || $("#moveBox")) return; if (!$("#newsBox") && newsDue()) newsBox(false); }
 // «مصباحك ينتظر» (2026-11-18): once a day, only a confessee, only while today's notebook is empty, after «الجديد» and the name notice
 function lampDayCheck(){
   if (!S.uid || S.role !== "member" || !(accRole() === "user" || (["admin","supervisor"].includes(accRole()) && S.account && S.account.father)) || Store.preview || !S.notebookLoaded || S.tab === "notebook") return;
@@ -9551,6 +9551,29 @@ function renameCheck(){
       h("label",{class:"rename-ok"}, h("input",{type:"checkbox", id:"renameRead", onchange:e => { $("#renameDone").disabled = !e.target.checked; }}), " قرأت، وسأدخل بالاسم الجديد"),
       h("div",{class:"row"}, h("button",{class:"btn", id:"renameDone", disabled:true, onclick:async e => { e.currentTarget.disabled = true;
         try { await renameApi.seen(); box.remove(); toast("✅ تمام"); newsCheck(); } catch(x){ e.currentTarget.disabled = false; toast(cloudMsg(x)); } }},"تأكيد"))));
+  document.body.append(box); return true;
+}
+// moved with his confession father to another church (2026-12-09, user): a big notice the first time he opens the app
+function moveCheck(){
+  const a = S.account; if (Store.mode !== "cloud" || !a || !a.movedFrom || Store.preview || !S.church) return false;
+  if ($("#moveBox")) return true;
+  const isF = a.role === "priest";
+  const link = (location.origin + location.pathname.replace(/[^/]*$/, "")).replace(/\/+$/, "") + "/?c=" + S.church.slug;
+  const box = h("div",{class:"news-wrap rename-wrap", id:"moveBox", role:"alertdialog", "aria-modal":"true", "aria-label":"تم نقل حسابك إلى كنيسة جديدة"},
+    h("div",{class:"news-box rename-box"},
+      h("div",{class:"rename-ic", "aria-hidden":"true"},"⛪"),
+      h("h2",null,"تم نقل حسابك إلى كنيسة جديدة"),
+      h("p",null, isF ? "تم نقل حسابك إلى كنيسة جديدة، وانتقل معك أولادك في الاعتراف بكل بياناتهم وسجلاتهم."
+        : "انتقل أب الاعتراف إلى كنيسة جديدة، وانتقل حسابك معه بكل بياناتك وسجل الاعتراف والنوتة الروحية."),
+      h("div",{class:"rename-new", id:"moveTo"}, h("bdi",null, S.church.name)),
+      h("p",{class:"small muted"},"الكنيسة السابقة: «", h("bdi",null, a.movedFrom), "»."),
+      h("p",null,"اسم الدخول وكلمة السر كما هما. ومن الآن يكون الدخول من رابط الكنيسة الجديدة:"),
+      h("p",{dir:"ltr", style:"word-break:break-all;font-weight:700", id:"moveLink"}, link),
+      isF ? null : h("p",{class:"small muted"},"إذا كان لديك ميعاد قادم في الكنيسة السابقة فقد أُلغي، ويمكنك حجز ميعاد جديد من البرنامج."),
+      h("label",{class:"rename-ok"}, h("input",{type:"checkbox", id:"moveRead", onchange:e => { $("#moveDone").disabled = !e.target.checked; }}), " قرأت"),
+      h("div",{class:"row"}, h("button",{class:"btn", id:"moveDone", disabled:true, onclick:async e => { e.currentTarget.disabled = true;
+        try { await Cloud.rpc("move_seen"); a.movedFrom = ""; if (Cloud.me) Cloud.me.moved_from = ""; box.remove(); toast("✅ تمام"); newsCheck(); }
+        catch(x){ e.currentTarget.disabled = false; toast(cloudMsg(x)); } }},"تأكيد"))));
   document.body.append(box); return true;
 }
 // ---- one-time sign-in link (2026-11-13) ----
@@ -9884,7 +9907,7 @@ function render(){
     if (el.type !== "file") keep.push([el.id, el.type === "checkbox" || el.type === "radio" ? {c:el.checked} : {v:el.value}]);
   render.scope = scope;
   app.replaceChildren(view);
-  if (!renameCheck()){ newsCheck(); phSelfCheck(); lampDayCheck(); }
+  if (!renameCheck() && !moveCheck()){ newsCheck(); phSelfCheck(); lampDayCheck(); }
   for (const [id, k] of keep){ const el = document.getElementById(id); if (!el || !app.contains(el)) continue;
     if ("c" in k) el.checked = k.c; else el.value = k.v; el.dataset.dirty = "1"; }
 }
@@ -10033,7 +10056,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.06-3";
+const APP_VERSION = "2026.12.09-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -11585,6 +11608,8 @@ function watchApproval(){
       watchApproval.at = Date.now();
       try { const me = await Cloud.rpc("me"); if (!me || !S.account) return;
         if (me.role !== role || !me.active){ clearInterval(watchApproval.t); S.gateNote = me.active ? "برجاء الدخول بالاسم وكلمة السر." : ""; logout(); return; }
+        if (me.church_id && S.church && me.church_id !== S.church.id && me.slug && !me.gm){ clearInterval(watchApproval.t);
+          try { localStorage.setItem(CHURCH_KEY, me.slug); } catch(x){} location.replace(location.pathname + "?c=" + encodeURIComponent(me.slug)); return; }
         if (me.name !== S.account.name || (me.renamed_from || "") !== (S.account.renamedFrom || "")) renameApi.refresh();
       } catch(e){}
     }, 20000);
@@ -11647,9 +11672,12 @@ listAccounts = async () => { try { return await Cloud.list("accounts"); } catch(
 function cloudAccount(me){
   S.church = {id:me.church_id, name:me.church, slug:me.slug, priest:me.priest, expires_at:me.expires_at, live:me.live};
   try { localStorage.setItem(CHURCH_KEY, me.slug); } catch(e){}
+  // (2026-12-09) moved with his father to another church: an old link (?c=old) is changed to the new one
+  try { const u = new URL(location.href), c = u.searchParams.get("c"); if (c && me.slug && c.toLowerCase() !== me.slug){ u.searchParams.set("c", me.slug); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch(e){}
+  try { const b = Bio.get(); if (b && b.uid === me.uid && b.slug && me.slug && b.slug !== me.slug){ b.slug = me.slug; Bio.put(b); } } catch(e){}
   S.fathers = me.fathers || [];
   return {id:me.uid, name:me.name, role:me.role, active:me.active, mustChange:me.must_change, photo:me.photo||"", lastLogin:me.last_login, logins:me.logins,
-    father:me.father||"", fatherName:me.father_name||"", fatherPhoto:me.father_photo||"", confessor:!!me.confessor, pwDue:me.pw_due||"", renamedFrom:me.renamed_from||""};
+    father:me.father||"", fatherName:me.father_name||"", fatherPhoto:me.father_photo||"", confessor:!!me.confessor, pwDue:me.pw_due||"", renamedFrom:me.renamed_from||"", movedFrom:me.moved_from||""};
 }
 // «ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ» (2026-11-13, user: «عاوز اعمل دمج بين الادمن والمطور»): the developer signs in once with his e-mail
 // (typed in the name box) and sees every church: the licence tools of licences.html, the fathers' passwords, and
@@ -11853,11 +11881,15 @@ async function gmHome(){
     const bFp = fSel ? h("button",{class:"btn sm quiet", onclick:e => run(e.currentTarget, e2, async () => { const f = fathers.find(x => x.uid === fSel.value);
       if (!f){ e2.textContent = "اختر أب الاعتراف أولًا."; return; } if (!confirm("إنشاء كلمة سر جديدة لـ "+f.name+" في "+c.name+"؟")) return;
       const r = await Cloud.rpc("dev_admin_password", {p_id:c.id, p_uid:f.uid}); gmShown = {title:"كلمة سر جديدة لـ "+r.name, code:r.password, text:pwText(r)}; await gmHome(); })},"🔑 كلمة سر أب الاعتراف") : null;
+    const others = list.filter(x => x.id !== c.id && x.claimed_at);
+    const bMove = fSel && others.length ? h("button",{class:"btn sm quiet gm-move", onclick:e => run(e.currentTarget, e2, async () => { const f = fathers.find(x => x.uid === fSel.value);
+      if (!f){ e2.textContent = "اختر أب الاعتراف أولًا."; return; }
+      await gmMoveFather(c, f, others, appUrl); })},"⛪ نقل أب الاعتراف إلى كنيسة أخرى") : null;
     return h("div",{class:"gm-ch"+(here ? " here" : ""), "data-slug":c.slug},
       h("div",{class:"row", style:"justify-content:space-between"}, h("h3",null, c.name), h("div",{class:"row"}, here ? h("span",{class:"pill acc"},"أنت هنا") : null, st)),
       h("div",{class:"small muted"}, "كود الكنيسة: ", h("b",{dir:"ltr"}, c.slug), " · ", h("span",{class:used >= cap ? "pill bad" : used >= cap*0.9 ? "pill warn" : ""}, arDigits(used)+" من "+arDigits(cap)+" حساب"),
         " · الرخصة حتى "+fmtShort(c.expires_at), c.last_login ? " · آخر دخول "+fmtShort(String(c.last_login).slice(0,10)) : "", c.note ? " · "+c.note : ""),
-      h("div",{class:"row"}, enter, bPw, fSel, bFp),
+      h("div",{class:"row"}, enter, bPw, fSel, bFp, bMove),
       h("details",null, h("summary",null,"⚙️ الرخصة والإعدادات"),
         h("div",{class:"gm-tools"},
           h("div",{class:"row"}, h("span",{class:"small muted"},"الرخصة حتى"), date, bDate, bExt),
@@ -11882,6 +11914,50 @@ async function gmHome(){
       h("label",null,"الرخصة حتى", f.exp), h("label",null,"أقصى عدد للحسابات", f.max), h("label",null,"ملاحظات (تظهر لك فقط)", f.note)),
     h("div",{class:"row"}, make), err));
 }
+// «⛪ نقل أب الاعتراف إلى كنيسة أخرى» (2026-12-09, user: a priest made responsible for another church takes ALL his
+// confessees with him). The new church, a check (names already used there, room), the list, then the move itself.
+async function gmMoveFather(c, f, others, appUrl){
+  const sel = h("select",{id:"gmMoveTo", style:"max-width:100%"}, h("option",{value:""},"اختر الكنيسة الجديدة…"), others.map(x => h("option",{value:x.id}, x.name + " (" + x.slug + ")")));
+  const k1 = await schedMsg({title:"نقل " + f.name + " إلى كنيسة أخرى", icon:"⛪", info:true,
+    text:["ينتقل أب الاعتراف ومعه جميع أولاده في الاعتراف، بكل بياناتهم وسجل الاعتراف والنوتة الروحية وملاحظاته الخاصة.", "الكنيسة الحالية: «" + c.name + "». اختر الكنيسة الجديدة:"],
+    nodes:[sel], buttons:[["go","متابعة",""],["no","رجوع","ghost"]]});
+  if (k1 !== "go") return;
+  const to = others.find(x => x.id === sel.value);
+  if (!to){ await schedMsg({title:"لم يتم النقل", text:["لم يتم اختيار الكنيسة الجديدة. برجاء اختيارها ثم المتابعة."]}); return; }
+  let d; try { d = await Cloud.rpc("gm_move_father", {p_father:f.uid, p_church:to.id, p_dry:true}); }
+  catch(e){ await schedMsg({title:"لا يمكن إتمام النقل", text:[gmMoveMsg(e), "لم يتم نقل أي شخص."]}); return; }
+  const conf = d.conflicts || [], ppl = (d.people || []).filter(p => p.uid !== f.uid), stay = d.stay || [];
+  if (conf.length){ await schedMsg({title:"لا يمكن إتمام النقل", text:["الأسماء التالية مستخدمة بالفعل في «" + d.to + "»، ولا يجوز تكرار اسم الدخول داخل الكنيسة الواحدة:"],
+    list:conf.map(x => x.name), after:["برجاء تعديل هذه الأسماء أولًا (بإضافة اسم الجد مثلًا) في إحدى الكنيستين، ثم إعادة المحاولة.", "لم يتم نقل أي شخص."]}); return; }
+  if (d.full){ await schedMsg({title:"لا يمكن إتمام النقل", text:["عدد الحسابات في «" + d.to + "» " + arDigits(d.used) + " من " + arDigits(d.max) + "، ولا يتسع لـ " + arDigits(d.count) + " حسابًا جديدًا.",
+    "برجاء زيادة أقصى عدد للحسابات في رخصة الكنيسة الجديدة، ثم إعادة المحاولة.", "لم يتم نقل أي شخص."]}); return; }
+  const names = ppl.map(p => p.name + (p.role === "supervisor" ? " (مشرف، يصبح معترفًا في الكنيسة الجديدة)" : "") + (p.pending ? " (في انتظار الموافقة)" : ""));
+  const k2 = await schedMsg({title:"تأكيد النقل", icon:"⛪",
+    text:["سيُنقل " + f.name + " من «" + d.from + "» إلى «" + d.to + "»" + (ppl.length ? "، ومعه " + arDigits(ppl.length) + " من أولاده في الاعتراف:" : "، وليس له أولاد في الاعتراف حاليًا.")],
+    list: names.length > 40 ? names.slice(0, 40).concat(["و" + arDigits(names.length - 40) + " آخرون"]) : names,
+    after:[...(stay.length ? ["يبقى في الكنيسة القديمة (لأنه يديرها) بلا أب اعتراف: " + stay.map(x => x.name).join("، ") + "."] : []),
+      "تُلغى المواعيد القادمة وطلبات المواعيد في الكنيسة القديمة، ويصل لكل شخص إشعار ورسالة.",
+      "اسم الدخول وكلمة السر لكل منهم كما هما، ويظهر لكل منهم عند فتح البرنامج إشعار كبير بالنقل ورابط الكنيسة الجديدة.",
+      "لا يمكن التراجع عن هذه الخطوة من البرنامج."],
+    buttons:[["go","نقل الآن",""],["no","رجوع","ghost"]]});
+  if (k2 !== "go") return;
+  let r; try { r = await Cloud.rpc("gm_move_father", {p_father:f.uid, p_church:to.id, p_dry:false}); }
+  catch(e){ await schedMsg({title:"لم يتم النقل", text:[gmMoveMsg(e), "لم يتغيّر شيء، ولم يتم نقل أي شخص."]}); return; }
+  const link = appUrl + "?c=" + (r.to_slug || to.slug);
+  gmShown = {title:"تم نقل " + f.name + " إلى " + r.to, code:arDigits(r.count) + " حسابًا" + (r.cancelled ? " · أُلغي " + arDigits(r.cancelled) + " ميعاد" : ""),
+    text:"سلام ونعمة 🌿\nتم نقل حسابك في برنامج ⲙⲉⲛⲣⲓⲧ إلى «" + r.to + "»، وانتقل معك أولادك في الاعتراف بكل بياناتهم.\n\n🔗 الرابط الجديد: " + link + "\n\nاسم الدخول وكلمة السر كما هما."};
+  await gmHome();
+}
+function gmMoveMsg(e){ const m = String((e && e.message) || e || "");
+  if (/name taken/.test(m)) return "يوجد اسم مستخدم بالفعل في الكنيسة الجديدة.";
+  if (/church full/.test(m)) return "عدد الحسابات في الكنيسة الجديدة لا يتسع لهذا النقل.";
+  if (/church not live/.test(m)) return "رخصة الكنيسة الجديدة منتهية أو موقوفة. برجاء تجديدها أولًا.";
+  if (/same church/.test(m)) return "الكنيسة الجديدة هي نفس الكنيسة الحالية.";
+  if (/not a father/.test(m)) return "هذا الحساب ليس أب اعتراف نشطًا.";
+  if (/no church/.test(m)) return "الكنيسة الجديدة غير موجودة أو لم تُفعَّل بعد.";
+  if (/path taken/.test(m)) return "توجد بيانات بنفس المسار في الكنيسة الجديدة. برجاء التواصل مع المطوّر.";
+  if (/PGRST202|Could not find the function|gm_move_father/.test(m)) return "يلزم تشغيل ملف SQL الجديد (2026.12.09-1) في Supabase أولًا.";
+  return cloudMsg(e); }
 function gmBar(){
   return h("div",{class:"gm-bar"}, h("strong",null,"🏛️ "+GM_NAME),
     h("button",{class:"btn sm", id:"gmAll", onclick:()=>gmHome()},"🏛️ كل الكنائس"));
@@ -12011,7 +12087,11 @@ async function showCloudGate(){
         const name = v("gName").trim(), pw = v("gPw"); if (!name || !pw) fail("اكتب الاسم وكلمة السر.");
         if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(name)){ await gmSignIn(name, pw); return; }
         try { await Cloud.signIn(await mailFor(slug, name), pw); }
-        catch(e){ if (!e.offline) lockFail(); if ($("#gPw")) $("#gPw").value = ""; throw e; }
+        catch(e){ let to = null;
+          // (2026-12-09) moved with his father to another church: the same name and password, in the new church
+          if (!e.offline && /Invalid login credentials/i.test(e.message || "")){ try { to = await Cloud.rpc("moved_church", {p_slug:slug, p_name:name}); } catch(x){ to = null; } }
+          if (to && slugOk(String(to)) && to !== slug){ try { await Cloud.signIn(await mailFor(to, name), pw); slug = to; try { await loadInfo(); } catch(x){} } catch(x){ to = null; } } else to = null;
+          if (!to){ if (!e.offline) lockFail(); if ($("#gPw")) $("#gPw").value = ""; throw e; } }
         lockOk();
         let me; try { me = await Cloud.rpc("touch_login"); } catch(e){ await Cloud.signOut(); fail(/no account/.test(e.message) ? "الاسم ده مش متسجّل في الكنيسة دي. لو أول مرة تدخل، دوس «حساب جديد» تحت." : cloudMsg(e)); }
         if (!me.active){ await Cloud.signOut(); fail("الحساب ده متوقف. كلّم الأدمن."); }
