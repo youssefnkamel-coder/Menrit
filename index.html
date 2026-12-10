@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-N4No9z03e5TNMSjWHXrD6qW6j+LBxSORqM4veJWkaFY=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-iFiopD9NrRjnck/1QZrLie2BEVfWSY0cIT/dYQRqda8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-E9D1S26hWC5+EbzFWjuRO2i3zdQEnGuhQlpuEVU7ESQ=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-S8OBmh64C0e4rorOrA70e1YS/HqJH3y96ZxOGLx3Jqs=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -297,6 +297,9 @@ a.btn{text-decoration:none}
 /* Kiahk (2026-12-10, user: «خليها لكيهك مش الميلاد»): the user's picture fills the whole design, slow zoom, falling snow */
 .occ[data-occ="kiahk"] .occ-photo{z-index:1;background-position:50% 36%;transform-origin:48% 38%;animation:occZoom 36s ease-in-out infinite alternate}
 .occ-layer[data-occ="kiahk"]::after{z-index:2;background:linear-gradient(180deg,rgba(6,12,34,.30),rgba(6,12,34,.42) 50%,rgba(6,12,34,.72)),radial-gradient(70% 60% at 50% 38%,rgba(6,12,34,.30),rgba(6,12,34,0))}
+/* Nativity (2026-12-10, user): the cave picture fills the whole design, slow zoom, falling snow */
+.occ[data-occ="nativity"] .occ-photo{z-index:1;background-position:50% 48%;transform-origin:50% 55%;animation:occZoom 36s ease-in-out infinite alternate}
+.occ-layer[data-occ="nativity"]::after{z-index:2;background:linear-gradient(180deg,rgba(20,10,4,.28),rgba(20,10,4,.40) 50%,rgba(20,10,4,.70)),radial-gradient(70% 60% at 50% 45%,rgba(20,10,4,.28),rgba(20,10,4,0))}
 @keyframes occZoomC{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}
 @keyframes occZoomK{from{transform:scale(1.55)}to{transform:scale(1.68) translate(-1%,.5%)}}
 @keyframes occZoom{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1%)}}
@@ -7170,7 +7173,7 @@ function frameSVG(w, h){ const m = 8, r = 16, k = 26;
 const LIST = [
   {id:"kiahk", photo:"kiahk2.jpg", name:"كيهك", when:"الشهر القبطي كيهك", chip:"شهر التسبحة", greet:"كيهك المبارك", verse:"«تعظّم نفسي الرب، وتبتهج روحي بالله مخلّصي»", ref:"لوقا ١: ٤٦، ٤٧"},
   {id:"newyear", name:"رأس السنة", when:"٣١ ديسمبر و١ يناير", chip:"سنة جديدة", greet:"سنة مباركة", verse:"«كلّلت السنة بجودك، وآثارك تقطر دسمًا»", ref:"مزمور ٦٥: ١١"},
-  {id:"nativity", name:"عيد الميلاد", when:"٧ يناير", chip:"٢٩ كيهك", greet:"ميلاد مجيد", verse:"«المجد لله في الأعالي، وعلى الأرض السلام، وبالناس المسرّة»", ref:"لوقا ٢: ١٤"},
+  {id:"nativity", photo:"nativity.jpg", name:"عيد الميلاد", when:"٧ يناير", chip:"٢٩ كيهك", greet:"ميلاد مجيد", verse:"«المجد لله في الأعالي، وعلى الأرض السلام، وبالناس المسرّة»", ref:"لوقا ٢: ١٤"},
   {id:"theophany", name:"عيد الغطاس", when:"١٩ يناير", chip:"١١ طوبة", greet:"غطاس مجيد", verse:"«هذا هو ابني الحبيب الذي به سُررت»", ref:"متى ٣: ١٧"},
   {id:"nineveh", name:"صوم نينوى", when:"ثلاثة أيام قبل الصوم الكبير", chip:"ثلاثة أيام", greet:"صوم يونان", verse:"«دعوت من ضيقي الرب فاستجابني»", ref:"يونان ٢: ٢"},
   {id:"lent", name:"الصوم الكبير", when:"٥٥ يومًا قبل القيامة", chip:"٥٥ يومًا", greet:"الصوم الكبير المقدس", verse:"«ارجعوا إليّ بكل قلوبكم، وبالصوم والبكاء والنوح»", ref:"يوئيل ٢: ١٢"},
@@ -10130,7 +10133,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.10-2";
+const APP_VERSION = "2026.12.10-3";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
