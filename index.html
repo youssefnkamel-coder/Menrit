@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-ExFS4zLLfc8eGjiSb1HonbLAqURwMjAqSPn1QpCx3I4=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-3b58xPsu+JUgUS88gFcfYj+zIZgUKQa7rsZmBQCA/xk=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-K/dKpkTiSqDi/VIJq8B5bqzZXsxTQ7LDtrl8kK1hedA=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-o9I0VLBH74R4Ug4zpWyuvFjVwapyA8mH/Ud9Nj7/f1A=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -294,6 +294,9 @@ a.btn{text-decoration:none}
 /* the painting stands in the middle; only the name ⲙⲉⲛⲣⲓⲧ gets a soft dark shade behind it (user: «اعملها في اسم منريت بس») */
 .occ-layer[data-occ="passion"] .occ-photo{filter:brightness(.82) saturate(1.05)}
 .band .hero:has(> .occ-layer[data-occ="passion"]) .hero-mn{background:rgba(14,3,5,.62);border-radius:50%;box-shadow:0 0 26px 20px rgba(14,3,5,.62)}
+/* Kiahk (2026-12-10, user: «خليها لكيهك مش الميلاد»): the user's picture fills the whole design, slow zoom, falling snow */
+.occ[data-occ="kiahk"] .occ-photo{z-index:1;background-position:50% 44%;transform-origin:42% 46%;animation:occZoom 36s ease-in-out infinite alternate}
+.occ-layer[data-occ="kiahk"]::after{z-index:2;background:linear-gradient(180deg,rgba(6,12,34,.30),rgba(6,12,34,.42) 50%,rgba(6,12,34,.72)),radial-gradient(70% 60% at 50% 38%,rgba(6,12,34,.30),rgba(6,12,34,0))}
 @keyframes occZoomC{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}
 @keyframes occZoomK{from{transform:scale(1.55)}to{transform:scale(1.68) translate(-1%,.5%)}}
 @keyframes occZoom{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1%)}}
@@ -7165,7 +7168,7 @@ function frameSVG(w, h){ const m = 8, r = 16, k = 26;
     + `<g transform="translate(${w / 2} ${m})"><path d="M-30 0 H-9 M9 0 H30" stroke="currentColor" stroke-width="2"/><path d="M0 -6 l6 6 l-6 6 l-6 -6z" fill="currentColor"/><circle r="2" fill="#fff8e0"/></g></svg>`; }
 // a design may carry a photo (a file next to the app, cloud version only): it sits over or under its moving light
 const LIST = [
-  {id:"kiahk", name:"كيهك", when:"الشهر القبطي كيهك", chip:"شهر التسبحة", greet:"كيهك المبارك", verse:"«تعظّم نفسي الرب، وتبتهج روحي بالله مخلّصي»", ref:"لوقا ١: ٤٦، ٤٧"},
+  {id:"kiahk", photo:"kiahk.jpg", name:"كيهك", when:"الشهر القبطي كيهك", chip:"شهر التسبحة", greet:"كيهك المبارك", verse:"«تعظّم نفسي الرب، وتبتهج روحي بالله مخلّصي»", ref:"لوقا ١: ٤٦، ٤٧"},
   {id:"newyear", name:"رأس السنة", when:"٣١ ديسمبر و١ يناير", chip:"سنة جديدة", greet:"سنة مباركة", verse:"«كلّلت السنة بجودك، وآثارك تقطر دسمًا»", ref:"مزمور ٦٥: ١١"},
   {id:"nativity", name:"عيد الميلاد", when:"٧ يناير", chip:"٢٩ كيهك", greet:"ميلاد مجيد", verse:"«المجد لله في الأعالي، وعلى الأرض السلام، وبالناس المسرّة»", ref:"لوقا ٢: ١٤"},
   {id:"theophany", name:"عيد الغطاس", when:"١٩ يناير", chip:"١١ طوبة", greet:"غطاس مجيد", verse:"«هذا هو ابني الحبيب الذي به سُررت»", ref:"متى ٣: ١٧"},
@@ -7220,7 +7223,8 @@ function snow(on){
   snowRaf = requestAnimationFrame(step);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && snowCv && !snowRaf) snowRaf = requestAnimationFrame(t => { snowRaf = 0; snow(false); snow(true); }); });
-const SNOW = new Set(["nativity", "newyear"]);
+const SNOW = new Set(["nativity", "newyear", "kiahk"]);  // kiahk: user «تلج» 2026-12-10
+
 // the picture of the occasion as the background of an element (the header, or the sign-in screen)
 function dress(host, id, withLine){
   const old = host.querySelector(":scope > .occ-layer"), oldLine = host.querySelector(".occ-line");
@@ -9381,8 +9385,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-09b", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-10a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","المواعيد الجديدة تبدأ في تاريخها","إذا حدّد أب الاعتراف مواعيد جديدة «تُطبَّق من» تاريخ لاحق، تبقى المواعيد الحالية متاحة للحجز حتى اليوم السابق لهذا التاريخ، ثم تبدأ المواعيد الجديدة تلقائيًا. ويظهر في «🗓️ مواعيدي» اختياران: «المواعيد الحالية» و«المواعيد الجديدة»، ويمكن تعديل الجديدة أو إلغاؤها قبل أن تبدأ. ولا تتأثر الحجوزات الموجودة."],
     ["📞","رسالة تأكيد الرقم لا تُغلق قبل التأكيد","أصبحت رسالة «تأكيد رقم الموبايل» تظهر للمعترف في كل الشاشات، ومنها «بياناتي»، ولا تُغلق إلا بعد تأكيد الرقم أو حفظ الرقم الصحيح من داخلها. وإذا تعذّر الحفظ (مثل انقطاع الإنترنت) تبقى الرسالة ظاهرة ويُكتب سبب المشكلة ليحاول مرة أخرى."],
     ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر على أحد تشغيل التنبيهات يظهر له مربع يشرح السبب الحقيقي وطريقة الحل (مثل فتح البرنامج من داخل واتساب أو فيسبوك، أو جهاز بلا خدمات Google، أو رفض الإشعارات سابقًا). ويصلك في «الدعم الفني» طلب تلقائي فيه السبب ونوع الجهاز."],
@@ -9433,6 +9438,7 @@ const NEWS = {id:"2026-12-09b", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","المواعيد الجديدة تبدأ في تاريخها","عند حفظ مواعيد جديدة «تُطبَّق من» تاريخ لاحق، تبقى مواعيدك الحالية متاحة لأبنائك حتى اليوم السابق له، ثم تبدأ المواعيد الجديدة تلقائيًا. وفي «🗓️ مواعيدي» تختار بين «المواعيد الحالية» و«المواعيد الجديدة» لتعديل أي منهما، ويمكنك إلغاء الجديدة قبل أن تبدأ. ولا تتأثر الحجوزات الموجودة."],
     ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر تشغيل التنبيهات على موبايلك يظهر مربع يشرح السبب وطريقة الحل، ويُرسل السبب تلقائيًا إلى الدعم الفني."],
     ["✨","علامة Pinshti في خلفية الشاشات","أصبحت خلفية كل شاشات البرنامج تحمل علامة مائية هادئة بختم حرف Ⲡ والصليب القبطي، في الوضعين الفاتح والغامق. وتبقى الكروت والكتابة واضحة كما هي، ولا يحتاج ذلك إلى أي إعداد."],
@@ -9474,6 +9480,7 @@ const NEWS = {id:"2026-12-09b", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","الحجز قبل تغيير المواعيد","إذا غيّر أب الاعتراف مواعيده بدءًا من تاريخ لاحق، تستطيع الحجز في مواعيده الحالية حتى ذلك التاريخ، وفي مواعيده الجديدة بعده."],
     ["📞","تأكيد رقم الموبايل من داخل الرسالة","إذا لم يكن رقم موبايلك مؤكَّدًا تظهر رسالة «تأكيد رقم الموبايل» في كل الشاشات. اكتب رقمك فيها: إذا طابق الرقم المسجَّل يتم تأكيده، وإذا اختلف يظهر الرقمان لتختار الصحيح فيُحفظ من داخل الرسالة نفسها. ولا تُغلق الرسالة إلا بعد التأكيد."],
     ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر تشغيل التنبيهات على موبايلك يظهر مربع يشرح السبب وطريقة الحل، ويُرسل السبب تلقائيًا إلى الدعم الفني."],
@@ -10123,7 +10130,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.09-3";
+const APP_VERSION = "2026.12.10-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
