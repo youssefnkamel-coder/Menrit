@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-E9D1S26hWC5+EbzFWjuRO2i3zdQEnGuhQlpuEVU7ESQ=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-S8OBmh64C0e4rorOrA70e1YS/HqJH3y96ZxOGLx3Jqs=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-uVPClYg8E0pXdJa5G+M7yJRVMYH8986HuhM6gqlGFD4=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-VmAb3KPp8TVyjo98tCAfQvObeKzymyRP78Uiprw0Z30=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -480,7 +480,7 @@ body.chat-open .chat-fab{display:none}
 .nb-cheer{display:grid;gap:4px;margin-top:6px} .nb-cheer .row{gap:6px} .nb-like.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-color:var(--gold)}
 .nb-said{color:var(--gold-ink)} .nb-word-box input{flex:1;min-width:160px}
 .nb-fword{border-color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
-.lamp-card{border-color:var(--gold)!important;background:radial-gradient(120% 90% at 85% 40%,color-mix(in srgb,#ffcf5a 16%,var(--surface)),var(--surface) 70%);display:flex;gap:14px;align-items:center}
+.lamp-card{flex-wrap:wrap;border-color:var(--gold)!important;background:radial-gradient(120% 90% at 85% 40%,color-mix(in srgb,#ffcf5a 16%,var(--surface)),var(--surface) 70%);display:flex;gap:14px;align-items:center}
 .lamp-card .lamp-art{flex:0 0 auto;width:112px;display:flex;justify-content:center}
 .lamp-card .lamp-body{flex:1;min-width:0;display:grid;gap:6px}
 .lamp-card h3{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -512,6 +512,26 @@ body.chat-open .chat-fab{display:none}
 @keyframes lampRays{to{transform:rotate(360deg)}}
 @keyframes lampSpark{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes lampUp{0%{transform:scale(.5);opacity:.3}60%{transform:scale(1.3);opacity:1}100%{transform:scale(.95);opacity:.85}}
+.hl-lamp{margin-inline-start:auto;flex:0 0 auto;display:grid;justify-items:center;gap:1px;padding:4px 10px 6px;border:1px solid var(--gold-line);border-radius:16px;background:radial-gradient(circle at 50% 38%,rgba(255,214,106,.42),transparent 68%),color-mix(in srgb,#ffcf5a 8%,var(--surface));cursor:pointer;color:var(--gold-ink);font:inherit}
+.hl-lamp:hover{box-shadow:0 0 14px rgba(240,180,41,.45)}
+.hl-lamp small{font-size:.72rem;font-weight:800;white-space:nowrap}
+.lp{flex:1 1 100%;max-width:640px;margin-inline:auto;box-sizing:border-box;border-radius:20px;padding:14px 10px 12px;background:linear-gradient(160deg,#0f2c4a,#0d3b5c 55%,#14706a);color:#fff;border:2px solid #d4a630;display:grid;gap:8px}
+.lp h4{margin:0;color:#f2d06b;text-align:center;font-size:1rem}
+.lp-row{display:flex;justify-content:space-between;align-items:flex-start;min-height:170px;gap:2px}
+.lp-s{width:16%;display:grid;justify-items:center;gap:2px;font-size:.66rem;text-align:center;line-height:1.35}
+.lp-s b{font-size:.7rem}
+.lp-s.fut{transform:translateY(46px)}
+.lp-s.fut .lamp-wrap{filter:grayscale(1) brightness(.75);opacity:.55}
+.lp-s.now .lamp-wrap{filter:drop-shadow(0 0 8px rgba(255,214,106,.9))}
+.lp-s.goal .lamp-wrap{filter:grayscale(.2) drop-shadow(0 0 10px rgba(255,214,106,.8));opacity:.9}
+.lp-tag{background:#f2d06b;color:#3b2a05;border-radius:99px;padding:0 7px;font-weight:800;white-space:nowrap}
+.lp-sub{color:#cfe3ef}
+.lp-s.goal .lp-sub{color:#f2d06b;font-weight:800}
+.lp-bar{height:8px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.lp-bar b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f2d06b,#d4a630)}
+.lp p{margin:0;text-align:center;font-size:.85rem;color:#e8f1f6}
+#lampChild{cursor:pointer}
+@media (max-width:420px){.lp-row{min-height:150px}.lp-s{font-size:.6rem}.lp-s b{font-size:.62rem}.lp-s.fut{transform:translateY(38px)}}
 @media (max-width:420px){.lamp-card{gap:10px}.lamp-card .lamp-art{width:86px}.lamp-dots i{width:23px;height:23px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){.lamp-svg .lamp-rays{animation:none}.lamp-svg .lamp-flame,.lamp-svg .lamp-core,.lamp-svg .lamp-halo{animation-duration:3.6s}}
 .nb-sum{border-color:var(--gold)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--surface)),var(--surface))}
@@ -8358,7 +8378,7 @@ function memberTabs(){
 function memberToday(){
   const wrap = h("div",{class:"dash"});
   const name = S.profile && S.profile.name ? S.profile.name.split(" ")[0] : "";
-  wrap.append(h("section",null, h("div",{class:"person-line"}, S.profile ? avatar(S.profile) : null, h("h2",null, (name ? "سلام ونعمة يا "+name : "سلام ونعمة"))),
+  wrap.append(h("section",null, h("div",{class:"person-line"}, S.profile ? avatar(S.profile) : null, h("h2",null, (name ? "سلام ونعمة يا "+name : "سلام ونعمة")), lampHello()),
     h("p",{class:"muted"},"إحنا في "+SEASONS[SEASON].name+". "+(feastsOf(TODAY).length ? "النهارده "+feastsOf(TODAY).join(" و")+"." : ""))));
   if (S.profileLoaded && !profileFilled()) wrap.append(h("div",{class:"card detail"}, h("h3",null,"أهلًا بك في البرنامج"),
     h("p",null,"ابدأ بكتابة بياناتك عشان أبونا يعرفك. بيشوفها أب اعترافك وأدمن البرنامج بس."), h("div",null, h("button",{class:"btn", onclick:()=>{S.tab="me"; render();}},"كتابة بياناتي"))));
@@ -8378,7 +8398,7 @@ function memberToday(){
   wrap.append(h("section",{class:"half"}, sectionHead("تأمل اليوم"), pick ? h("div",{class:"card"}, meditationBlock(pick), pick===personal ? h("span",{class:"pill acc", style:"width:max-content"},"مبعوت ليك مخصوص") : null) : h("div",{class:"empty"},"أبونا لسه ما بعتش تأمل النهارده.")));
   { const ms = nbMonthSum(true); if (ms) wrap.append(ms); }
   const todayNote = S.notebook.find(n=>n.date===TODAY_S);
-  wrap.append(h("section",{class:"half"}, sectionHead("النوتة الروحية", h("button",{class:"btn sm", onclick:()=>{S.tab="notebook"; render();}}, todayNote ? "كمّل نوتة النهارده" : "سجّل نوتة النهارده")), lampMini(null, null, true), notebookGrid(S.notebook)));
+  wrap.append(h("section",{class:"half"}, sectionHead("النوتة الروحية", h("button",{class:"btn sm", onclick:()=>{S.tab="notebook"; render();}}, todayNote ? "كمّل نوتة النهارده" : "سجّل نوتة النهارده")), notebookGrid(S.notebook)));
   wrap.append(h("section",null, sectionHead("قراءات اليوم"), readingCard(false)));
   return wrap;
 }
@@ -8463,7 +8483,7 @@ function memberNotebook(){
 // «مصباحك الروحي» (2026-11-17): a kerosene lamp on the notebook. Its light = the days written this week (Sunday to Saturday, 0–7);
 // its look = «fruitful weeks» (3 days or more): 1 week → brass, 3 → gold, 5 → engraved with a cross, 8 → «مصباح العذارى الحكيمات».
 // A stage never goes back (best count kept in members/<uid>.lamp.w); a missed week only dims the light. Built from the notebook rows already loaded.
-const LAMP_STAGES = [["مصباح بسيط",0],["مصباح نحاسي",1],["مصباح ذهبي",3],["مصباح منقوش بالصليب",5],["مصباح العذارى الحكيمات",8]];
+const LAMP_STAGES = [["مصباح حديد",0],["مصباح نحاسي",1],["مصباح فضي",2],["مصباح ذهبي",4],["مصباح منقوش بالصليب",6],["مصباح العذارى الحكيمات",9]];
 const LAMP_WD = [["ح","الأحد"],["ن","الاثنين"],["ث","الثلاثاء"],["ر","الأربعاء"],["خ","الخميس"],["ج","الجمعة"],["س","السبت"]];
 let LAMP_N = 0;
 const lampWrote = r => !!r && ((r.items && Object.values(r.items).some(Boolean)) || +r.metanias > 0 || !!String(r.portion || "").trim() || !!String(r.reflection || "").trim());
@@ -8482,8 +8502,9 @@ const lampDays = n => n === 1 ? "يومًا واحدًا" : n === 2 ? "يومي�
 const lampWeeks = n => n === 1 ? "أسبوع مثمر واحد" : n === 2 ? "أسبوعان مثمران" : n <= 10 ? arDigits(n) + " أسابيع مثمرة" : arDigits(n) + " أسبوعًا مثمرًا";
 const lampLeft = n => n === 1 ? "أسبوع واحد" : n === 2 ? "أسبوعان" : n <= 10 ? arDigits(n) + " أسابيع" : arDigits(n) + " أسبوعًا";
 function lampSvg(stage, lvl, size, up){
-  const L = Math.max(0, Math.min(7, lvl)) / 7, id = "lmp" + (++LAMP_N);
-  const M = [null,["#9aa5ab","#6b767c","#c9d1d5"],["#c7773a","#8a4b1f","#e9a46a"],["#e2b23c","#9a6a12","#f7dc83"],["#e2b23c","#8a5d0c","#fbe59a"],["#f0c64a","#8a5d0c","#fff1b8"]][stage];
+  const L = Math.max(0, Math.min(7, lvl)) / 7, id = "lmp" + (++LAMP_N), sn = stage;
+  const M = [null,["#5d6166","#33373b","#7c8186"],["#c7773a","#8a4b1f","#e9a46a"],["#b9c2c8","#7d878e","#eef2f4"],["#e2b23c","#9a6a12","#f7dc83"],["#e2b23c","#8a5d0c","#fbe59a"],["#f0c64a","#8a5d0c","#fff1b8"]][sn];
+  stage = [0, 1, 2, 2, 3, 4, 5][sn];
   const fh = lvl ? 10 + 22 * L : 6, fw = lvl ? 5 + 6 * L : 4, glow = 16 + 40 * L, gop = lvl ? .5 + .45 * L : 0, f = n => +n.toFixed(1);
   let s = '<defs><radialGradient id="' + id + 'g"><stop offset="0" stop-color="#ffd76a" stop-opacity="' + f(gop) + '"/><stop offset=".5" stop-color="#ffb347" stop-opacity="' + f(gop * .45) + '"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'
     + '<linearGradient id="' + id + 'm" x1="0" x2="1"><stop offset="0" stop-color="' + M[1] + '"/><stop offset=".45" stop-color="' + M[2] + '"/><stop offset="1" stop-color="' + M[1] + '"/></linearGradient>'
@@ -8508,9 +8529,16 @@ function lampSvg(stage, lvl, size, up){
   if (stage >= 4){ s += '<g fill="none" stroke="' + M[1] + '"><path d="M60 120 v16 M53 127 h14"/><circle cx="60" cy="128" r="9"/></g>'; for (const x of [38, 82]) s += '<path d="M' + x + ' 124 q4 4 0 8 q-4 -4 0 -8" fill="' + M[1] + '" opacity=".6"/>'; }
   if (stage === 5) for (const [x, y, c] of [[40, 139, "#2bb3c0"], [80, 139, "#2bb3c0"], [60, 143, "#c0392b"]]) s += '<circle cx="' + x + '" cy="' + y + '" r="3.2" fill="' + c + '" stroke="#fff1b8"/>';
   s += '<rect x="22" y="150" width="76" height="8" rx="4" fill="' + mg + '" stroke="' + M[1] + '" stroke-width=".8"/>';
+  if (sn === 1){ const ru = 1 - L;  // the more days this week, the less rust (2026-12-10, user: «يبتدي حديد مش شكله حلو، وكل ما يكتب يبقى أحلى»)
+    if (ru > 0.02){ s += '<g fill="#8a4a1c" opacity="' + f(.15 + .75 * ru) + '">';
+      for (const [x, y, rx, ry] of [[38, 130, 7, 4], [78, 138, 6, 3.5], [56, 146, 8, 3], [50, 32, 4, 2.5], [70, 110, 4, 2], [30, 154, 5, 2.2], [88, 153, 4, 2]]) s += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + f(rx * (.5 + .5 * ru)) + '" ry="' + f(ry * (.5 + .5 * ru)) + '"/>';
+      s += '</g><g fill="none" stroke="#5a3a22" stroke-width="1.2" opacity="' + f(.6 * ru) + '"><path d="M40 60 l6 8 l-3 6 M80 70 l-5 7"/></g>'
+        + '<path d="M38 70 C44 64 52 66 58 60 C66 70 76 64 82 74 L84 92 C70 88 52 96 36 90 Z" fill="#6b5a44" opacity="' + f(.35 * ru) + '"/>'; }
+    if (lvl >= 5) s += '<path d="M30 126 Q60 120 90 126" fill="none" stroke="#c9d1d5" stroke-width="1.4" opacity="' + f(.4 * L) + '"/>';
+  }
   if (stage === 5 && lvl) for (const [x, y] of [[18, 40], [102, 52], [14, 96], [106, 98]]) s += '<path d="M' + x + ' ' + (y - 5) + ' L' + (x + 1.5) + ' ' + (y - 1.5) + ' L' + (x + 5) + ' ' + y + ' L' + (x + 1.5) + ' ' + (y + 1.5) + ' L' + x + ' ' + (y + 5) + ' L' + (x - 1.5) + ' ' + (y + 1.5) + ' L' + (x - 5) + ' ' + y + ' L' + (x - 1.5) + ' ' + (y - 1.5) + 'Z" class="lamp-spark" fill="#f2d06b"/>';
   const w = document.createElement("span"); w.className = "lamp-wrap"; w.style.display = "inline-flex";
-  w.innerHTML = '<svg class="lamp-svg' + (up ? " lamp-up" : "") + (lvl ? "" : " lamp-dark") + '" viewBox="0 0 120 170" width="' + size + '" height="' + Math.round(size * 170 / 120) + '" role="img" aria-label="' + LAMP_STAGES[stage - 1][0] + '، النور ' + lvl + ' من ٧">' + s + '</svg>';
+  w.innerHTML = '<svg class="lamp-svg' + (up ? " lamp-up" : "") + (lvl ? "" : " lamp-dark") + '" viewBox="0 0 120 170" width="' + size + '" height="' + Math.round(size * 170 / 120) + '" role="img" aria-label="' + LAMP_STAGES[sn - 1][0] + '، النور ' + lvl + ' من ٧">' + s + '</svg>';
   return w;
 }
 // own lamp: the best count is kept on the server, and the light flares once when it grows
@@ -8527,25 +8555,50 @@ function lampCard(){
   const st = lampMine(); if (!st) return null;
   const say = st.lvl === 0 ? "لم تُسجَّل النوتة هذا الأسبوع بعد. سجّل اليوم ليُضاء مصباحك."
     : st.lvl === 7 ? "سجّلت كل أيام هذا الأسبوع، فصار نور مصباحك كاملًا." : "سجّلت " + lampDays(st.lvl) + " هذا الأسبوع، ونور مصباحك يزداد.";
-  const pct = st.next ? Math.round(100 * (st.w - st.from) / (st.to - st.from)) : 100;
   return h("div",{class:"card lamp-card", id:"lampCard", "data-stage":st.stage, "data-lvl":st.lvl},
     h("div",{class:"lamp-art"}, lampSvg(st.stage, st.lvl, 104, st.up)),
     h("div",{class:"lamp-body"},
       h("h3",null, "مصباحك الروحي", h("span",{class:"lamp-stage"}, st.name)),
       h("p",null, say),
       h("div",{class:"lamp-dots"}, st.days.map((d, i) => h("i",{class:(d.on ? "on " : "") + (d.today ? "today " : "") + (d.later ? "later" : ""), title:LAMP_WD[i][1] + " " + fmtShort(d.s)}, LAMP_WD[i][0]))),
-      h("div",{class:"lamp-bar"}, h("b",{style:"width:" + Math.max(4, pct) + "%"})),
-      h("p",{class:"small muted"}, (st.w ? lampWeeks(st.w) : "لا توجد أسابيع مثمرة بعد") + (st.next ? " · باقٍ " + lampLeft(st.need) + " على «" + st.next + "»" : " · بلغتَ أجمل مصباح، فحافظ على نوره")),
       h("p",{class:"small muted"}, "الأسبوع المثمر: ثلاثة أيام أو أكثر في النوتة."),
-      h("p",{class:"lamp-verse small"}, "«لِتَكُنْ أَحْقَاؤُكُمْ مُمَنْطَقَةً وَسُرُجُكُمْ مُوقَدَةً» (لو ١٢: ٣٥)")));
+      h("p",{class:"lamp-verse small"}, "«لِتَكُنْ أَحْقَاؤُكُمْ مُمَنْطَقَةً وَسُرُجُكُمْ مُوقَدَةً» (لو ١٢: ٣٥)")),
+    lampPath(st, true));
 }
 // small lamp: on the home screen (own) and on the father's card of a confessee (rows = what that card already loaded)
 function lampMini(rows, self, own){
   const st = own ? lampMine() : lampState(rows, self); if (!st) return null;
-  return h("div",{class:"lamp-mini", id:own ? "lampMini" : "lampChild", "data-stage":st.stage, "data-lvl":st.lvl},
+  const open = !own && S.draft.lampChildOpen;
+  const m = h("div",{class:"lamp-mini", id:own ? "lampMini" : "lampChild", "data-stage":st.stage, "data-lvl":st.lvl, title:own ? null : "اضغط لعرض طريق المصباح", onclick:own ? null : () => { S.draft.lampChildOpen = !open; render(); }},
     lampSvg(st.stage, st.lvl, 40, own && st.up),
     h("div",{class:"lamp-txt"}, h("b",null, (own ? "مصباحك: " : "مصباح النوتة: ") + st.name),
-      h("span",{class:"small muted"}, st.lvl ? (own ? "سجّلت " : "سجّل ") + lampDays(st.lvl) + " هذا الأسبوع · النور " + arDigits(st.lvl) + " من ٧" : "لم يُسجَّل شيء هذا الأسبوع بعد")));
+      h("span",{class:"small muted"}, st.lvl ? (own ? "سجّلت " : "سجّل ") + lampDays(st.lvl) + " هذا الأسبوع (النور " + arDigits(st.lvl) + " من ٧)" : "لم يُسجَّل شيء هذا الأسبوع بعد"),
+      own ? null : h("span",{class:"small", style:"color:var(--gold-ink)"}, open ? "▴ إخفاء طريق المصباح" : "▾ عرض طريق المصباح")));
+  return open ? h("div",{style:"display:grid;gap:8px"}, m, lampPath(st, false)) : m;
+}
+// «طريق مصباحك» (2026-12-10): all six lamps; reached ones raised, the next ones lower and faded, the last is the goal
+function lampPath(st, own){
+  const last = LAMP_STAGES.length, cur = st.stage, goal = LAMP_STAGES[last - 1];
+  const wk = n => n === 1 ? "أسبوع" : n === 2 ? "أسبوعين" : n <= 10 ? arDigits(n) + " أسابيع" : arDigits(n) + " أسبوعًا";
+  const row = LAMP_STAGES.map(([nm, need], i) => { const k = i + 1;
+    const cls = "lp-s " + (k < cur ? "done" : k === cur ? "now" : "fut") + (k === last && k !== cur ? " goal" : "");
+    const sub = k < cur ? "✓" : k === cur ? (own ? "أنت هنا" : "هنا الآن") : k === last ? "الهدف" : "بعد " + wk(need - st.w);
+    return h("div",{class:cls, "data-k":k}, lampSvg(k, k < cur ? 6 : k === cur ? st.lvl : 3, k === last ? 46 : 40),
+      h("b",null, k === last ? "العذارى" : nm.replace("مصباح ", "")), h("span",{class:k === cur ? "lp-tag" : "lp-sub"}, sub)); });
+  const say = !st.next ? (own ? "بلغتَ «" + goal[0] + "»، فحافظ على نوره." : "بلغ «" + goal[0] + "».")
+    : "باقٍ " + lampLeft(st.need) + " على «" + st.next + "»" + (cur < last - 1 ? "، و" + lampLeft(goal[1] - st.w) + " على «" + goal[0] + "»." : ".");
+  return h("div",{class:"lp", id:own ? "lampPath" : "lampPathChild"},
+    h("h4",null, own ? "طريق مصباحك" : "طريق مصباحه"),
+    h("div",{class:"lp-row"}, row),
+    h("div",{class:"lp-bar"}, h("b",{style:"width:" + Math.max(3, Math.min(100, Math.round(100 * st.w / goal[1]))) + "%"})),
+    h("p",null, (st.w ? lampWeeks(st.w) : "لا توجد أسابيع مثمرة بعد") + "، " + say));
+}
+// big lamp next to «سلام ونعمة» (confessees only): opens the notebook at the lamp card
+function lampHello(){
+  if (S.role !== "member" || !(accRole() === "user" || (["admin","supervisor"].includes(accRole()) && S.account && S.account.father))) return null;
+  const st = lampMine(); if (!st) return null;
+  return h("button",{class:"hl-lamp", id:"lampHello", type:"button", title:st.name + ": اضغط لرؤية طريق مصباحك", onclick:() => { S.tab = "notebook"; render(); setTimeout(() => { const c = $("#lampCard"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 80); }},
+    lampSvg(st.stage, st.lvl, 56, false), h("small",null, "مصباحك: " + arDigits(st.lvl) + " من ٧"));
 }
 // «🌙 تذكير بالليل» (2026-11-11): at the chosen time, when today's notebook is still empty (server job nb_nudge)
 function nbRemindRow(){
@@ -9388,8 +9441,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-10a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-10b", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","المواعيد الجديدة تبدأ في تاريخها","إذا حدّد أب الاعتراف مواعيد جديدة «تُطبَّق من» تاريخ لاحق، تبقى المواعيد الحالية متاحة للحجز حتى اليوم السابق لهذا التاريخ، ثم تبدأ المواعيد الجديدة تلقائيًا. ويظهر في «🗓️ مواعيدي» اختياران: «المواعيد الحالية» و«المواعيد الجديدة»، ويمكن تعديل الجديدة أو إلغاؤها قبل أن تبدأ. ولا تتأثر الحجوزات الموجودة."],
     ["📞","رسالة تأكيد الرقم لا تُغلق قبل التأكيد","أصبحت رسالة «تأكيد رقم الموبايل» تظهر للمعترف في كل الشاشات، ومنها «بياناتي»، ولا تُغلق إلا بعد تأكيد الرقم أو حفظ الرقم الصحيح من داخلها. وإذا تعذّر الحفظ (مثل انقطاع الإنترنت) تبقى الرسالة ظاهرة ويُكتب سبب المشكلة ليحاول مرة أخرى."],
@@ -9441,6 +9495,7 @@ const NEWS = {id:"2026-12-10a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🕯️","طريق مصباح الابن","في كارت الابن، اضغط على «مصباح النوتة» لترى «طريق مصباحه»: المراحل التي بلغها، ومرحلته الحالية، والمدة الباقية للوصول إلى «مصباح العذارى الحكيمات». وأصبحت المراحل ستًّا: حديد، ثم نحاسي، ثم فضي، ثم ذهبي، ثم منقوش بالصليب، ثم مصباح العذارى الحكيمات."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","المواعيد الجديدة تبدأ في تاريخها","عند حفظ مواعيد جديدة «تُطبَّق من» تاريخ لاحق، تبقى مواعيدك الحالية متاحة لأبنائك حتى اليوم السابق له، ثم تبدأ المواعيد الجديدة تلقائيًا. وفي «🗓️ مواعيدي» تختار بين «المواعيد الحالية» و«المواعيد الجديدة» لتعديل أي منهما، ويمكنك إلغاء الجديدة قبل أن تبدأ. ولا تتأثر الحجوزات الموجودة."],
     ["🔔","سبب واضح عند تعذّر تشغيل التنبيهات","إذا تعذّر تشغيل التنبيهات على موبايلك يظهر مربع يشرح السبب وطريقة الحل، ويُرسل السبب تلقائيًا إلى الدعم الفني."],
@@ -9483,6 +9538,7 @@ const NEWS = {id:"2026-12-10a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","الحجز قبل تغيير المواعيد","إذا غيّر أب الاعتراف مواعيده بدءًا من تاريخ لاحق، تستطيع الحجز في مواعيده الحالية حتى ذلك التاريخ، وفي مواعيده الجديدة بعده."],
     ["📞","تأكيد رقم الموبايل من داخل الرسالة","إذا لم يكن رقم موبايلك مؤكَّدًا تظهر رسالة «تأكيد رقم الموبايل» في كل الشاشات. اكتب رقمك فيها: إذا طابق الرقم المسجَّل يتم تأكيده، وإذا اختلف يظهر الرقمان لتختار الصحيح فيُحفظ من داخل الرسالة نفسها. ولا تُغلق الرسالة إلا بعد التأكيد."],
@@ -10133,7 +10189,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.10-3";
+const APP_VERSION = "2026.12.10-4";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
