@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-uVPClYg8E0pXdJa5G+M7yJRVMYH8986HuhM6gqlGFD4=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-VmAb3KPp8TVyjo98tCAfQvObeKzymyRP78Uiprw0Z30=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-p3dV/lWnno/wBW42NP1Bl7tV0UfHYQNLM+4Udx23lLg=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-MXtyOiReyTqV1q311aY/1WUzVSeGPaV77f9LaCfGE0w=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -496,6 +496,11 @@ body.chat-open .chat-fab{display:none}
 .lamp-verse{color:var(--gold-ink);font-size:.9em}
 .lamp-mini{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--gold-line);border-radius:14px;background:color-mix(in srgb,#ffcf5a 9%,var(--surface))}
 .lamp-mini .lamp-txt{display:grid;gap:2px;min-width:0}
+.quick-fill{margin:6px 0 2px;align-items:center}.quick-fill .chip-btn{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--gold) 9%,var(--surface));border-color:var(--gold-line)}
+.quick-fill .chip-btn[aria-pressed="true"]{background:var(--gold-grad);color:#3b2a05;border-color:var(--gold)}
+.free-times{display:flex;flex-wrap:wrap;gap:6px}.free-times>span{flex:1 1 100%}
+#scMsg .quick-fill{justify-content:center;margin-bottom:8px}
+#rjWhy{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--gold-line);border-radius:12px;resize:vertical}
 .lamp-svg{overflow:visible}
 .lamp-svg .lamp-flame{transform-box:fill-box;transform-origin:50% 100%;animation:lampFlick 1.9s ease-in-out infinite}
 .lamp-svg .lamp-core{transform-box:fill-box;transform-origin:50% 100%;animation:lampFlick 1.3s ease-in-out infinite reverse}
@@ -5048,8 +5053,8 @@ function idleCard(){
 const waLink = (ph, text) => "https://wa.me/"+waNum(ph)+(text ? "?text="+encodeURIComponent(text) : "");
 const fatherSign = () => S.account && accRole() === "priest" ? S.account.name : ((S.settings||{}).priestName || "أبونا");
 function whenAr(s){ const d = new Date(s); return WDAYS[d.getDay()]+" "+fmtG(d)+" الساعة "+timeAr(pad(d.getHours())+":"+pad(d.getMinutes())); }
-function apptText(p, k, when, note, place){
-  return "سلام ونعمة يا "+firstName(p.name)+" 🙏\n"+(k==="visit" ? "ميعاد الافتقاد: " : "ميعاد الاعتراف: ")+whenAr(when)+(k==="visit" ? "" : placeTxt(place))+(note ? "\n"+note : "")+"\n"+fatherSign();
+function apptText(p, k, when, note, place, moved){
+  return "سلام ونعمة يا "+firstName(p.name)+" 🙏\n"+(moved ? "نعتذر عن الموعد الذي حجزته ("+whenAr(moved)+")، والموعد الجديد هو:\n" : "")+(k==="visit" ? "ميعاد الافتقاد: " : "ميعاد الاعتراف: ")+whenAr(when)+(k==="visit" ? "" : placeTxt(place))+(note ? "\n"+note : "")+"\n"+fatherSign();
 }
 function apptCancelText(p, k, when, reason, place){
   return "سلام ونعمة يا "+firstName(p.name)+" 🙏\nنعتذر، تم إلغاء "+(k==="visit" ? "ميعاد الافتقاد" : "ميعاد الاعتراف")+": "+whenAr(when)+(k==="visit" ? "" : placeTxt(place))+(reason ? "\n"+reason : "")+"\nيمكنك حجز موعد آخر من البرنامج.\n"+fatherSign();
@@ -5457,6 +5462,42 @@ function freedWa(list){
   return list.filter(x => x && x.uid).map(x => { const p = (merged().find(y => y.id === x.uid)) || {name:x.name}, k = x.kind || "confession";
     const txt = apptCancelText(Object.assign({name:x.name}, p), k, x.when, x.reason || "", k === "visit" ? "" : placeAt(S.sched, x.when));
     return p.phone ? h("a",{class:"btn sm wa", href:waLink(p.phone, txt), target:"_blank", rel:"noopener"}, "💬 "+(p.name || x.name)) : h("p",{class:"small muted", style:"margin:0"}, (p.name || x.name)+": لا يوجد رقم موبايل"); });
+}
+const fmtWhenShort = w => { const d = new Date(w); return WDAYS[d.getDay()]+" "+arDigits(d.getDate())+"/"+arDigits(d.getMonth()+1)+"، "+timeAr(String(w).slice(11,16)); };
+const REJ_WHY = ["سأكون خارج الكنيسة في هذا اليوم", "لديّ ارتباط طارئ في هذا الموعد", "برجاء اختيار موعد آخر من الجدول", "سأتواصل معك لتحديد موعد مناسب"];
+const NOTE_QUICK = ["في مكتب أبونا بعد عشية", "برجاء الحضور قبل الموعد بخمس دقائق", "في الكنيسة"];
+// a row of tap-to-fill answers for a text box (the box keeps what the father types after)
+function quickFill(box, list, add){
+  return h("div",{class:"chips quick-fill"}, list.map(t => h("button",{type:"button", class:"chip-btn", onclick:()=>{
+    const el = typeof box === "string" ? document.getElementById(box) : box; if (!el) return;
+    el.value = add && el.value.trim() && !el.value.includes(t) ? el.value.trim()+"، "+t : t; el.focus(); }}, t)));
+}
+// the next free times in the father's own schedule (from his bookings list already loaded), for «ابعت ميعاد تاني»
+function freeTimes(kind, skip, n){
+  const sc = schedOf(S.sched, kind); if (!sc) return [];
+  const taken = new Set(((kind === "visit" ? S.vbookings : S.bookings) || []).map(b => b.id)), out = [];
+  for (let i = 0; i < 45 && out.length < n; i++){ const ds = addDaysS(TODAY_S, i);
+    for (const t of schedTimes(sc, ds)){ const w = ds+"T"+t; if (taken.has(ds+"_"+t.replace(":","")) || w === skip) continue; out.push(w); if (out.length >= n) break; } }
+  return out;
+}
+// 2026-12-12: «❌ اعتذار عن الحجز» on a booking in «الطلبات» (before it was only confirm / another time)
+async function reqReject(p, kind, r, when){
+  const why = h("textarea",{id:"rjWhy", rows:2, maxlength:300, placeholder:"السبب (اختياري)، مثلًا: سأكون خارج الكنيسة في هذا اليوم"});
+  const k = await schedMsg({title:"الاعتذار عن الحجز", info:true, icon:"❌", text:"هل تريد الاعتذار عن موعد "+p.name+"؟", list:[whenAr(when)],
+    nodes:[quickFill(why, REJ_WHY), why], after:"يصبح الموعد متاحًا لغيره، ويصله اعتذار وتنبيه في البرنامج، ويستطيع حجز موعد آخر.",
+    buttons:[["yes","نعم، أرسل الاعتذار",""],["back","رجوع","quiet"]]});
+  if (k !== "yes") return;
+  const reason = why.value.trim().slice(0, 300), x = await bookFree(r.booking, reason);
+  if (x && x.err) return void schedMsg({title:"لم يتم الاعتذار عن الحجز", text:["تعذّر الإرسال: "+x.err, "برجاء التأكد من الاتصال بالإنترنت والمحاولة مرة أخرى."]});
+  S.reqSum = null; if (S.draft.reqAlt === kind+p.id) S.draft.reqAlt = null;
+  { const m = (S.members||[]).find(x => x.id === p.id), f = REQ_KINDS[kind].field; if (m && m[f] && m[f].booking === r.booking) delete m[f];
+    const bid = String(r.booking).split("/").pop(), drop = l => (l||[]).filter(b => b.id !== bid && b.of !== r.booking);
+    if (kind === "visit") S.vbookings = drop(S.vbookings); else S.bookings = drop(S.bookings); }
+  render();
+  const one = Object.assign({kind, reason, uid:p.id, name:p.name, when}, x && x.uid ? x : {});
+  await schedMsg({title:"تم إرسال الاعتذار", info:true, icon:"✅", text:"وصل الاعتذار إلى "+p.name+" في البرنامج، وأصبح الموعد متاحًا لغيره.",
+    after:p.phone ? "يمكنك أيضًا إرسال الاعتذار على واتساب:" : [], nodes:p.phone ? [h("div",{class:"row", style:"justify-content:center"}, freedWa([one]))] : [],
+    buttons:[["ok","تم",""]]});
 }
 // asks first: «هل اعترف بالفعل قبل موعده؟», then records and frees the time
 async function apptDoneAsk(p, kind, when){
@@ -5899,17 +5940,17 @@ function priestRequests(all){
     const K = REQ_KINDS[k], idT = "t_"+k+p.id, idN = "n_"+k+p.id, sl = slotOf(r.slot);
     const def = r.date ? r.date+"T"+(r.time || (sl ? sl[2] : "18:00")) : "";
     const plList = k === "confession" ? placesOf(S.sched) : [], idP = "pl_"+k+p.id;
-    const done = async (when, note) => {
+    const done = async (when, note, moved) => {
       const place = !when || !plList.length ? "" : plList.length === 1 ? placeAt(S.sched, when) : $("#"+idP) && $("#"+idP).value !== "" ? (plList[Number($("#"+idP).value)] || "") : placeAt(S.sched, when);
-      if (when && p.phone) S.draft.waAfter = {name:p.name, phone:p.phone, text:apptText(p, k, when, note, place)};
+      if (when && p.phone) S.draft.waAfter = {name:p.name, phone:p.phone, text:apptText(p, k, when, note, place, moved)};
       const mins = when && r.mins > 0 && when === def ? r.mins : 0;
       const patch = {[K.handled]: r.id, onApp:true, [K.next+"Cancel"]: undefined}; if (when){ patch[K.next] = when; patch[K.next+"Mins"] = mins || undefined; if (k === "confession") patch.nextConfessionPlace = place || undefined; }
       await editDoc(PP()+"/"+p.id, cur => Object.assign(cur, patch));
       S.reqSum = null;
-      await Store.set("members/"+p.id+"/inbox/"+newId(), when ? Object.assign({type:K.inbox, title:K.title, when, text:note||"", reqId:r.id, at:new Date().toISOString()}, mins ? {mins} : {}, place ? {place} : {})
+      await Store.set("members/"+p.id+"/inbox/"+newId(), when ? Object.assign({type:K.inbox, title:K.title, when, text:(moved ? "تغيّر الموعد الذي حجزته ("+whenAr(moved)+") إلى هذا الموعد."+(note ? "\n" : "") : "")+(note||""), reqId:r.id, at:new Date().toISOString()}, mins ? {mins} : {}, place ? {place} : {})
         : {type:"seen", title:"أبونا شاف طلب ال"+K.label, text:"هيكلمك بنفسه يتفق معاك.", reqId:r.id, at:new Date().toISOString()});
     };
-    const multi = r.booking && r.n > 1 && r.mins > 0;
+    const multi = r.booking && r.n > 1 && r.mins > 0, altK = k+p.id, alt = !!r.booking && S.draft.reqAlt === altK;
     wrap.append(h("div",{class:"card req-card"+(multi ? " multi" : "")},
       h("div",{class:"row between"}, h("div",{class:"person-line"}, avatar(p), h("h3",null,p.name)), h("span",{class:"pill acc"}, K.emo+" "+K.label)),
       multi ? h("div",{class:"multi-banner"}, h("b",null, "⏱️ حجز "+durTxt(r.mins)), h("span",null, arDigits(r.n)+" فترات متتالية · "+spanTxt(r.time, r.mins))) : null,
@@ -5919,20 +5960,35 @@ function priestRequests(all){
       r.note ? h("div",{class:"req-note"}, h("span",null,"📝 ملاحظة منه"), h("p",null, r.note)) : null,
       h("span",{class:"small muted"},"طلب "+agoText(r.at)),
       h("div",{class:"form two"},
-        h("label",null,"الميعاد اللي هتبعته", h("input",{id:idT, type:"datetime-local", value:def})),
-        h("label",null,"رسالة معاه (اختياري)", h("input",{id:idN, placeholder: k==="visit" ? "مثلاً: هعدّي عليك أنا والشماس" : "مثلاً: في مكتب أبونا بعد عشية"})),
+        r.booking && !alt ? null : h("label",null, alt ? "اختر الوقت الجديد" : "الميعاد اللي هتبعته", h("input",{id:idT, type:"datetime-local", value:alt ? "" : def}),
+          alt ? (fr => fr.length ? h("div",{class:"chips quick-fill free-times"}, h("span",{class:"small muted"}, "أقرب مواعيد متاحة في جدولك:"),
+            fr.map(w => h("button",{type:"button", class:"chip-btn", "data-w":w, onclick:e=>{ const t = document.getElementById(idT); if (t) t.value = w;
+              e.currentTarget.parentNode.querySelectorAll(".chip-btn").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); }}, fmtWhenShort(w))))
+            : h("span",{class:"small muted"}, "لا توجد مواعيد متاحة قريبة في جدولك، اختر الوقت بنفسك."))(freeTimes(k, def.slice(0,16), 4)) : null),
+        h("label",null,"رسالة معاه (اختياري)", h("input",{id:idN, maxlength:300, placeholder: k==="visit" ? "مثلاً: هعدّي عليك أنا والشماس" : "مثلاً: في مكتب أبونا بعد عشية"}),
+          k === "visit" ? null : quickFill(idN, NOTE_QUICK, true)),
         plList.length > 1 ? h("label",null,"مكان الاعتراف", h("select",{id:idP},
           h("option",{value:""}, "حسب الجدول"+(placeAt(S.sched, def) ? " ("+placeAt(S.sched, def)+")" : "")),
           plList.map((x, i) => h("option",{value:i}, x)))) : null),
+      alt ? h("div",{class:"row req-alt"},
+        h("button",{class:"btn", id:"reqAltGo", onclick:async()=>{
+          const when = document.getElementById(idT).value;
+          if (!when) return void schedMsg({title:"اختر الوقت الجديد", info:true, icon:"🗓️", text:"برجاء اختيار اليوم والساعة للموعد الجديد أولًا.", buttons:[["ok","رجوع",""]]});
+          if (when.slice(0,16) === def.slice(0,16)) return void schedMsg({title:"هذا هو وقت الحجز نفسه", icon:"🗓️", text:"اختر وقتًا مختلفًا.", buttons:[["ok","رجوع",""]]});
+          // another time than the booked one: the booked time is free again (2026-12-12: it used to send the booked time when left unchanged)
+          await done(when, document.getElementById(idN).value.trim(), def);
+          await cancelBooking(r.booking); S.draft.reqAlt = null;
+          toast("تم إرسال الموعد الجديد إلى "+p.name); render(); }}, "📨 إرسال الموعد الجديد"),
+        h("button",{class:"btn quiet", onclick:()=>{ S.draft.reqAlt = null; render(); }}, "رجوع")) :
       h("div",{class:"row"},
         r.booking ? h("button",{class:"btn", onclick:async()=>{
           await done(def, document.getElementById(idN).value.trim()); toast("تم تأكيد الموعد لـ "+p.name); }},"✅ تأكيد الحجز") : null,
-        h("button",{class:"btn"+(r.booking?" ghost":""), onclick:async()=>{
+        r.booking ? h("button",{class:"btn ghost req-alt-open", onclick:()=>{ S.draft.reqAlt = altK; render(); setTimeout(() => { const t = document.getElementById(idT); if (t) t.focus(); }, 60); }}, "ابعت ميعاد تاني")
+        : h("button",{class:"btn", onclick:async()=>{
           const when = document.getElementById(idT).value; if(!when){ toast("اختر الموعد أولًا"); return; }
           await done(when, document.getElementById(idN).value.trim());
-          // another time than the booked one: the booked time is free again
-          if (r.booking && when !== def) await cancelBooking(r.booking);
-          toast("تم إرسال الموعد إلى "+p.name); }}, r.booking ? "ابعت ميعاد تاني" : "ابعت الميعاد"),
+          toast("تم إرسال الموعد إلى "+p.name); }}, "ابعت الميعاد"),
+        r.booking ? h("button",{class:"btn ghost req-reject", type:"button", onclick:()=>reqReject(p, k, r, def)}, "❌ اعتذار عن الحجز") : null,
         h("button",{class:"btn ghost req-done", type:"button", onclick:()=>apptDoneAsk(p, k, r.booking && r.date ? r.date+"T"+(r.time||"00:00") : "")}, k === "visit" ? "🏡 تم الافتقاد بالفعل" : "🙏 اعترف بالفعل"),
         h("button",{class:"btn quiet", onclick:async()=>{ await done(null); if (r.booking) await cancelBooking(r.booking); toast("تمت إزالته من الطلبات"); }},"تم بدون موعد"))));
   }
@@ -9441,7 +9497,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-10b", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-12a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
@@ -9495,6 +9551,8 @@ const NEWS = {id:"2026-12-10b", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["💡","إجابات جاهزة بضغطة واحدة","عند الاعتذار عن حجز تظهر أسباب جاهزة، وعند «ابعت ميعاد تاني» تظهر أقرب المواعيد المتاحة في جدولك، وتحت «رسالة معاه» رسائل جاهزة مثل «برجاء الحضور قبل الموعد بخمس دقائق». اضغط على أي منها فيُكتب وحده، ويمكنك التعديل قبل الإرسال."],
+    ["📅","تعامل أوضح مع الحجز","في «الطلبات» أصبح لكل حجز زر «❌ اعتذار عن الحجز» مع كتابة السبب إن أردت، فيصبح الموعد متاحًا لغيره ويصل الاعتذار إلى صاحبه مع رسالة واتساب جاهزة. وزر «ابعت ميعاد تاني» يطلب الآن اختيار الوقت الجديد أولًا، ولا يقبل نفس وقت الحجز، ويصل للابن أن موعده تغيّر وما هو الموعد الجديد."],
     ["🕯️","طريق مصباح الابن","في كارت الابن، اضغط على «مصباح النوتة» لترى «طريق مصباحه»: المراحل التي بلغها، ومرحلته الحالية، والمدة الباقية للوصول إلى «مصباح العذارى الحكيمات». وأصبحت المراحل ستًّا: حديد، ثم نحاسي، ثم فضي، ثم ذهبي، ثم منقوش بالصليب، ثم مصباح العذارى الحكيمات."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","المواعيد الجديدة تبدأ في تاريخها","عند حفظ مواعيد جديدة «تُطبَّق من» تاريخ لاحق، تبقى مواعيدك الحالية متاحة لأبنائك حتى اليوم السابق له، ثم تبدأ المواعيد الجديدة تلقائيًا. وفي «🗓️ مواعيدي» تختار بين «المواعيد الحالية» و«المواعيد الجديدة» لتعديل أي منهما، ويمكنك إلغاء الجديدة قبل أن تبدأ. ولا تتأثر الحجوزات الموجودة."],
@@ -9538,6 +9596,7 @@ const NEWS = {id:"2026-12-10b", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["📅","تغيير الموعد أو الاعتذار عنه","إذا اختار أبونا وقتًا آخر غير الذي حجزته، تصلك رسالة توضح أن الموعد تغيّر وما هو الموعد الجديد. وإذا اعتذر عن الحجز يصلك تنبيه بالسبب، ويمكنك حجز موعد آخر."],
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
     ["🗓️","الحجز قبل تغيير المواعيد","إذا غيّر أب الاعتراف مواعيده بدءًا من تاريخ لاحق، تستطيع الحجز في مواعيده الحالية حتى ذلك التاريخ، وفي مواعيده الجديدة بعده."],
@@ -10189,7 +10248,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.10-4";
+const APP_VERSION = "2026.12.12-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
