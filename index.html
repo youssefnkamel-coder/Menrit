@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-p3dV/lWnno/wBW42NP1Bl7tV0UfHYQNLM+4Udx23lLg=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-MXtyOiReyTqV1q311aY/1WUzVSeGPaV77f9LaCfGE0w=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-nvstuDaKF0OV1wgcct9M6Nin3t0dYErnrrBMH0VbWcI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-psVWpvv1LZ9CY0p3JyTUXVWkvS22PxcpuhhH48TGyao=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -496,6 +496,28 @@ body.chat-open .chat-fab{display:none}
 .lamp-verse{color:var(--gold-ink);font-size:.9em}
 .lamp-mini{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--gold-line);border-radius:14px;background:color-mix(in srgb,#ffcf5a 9%,var(--surface))}
 .lamp-mini .lamp-txt{display:grid;gap:2px;min-width:0}
+.ca-card{border:2px solid var(--gold-line);padding:0;overflow:hidden}
+.ca-head{display:flex;gap:12px;align-items:center;padding:12px 14px;background:linear-gradient(90deg,rgba(217,83,79,.10),transparent)}
+.ca-head h3{margin:0;font-size:1.02rem}.ca-head p{margin:2px 0 0}
+.ca-bell{flex:none;display:grid;place-items:center;font-size:1.5rem;transform-origin:50% 10%;animation:caRing 2.4s ease-in-out infinite}
+@keyframes caRing{0%,60%,100%{transform:rotate(0)}8%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}24%{transform:rotate(8deg)}32%{transform:rotate(0)}}
+.ca-chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 10px}
+.ca-list{list-style:none;margin:0;padding:0}
+.ca-row{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.ca-who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.ca-txt{display:grid;gap:1px;min-width:0}.ca-txt strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca-d{font-size:.8rem;color:#c0392b}.ca-d.never{color:#a76d00}
+.ca-sent{font-size:.72rem;width:max-content;padding:1px 7px;border-radius:8px;background:rgba(46,160,90,.14);color:#1d7a3e}
+.ca-act{display:flex;gap:6px;flex:none}
+.ca-foot{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.cd-card{text-align:center;border:2px solid var(--gold-line);background:linear-gradient(160deg,rgba(201,162,74,.12),transparent 60%);display:grid;gap:4px;justify-items:center}
+.cd-card h3{margin:2px 0;font-size:1.1rem}.cd-card p{margin:2px 0}
+.cd-dove{font-size:2.4rem;animation:cdFloat 3.2s ease-in-out infinite}
+@keyframes cdFloat{50%{transform:translateY(-6px)}}
+.cd-verse{font-size:.85rem;color:#8a6a1f;font-style:italic;margin:6px 0 !important}
+.cd-book{margin-top:4px}
+.cd-later{background:none;border:0;font:inherit;font-size:.8rem;color:var(--muted,#788);cursor:pointer;padding:6px}
+@media (prefers-reduced-motion:reduce){.ca-bell,.cd-dove{animation-duration:9s}}
 .quick-fill{margin:6px 0 2px;align-items:center}.quick-fill .chip-btn{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--gold) 9%,var(--surface));border-color:var(--gold-line)}
 .quick-fill .chip-btn[aria-pressed="true"]{background:var(--gold-grad);color:#3b2a05;border-color:var(--gold)}
 .free-times{display:flex;flex-wrap:wrap;gap:6px}.free-times>span{flex:1 1 100%}
@@ -4532,13 +4554,92 @@ function priestTabs(all){
   if (accRole() === "admin" && Store.mode !== "cloud") t.push(["admin","الأدمن", (S.pwreqs||[]).length]);
   return t;
 }
+/* ---------- «تنبيه تجاوز حد الاعتراف» (2026-12-13) ----------
+   The father: his children whose last confession is older than his number of days, longest first, without those who already
+   asked for or booked a time; one tap opens a ready WhatsApp reminder, and «ذُكِّر» (kept on this device only) shows it was sent.
+   The confessee: a gentle card on his own home screen, from the server's my_conf_due (his own date and the number only). */
+let confDueApi = null;
+const daysAr = n => n === 1 ? "يومًا واحدًا" : n === 2 ? "يومين" : n <= 10 ? arDigits(n)+" أيام" : arDigits(n)+" يومًا";
+const caHideKey = () => "menrit_calert_"+((S.account && S.account.id) || "main");
+const caRemKey = () => "menrit_crem_"+((S.account && S.account.id) || "main");
+const caRem = () => { try { return JSON.parse(lsGet(caRemKey()) || "{}") || {}; } catch(e){ return {}; } };
+function caRemind(p){
+  const m = caRem(); m[p.id] = TODAY_S;
+  for (const k of Object.keys(m)) if (m[k] < addDaysS(TODAY_S, -60)) delete m[k];
+  lsSet(caRemKey(), JSON.stringify(m)); scheduleRender();
+}
+function confRemindText(p){
+  const slug = Store.mode === "cloud" && S.church && S.church.slug;
+  const base = ((window.RUHIYA_CONFIG && window.RUHIYA_CONFIG.appUrl) || (location.origin + location.pathname.replace(/[^/]*$/, ""))).replace(/\/+$/, "");
+  return "سلام ونعمة يا "+firstName(p.name)+" 🙏\nمرّ وقت على آخر اعتراف لك، ويسعدنا أن نراك قريبًا."
+    + (p.onApp && slug ? "\nيمكنك حجز موعد الاعتراف من برنامج ⲙⲉⲛⲣⲓⲧ:\n"+base+"/?c="+encodeURIComponent(slug)+"&tab=confession" : "")
+    + "\n"+fatherSign();
+}
+function confAlertCard(overdue){
+  if (!isFatherView() || lsGet(caHideKey()) === TODAY_S) return null;
+  const now = new Date();
+  const list = overdue.filter(p => !p.request && !(p.pr && p.pr.nextConfession && new Date(p.pr.nextConfession) >= now))
+    .map(p => ({p, d: p.lastConfession ? daysBetween(parseYmd(p.lastConfession), TODAY) : null}))
+    .sort((a, b) => (a.d === null) - (b.d === null) || (b.d || 0) - (a.d || 0));
+  if (!list.length) return null;
+  const skipped = overdue.length - list.length, F = S.draft.caF || "all";
+  const long = list.filter(x => x.d !== null && x.d > 90), never = list.filter(x => x.d === null);
+  const shown = F === "long" ? long : F === "never" ? never : list, open = !!S.draft.caAll, rem = caRem();
+  const chip = (k, label, n) => n || k === "all" ? h("button",{type:"button", class:"chip-btn ca-chip", "aria-pressed": F === k ? "true" : "false",
+    onclick:()=>{ S.draft.caF = k; render(); }}, label+" "+arDigits(n)) : null;
+  const row = x => { const p = x.p, rd = rem[p.id], ago = rd ? daysBetween(parseYmd(rd), TODAY) : null, sent = ago !== null && ago <= 7;
+    return h("li",{class:"ca-row"},
+      h("button",{type:"button", class:"ca-who", onclick:()=>selectPerson(p.id)}, avatar(p),
+        h("span",{class:"ca-txt"}, h("strong",null,p.name),
+          h("span",{class:"ca-d"+(x.d === null ? " never" : "")}, x.d === null ? "لم يُسجَّل له اعتراف" : "منذ "+daysAr(x.d)),
+          sent ? h("span",{class:"ca-sent"}, ago === 0 ? "ذُكِّر اليوم" : ago === 1 ? "ذُكِّر أمس" : "ذُكِّر منذ "+daysAr(ago)) : null)),
+      p.phone ? h("span",{class:"ca-act"},
+        h("a",{class:"btn sm "+(sent ? "ghost" : "wa")+" ca-wa", href:waLink(p.phone, confRemindText(p)), target:"_blank", rel:"noopener", onclick:()=>caRemind(p)}, sent ? "💬 مرة أخرى" : "💬 تذكير"),
+        h("a",{class:"btn sm ghost ca-call", href:"tel:"+telOf(p.phone), "aria-label":"اتصل بـ "+p.name},"📞"))
+        : h("span",{class:"small muted"},"لا يوجد رقم")); };
+  return h("section",{class:"card ca-card", id:"confAlert"},
+    h("div",{class:"ca-head"}, h("span",{class:"ca-bell", "aria-hidden":"true"},"🔔"),
+      h("div",null, h("h3",null, arDigits(list.length)+" من أبنائك تجاوزوا "+arDigits(confDays())+" يومًا دون اعتراف"),
+        h("p",{class:"small muted"}, "مرتّبون من الأطول انتظارًا"+(skipped > 0 ? " · "+arDigits(skipped)+" لديهم طلب أو موعد قادم ولم يُحسبوا" : "")))),
+    long.length || never.length ? h("div",{class:"ca-chips"}, chip("all","الكل",list.length), chip("long","أكثر من ٣ أشهر",long.length), chip("never","بدون تاريخ",never.length)) : null,
+    shown.length ? h("ul",{class:"ca-list"}, (open ? shown : shown.slice(0, 5)).map(row)) : h("div",{class:"empty"},"لا يوجد أحد في هذا الاختيار."),
+    h("div",{class:"ca-foot"},
+      shown.length > 5 ? h("button",{type:"button", class:"btn sm ghost ca-more", onclick:()=>{ S.draft.caAll = !open; render(); }}, open ? "عرض أقل" : "عرض الكل ("+arDigits(shown.length)+")") : null,
+      h("button",{type:"button", class:"btn sm ghost ca-list-go", onclick:()=>{ S.draft.pf = "conf"; S.tab = "people"; render(); }}, "فتح في «أبنائي»"),
+      h("button",{type:"button", class:"btn sm ghost ca-hide", onclick:()=>{ lsSet(caHideKey(), TODAY_S); render(); }}, "إخفاء حتى الغد")));
+}
+// the confessee (role user, or an admin/supervisor who has a confession father); asks the server at most every 10 minutes
+function confDueCard(){
+  if (Store.mode !== "cloud" || Store.preview || !confDueApi || !S.account || !S.uid) return null;
+  const role = accRole(); if (!(role === "user" || ((role === "admin" || role === "supervisor") && S.account.father))) return null;
+  const C = S.confDue;
+  if (!C || (!C.busy && Date.now() - C.at > 600000)){
+    S.confDue = Object.assign(C || {}, {busy:true, at:Date.now()});
+    confDueApi.get().then(r => { S.confDue = {r:r || {}, at:Date.now()}; scheduleRender(); }).catch(() => { S.confDue = {r:null, at:Date.now()}; });
+  }
+  const r = S.confDue && S.confDue.r; if (!r || !r.ok) return null;
+  const n = dayCount(r.days) || 45, d = r.last ? daysBetween(parseYmd(r.last), TODAY) : null;
+  if (d !== null ? d <= n : !(r.since && daysBetween(parseYmd(r.since), TODAY) > n)) return null;
+  const snooze = lsGet("menrit_cdue_"+S.uid); if (snooze && snooze > TODAY_S) return null;
+  const now = new Date(), rq = S.profile && S.profile.request;
+  if (S.inbox.some(m => m.type === "appointment" && m.when && !m.cancelled && new Date(m.when) >= now)) return null;
+  if (rq && !(rq.date && rq.date < TODAY_S)) return null;
+  return h("section",{class:"card cd-card", id:"confDue"},
+    h("div",{class:"cd-dove", "aria-hidden":"true"},"🕊️"),
+    h("h3",null, d !== null ? "مرّ "+daysAr(d)+" على آخر اعتراف لك" : "لم يُسجَّل لك اعتراف منذ وقت طويل"),
+    h("p",null,"أبونا ينتظرك، والكنيسة تفرح برجوعك."),
+    h("p",{class:"small muted"}, (d !== null ? "آخر اعتراف: "+fmtShort(r.last)+" · " : "")+"المدة التي حدّدها أب الاعتراف: كل "+arDigits(n)+" يومًا"),
+    h("p",{class:"cd-verse"},"«إن اعترفنا بخطايانا فهو أمين وعادل، حتى يغفر لنا خطايانا ويطهّرنا من كل إثم» (١يو ١: ٩)"),
+    h("button",{type:"button", class:"btn cd-book", onclick:()=>{ S.draft.reqKind = "confession"; S.tab = "confession"; render(); window.scrollTo(0, 0); }},"🗓️ حجز موعد اعتراف"),
+    h("button",{type:"button", class:"cd-later", onclick:()=>{ lsSet("menrit_cdue_"+S.uid, addDaysS(TODAY_S, 7)); render(); }},"تذكيري بعد أسبوع"));
+}
 function priestToday(all){
   const occ = occasions(all, 7);
   const overdueC = all.filter(p => !p.lastConfession || daysBetween(parseYmd(p.lastConfession),TODAY) > confDays());
   const overdueV = all.filter(p => !p.lastVisit || daysBetween(parseYmd(p.lastVisit),TODAY) > visitDays());
   const reqs = all.filter(p=>p.request||p.visitReq), fresh = all.filter(p=>p.isNew);
   const stat = (n,label,tab,alert,ic) => h("button",{class:"stat"+(alert&&n?" alert":""), onclick:()=>{S.tab=tab; render();}}, icon(ic), h("b",null,arDigits(n)), h("span",null,label));
-  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), supCard(true), pushCard(true), pendingCard(), medTodayCard(), nbTodayCard());
+  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), confAlertCard(overdueC), supCard(true), pushCard(true), pendingCard(), medTodayCard(), nbTodayCard());
   const lb = S.meta && S.meta.lastBackup, lbDays = lb ? daysBetween(parseYmd(lb), TODAY) : null;
   // on the server the data is kept there and the admin takes the backups, so only the single-file version nags أبونا
   if (Store.mode !== "demo" && Store.mode !== "cloud" && (!S.account || accRole() === "admin") && (lbDays === null || lbDays > 7) && all.length) wrap.append(h("div",{class:"warnbox"},
@@ -8436,6 +8537,7 @@ function memberToday(){
   const name = S.profile && S.profile.name ? S.profile.name.split(" ")[0] : "";
   wrap.append(h("section",null, h("div",{class:"person-line"}, S.profile ? avatar(S.profile) : null, h("h2",null, (name ? "سلام ونعمة يا "+name : "سلام ونعمة")), lampHello()),
     h("p",{class:"muted"},"إحنا في "+SEASONS[SEASON].name+". "+(feastsOf(TODAY).length ? "النهارده "+feastsOf(TODAY).join(" و")+"." : ""))));
+  { const cd = confDueCard(); if (cd) wrap.append(cd); }
   if (S.profileLoaded && !profileFilled()) wrap.append(h("div",{class:"card detail"}, h("h3",null,"أهلًا بك في البرنامج"),
     h("p",null,"ابدأ بكتابة بياناتك عشان أبونا يعرفك. بيشوفها أب اعترافك وأدمن البرنامج بس."), h("div",null, h("button",{class:"btn", onclick:()=>{S.tab="me"; render();}},"كتابة بياناتي"))));
   { const pc = pwDueCard(); if (pc) wrap.append(pc); }
@@ -9497,7 +9599,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-12a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-13a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
@@ -9551,6 +9653,7 @@ const NEWS = {id:"2026-12-12a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🔔","تنبيه بمن تجاوزوا مدة الاعتراف","في أول الشاشة الرئيسية كارت يعرض أبناءك الذين تجاوزوا عدد الأيام الذي حدّدته دون اعتراف، مرتّبين من الأطول انتظارًا، دون من لديه طلب أو موعد قادم. اضغط «💬 تذكير» لإرسال رسالة واتساب جاهزة فيها رابط الحجز، فتظهر بجوار الاسم علامة «ذُكِّر» حتى لا يتكرر الإرسال."],
     ["💡","إجابات جاهزة بضغطة واحدة","عند الاعتذار عن حجز تظهر أسباب جاهزة، وعند «ابعت ميعاد تاني» تظهر أقرب المواعيد المتاحة في جدولك، وتحت «رسالة معاه» رسائل جاهزة مثل «برجاء الحضور قبل الموعد بخمس دقائق». اضغط على أي منها فيُكتب وحده، ويمكنك التعديل قبل الإرسال."],
     ["📅","تعامل أوضح مع الحجز","في «الطلبات» أصبح لكل حجز زر «❌ اعتذار عن الحجز» مع كتابة السبب إن أردت، فيصبح الموعد متاحًا لغيره ويصل الاعتذار إلى صاحبه مع رسالة واتساب جاهزة. وزر «ابعت ميعاد تاني» يطلب الآن اختيار الوقت الجديد أولًا، ولا يقبل نفس وقت الحجز، ويصل للابن أن موعده تغيّر وما هو الموعد الجديد."],
     ["🕯️","طريق مصباح الابن","في كارت الابن، اضغط على «مصباح النوتة» لترى «طريق مصباحه»: المراحل التي بلغها، ومرحلته الحالية، والمدة الباقية للوصول إلى «مصباح العذارى الحكيمات». وأصبحت المراحل ستًّا: حديد، ثم نحاسي، ثم فضي، ثم ذهبي، ثم منقوش بالصليب، ثم مصباح العذارى الحكيمات."],
@@ -9596,6 +9699,7 @@ const NEWS = {id:"2026-12-12a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🕊️","تذكير بموعد الاعتراف","إذا مرّ على آخر اعتراف لك أكثر من المدة التي حدّدها أب الاعتراف، يظهر لك في الشاشة الرئيسية تذكير هادئ وزر لحجز موعد اعتراف مباشرة. ويختفي عند حجز موعد."],
     ["📅","تغيير الموعد أو الاعتذار عنه","إذا اختار أبونا وقتًا آخر غير الذي حجزته، تصلك رسالة توضح أن الموعد تغيّر وما هو الموعد الجديد. وإذا اعتذر عن الحجز يصلك تنبيه بالسبب، ويمكنك حجز موعد آخر."],
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
@@ -10248,7 +10352,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.12-1";
+const APP_VERSION = "2026.12.13-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -12539,6 +12643,7 @@ dbApi = { usage: () => Cloud.rpc("db_usage"), detail: () => Cloud.rpc("storage_u
 onlineApi = { list: () => Cloud.rpc("online_list"), since: s => Cloud.rpc("online_since", {p_since:s}) };
 statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
+confDueApi = { get: () => Cloud.rpc("my_conf_due") };
 phoneApi = { review: () => Cloud.rpc("phone_review"), verify: (uid, on) => Cloud.rpc("phone_verify", {p_uid:uid, p_on:on !== false}),
   taken: (ph, uid) => Cloud.rpc("phone_taken", uid ? {p_phone:ph, p_uid:uid} : {p_phone:ph}),
   codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}),
