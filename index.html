@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-nvstuDaKF0OV1wgcct9M6Nin3t0dYErnrrBMH0VbWcI=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-psVWpvv1LZ9CY0p3JyTUXVWkvS22PxcpuhhH48TGyao=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-XhMKpbtb5lYHwlUbdhfKg73jeoeGQSKZEIAknGz2fNE=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-dI/OOlUJf69xMs8z60/1B1R9mfjX9KcF/Ocf4oJYZZc=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -516,6 +516,25 @@ body.chat-open .chat-fab{display:none}
 @keyframes cdFloat{50%{transform:translateY(-6px)}}
 .cd-verse{font-size:.85rem;color:#8a6a1f;font-style:italic;margin:6px 0 !important}
 .cd-book{margin-top:4px}
+.lj-row{display:flex;align-items:flex-end;justify-content:center;gap:12px}
+.lj-small{display:flex;gap:8px;align-items:flex-end}
+.jar-cell{display:grid;justify-items:center;gap:2px;font-size:.72rem;color:rgba(255,255,255,.85)}
+.lj-say{margin:0;text-align:center;color:rgba(255,255,255,.85)}
+.jar-cell.now .jar-s{filter:drop-shadow(0 0 6px rgba(242,208,107,.7))}
+.jar-oil{animation:jarWave 3.6s ease-in-out infinite}.jar-top{animation:jarWave 3.6s ease-in-out infinite}
+@keyframes jarWave{50%{transform:translateY(1px)}}
+.jar-star{transform-origin:22px 7px;animation:jarStar 2.8s ease-in-out infinite}@keyframes jarStar{50%{transform:scale(1.18);opacity:.8}}
+.lj-big{display:grid;justify-items:center;gap:1px;padding-inline-start:14px;border-inline-start:1px dashed rgba(242,208,107,.6);font-size:.8rem;color:rgba(255,255,255,.85)}
+.lj-big b{color:#f2d06b}
+.lj-big{max-width:118px;text-align:center;line-height:1.35}
+.jar-b:not(.empty) svg{filter:drop-shadow(0 3px 6px rgba(154,106,18,.35))}
+.lj-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lj-pill{font-size:.75rem;border-radius:10px;padding:3px 9px;background:color-mix(in srgb,#f2d06b 22%,var(--surface));color:var(--gold-ink,#7a5b12)}
+.lamp-aura{transform-origin:60px 76px;animation:lampAura 4s ease-in-out infinite}@keyframes lampAura{50%{transform:scale(1.05);opacity:.75}}
+.lc-card{border:2px solid var(--gold-line);padding:12px 0 4px}.lc-card h3{margin:0 14px 6px;font-size:1rem}
+.lc-d{font-size:.78rem;color:var(--gold-ink,#7a5b12)}
+#lcTxt{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--gold-line);border-radius:12px;resize:vertical}
+@media (prefers-reduced-motion:reduce){.jar-oil,.jar-top,.jar-star,.lamp-aura{animation-duration:12s}}
 .cd-later{background:none;border:0;font:inherit;font-size:.8rem;color:var(--muted,#788);cursor:pointer;padding:6px}
 @media (prefers-reduced-motion:reduce){.ca-bell,.cd-dove{animation-duration:9s}}
 .quick-fill{margin:6px 0 2px;align-items:center}.quick-fill .chip-btn{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--gold) 9%,var(--surface));border-color:var(--gold-line)}
@@ -4575,6 +4594,41 @@ function confRemindText(p){
     + (p.onApp && slug ? "\nيمكنك حجز موعد الاعتراف من برنامج ⲙⲉⲛⲣⲓⲧ:\n"+base+"/?c="+encodeURIComponent(slug)+"&tab=confession" : "")
     + "\n"+fatherSign();
 }
+let lampApi = null;
+const lcgKey = () => "menrit_lampcg_"+((S.account && S.account.id) || "main");
+const lcg = () => { try { return JSON.parse(lsGet(lcgKey()) || "{}") || {}; } catch(e){ return {}; } };
+const lcgSet = (id, m) => { const o = lcg(); o[id] = m; lsSet(lcgKey(), JSON.stringify(o)); };
+const lampStepTxt = m => m === 1 ? "وصل إلى «مصباح العذارى الحكيمات»" : "ملأ آنية كبيرة «"+jarName(m - 1)+"»";
+const lampCheerDef = (p, m) => "سلام ونعمة يا "+firstName(p.name)+"،\n"+(m === 1
+  ? "مبارك وصولك إلى «مصباح العذارى الحكيمات» في النوتة الروحية. أمانتك تفرح قلبي، والرب يحفظ نور مصباحك دائمًا، ويملأ آنيتك زيتًا."
+  : "مبارك امتلاء الآنية «"+jarName(m - 1)+"». أمانتك في النوتة الروحية تفرح قلبي، والرب يباركك ويحفظ نور مصباحك.");
+async function lampCheer(p, m){
+  const t = h("textarea",{id:"lcTxt", rows:4, maxlength:500}); t.value = lampCheerDef(p, m);
+  const k = await schedMsg({title:"تهنئة "+p.name, info:true, icon:"🕊️", text:p.name+" "+lampStepTxt(m)+". يمكنك تعديل الرسالة قبل الإرسال.", nodes:[t],
+    after:"تصله الرسالة في «الرسائل» مع تنبيه.", buttons:[["yes","إرسال التهنئة",""],["back","رجوع","quiet"]]});
+  if (k !== "yes") return;
+  const text = t.value.trim().slice(0, 500);
+  if (!text) return void schedMsg({title:"لم تُرسل التهنئة", text:"برجاء كتابة رسالة التهنئة أولًا.", buttons:[["ok","رجوع",""]]});
+  try {
+    if (Store.mode === "cloud" && !Store.preview && lampApi) await lampApi.cheer(p.id, m, text);
+    else await Store.set("members/"+p.id+"/inbox/lmp"+m, {type:"greeting", lamp:m, title:"🕊️ تهنئة من "+fatherSign(), text, at:new Date().toISOString()});
+  } catch(e){ return void schedMsg({title:"لم تُرسل التهنئة", text:["تعذّر الإرسال: "+cloudMsg(e), "برجاء التأكد من الاتصال بالإنترنت والمحاولة مرة أخرى."], buttons:[["ok","رجوع",""]]}); }
+  lcgSet(p.id, m); toast("تم إرسال التهنئة إلى "+p.name); render();
+}
+function lampCheerCard(all){
+  if (!isFatherView()) return null;
+  const done = lcg(), list = all.map(p => { const w = Math.max(0, +((p.self && p.self.lamp && p.self.lamp.w) || 0)), J = lampJarsOf(w);
+    return J && (done[p.id] || 0) < J.ms ? {p, m:J.ms, w} : null; }).filter(Boolean).sort((a, b) => b.w - a.w);
+  if (!list.length) return null;
+  return h("section",{class:"card lc-card", id:"lampCheer"},
+    h("h3",null, "🕯️ "+(list.length === 1 ? "أحد أبنائك بلغ خطوة جديدة في النوتة الروحية" : arDigits(list.length)+" من أبنائك بلغوا خطوة جديدة في النوتة الروحية")),
+    h("ul",{class:"ca-list"}, list.slice(0, 6).map(x => h("li",{class:"ca-row lc-row"},
+      h("button",{type:"button", class:"ca-who", onclick:()=>selectPerson(x.p.id)}, avatar(x.p),
+        h("span",{class:"ca-txt"}, h("strong",null, x.p.name), h("span",{class:"lc-d"}, lampStepTxt(x.m)), h("span",{class:"small muted"}, "بعد "+lampWeeks(x.w)))),
+      h("span",{class:"ca-act"},
+        h("button",{type:"button", class:"btn sm lc-go", onclick:()=>lampCheer(x.p, x.m)}, "🕊️ تهنئة"),
+        h("button",{type:"button", class:"btn sm ghost lc-x", "aria-label":"إخفاء", title:"إخفاء", onclick:()=>{ lcgSet(x.p.id, x.m); render(); }}, "✕"))))));
+}
 function confAlertCard(overdue){
   if (!isFatherView() || lsGet(caHideKey()) === TODAY_S) return null;
   const now = new Date();
@@ -4639,7 +4693,7 @@ function priestToday(all){
   const overdueV = all.filter(p => !p.lastVisit || daysBetween(parseYmd(p.lastVisit),TODAY) > visitDays());
   const reqs = all.filter(p=>p.request||p.visitReq), fresh = all.filter(p=>p.isNew);
   const stat = (n,label,tab,alert,ic) => h("button",{class:"stat"+(alert&&n?" alert":""), onclick:()=>{S.tab=tab; render();}}, icon(ic), h("b",null,arDigits(n)), h("span",null,label));
-  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), confAlertCard(overdueC), supCard(true), pushCard(true), pendingCard(), medTodayCard(), nbTodayCard());
+  const wrap = h("div",{class:"dash"}, pwDueCard(), admMsgCard(), confAlertCard(overdueC), lampCheerCard(all), supCard(true), pushCard(true), pendingCard(), medTodayCard(), nbTodayCard());
   const lb = S.meta && S.meta.lastBackup, lbDays = lb ? daysBetween(parseYmd(lb), TODAY) : null;
   // on the server the data is kept there and the admin takes the backups, so only the single-file version nags أبونا
   if (Store.mode !== "demo" && Store.mode !== "cloud" && (!S.account || accRole() === "admin") && (lbDays === null || lbDays > 7) && all.length) wrap.append(h("div",{class:"warnbox"},
@@ -8650,16 +8704,74 @@ function lampState(rows, self){
   const ws = lampWeek(TODAY_S), wrote = new Set((rows || []).filter(lampWrote).map(r => r.date)), per = {};
   for (const ds of wrote) { const k = lampWeek(ds); per[k] = (per[k] || 0) + 1; }
   const days = LAMP_WD.map((_, i) => { const d = new Date(ws + "T00:00:00"); d.setDate(d.getDate() + i); const s = ymd(d); return {s, on:wrote.has(s), today:s === TODAY_S, later:s > TODAY_S}; });
-  const lvl = days.filter(d => d.on).length, got = Object.values(per).filter(n => n >= 3).length;
-  const kept = Math.max(0, +((self && self.lamp && self.lamp.w) || 0)), w = Math.max(got, kept);
+  const lvl = days.filter(d => d.on).length, F = Object.keys(per).filter(k => per[k] >= 3).sort(), got = F.length;
+  const L0 = (self && self.lamp) || {}, kept = Math.max(0, +L0.w || 0);
+  // 2026-12-15: lamp.last = the newest fruitful week already counted, so later weeks add to the kept number
+  let w, last;
+  if (L0.last){ const add = F.filter(k => k > L0.last); w = kept + add.length; last = add.length ? add[add.length - 1] : L0.last; }
+  else { w = Math.max(got, kept); last = F.length ? F[F.length - 1] : ""; }
+  let streak = 0; { const d = new Date(ws + "T00:00:00"); if ((per[ws] || 0) < 3) d.setDate(d.getDate() - 7);
+    while ((per[ymd(d)] || 0) >= 3){ streak++; d.setDate(d.getDate() - 7); } }
   let st = 0; LAMP_STAGES.forEach(([, n], i) => { if (w >= n) st = i; });
   const next = LAMP_STAGES[st + 1];
-  return {ws, days, lvl, w, got, kept, stage:st + 1, name:LAMP_STAGES[st][0], next:next ? next[0] : "", need:next ? next[1] - w : 0, from:LAMP_STAGES[st][1], to:next ? next[1] : 0};
+  return {ws, days, lvl, w, got, kept, last, hadLast:!!L0.last, streak, jars:lampJarsOf(w), stage:st + 1, name:LAMP_STAGES[st][0], next:next ? next[0] : "", need:next ? next[1] - w : 0, from:LAMP_STAGES[st][1], to:next ? next[1] : 0};
+}
+// «أواني الزيت» (2026-12-15): after the last lamp, every fruitful week is a drop; 6 drops fill a small jar (3 at most);
+// 3 full small jars become one big jar, whose look grows: clay, copper, silver, gold, gold with jewels (then the count grows)
+const LAMP_JAR_AT = 9, JAR_DROPS = 6, BIG_JARS = [["فخارية","#9c5a33","#e0a47c"],["نحاسية","#8a4b1f","#e9a46a"],["فضية","#7d878e","#eef2f4"],["ذهبية","#9a6a12","#f7dc83"],["ذهبية مرصّعة","#8a5d0c","#fff1b8"]];
+function lampJarsOf(w){
+  if (w < LAMP_JAR_AT) return null;
+  const x = w - LAMP_JAR_AT, big = Math.floor(x / (JAR_DROPS * 3)), inSet = x % (JAR_DROPS * 3);
+  return {drops:x, big, full:Math.floor(inSet / JAR_DROPS), fill:inSet % JAR_DROPS, ms:1 + big};
+}
+const jarName = big => BIG_JARS[Math.min(big, 5) - 1][0];
+function jarSmallSvg(f){
+  const id = "jr" + (++LAMP_N), hh = f / JAR_DROPS * 44, y = 62 - hh, F = n => +n.toFixed(1);
+  const w = document.createElement("span"); w.className = "jar-s" + (f >= JAR_DROPS ? " full" : "");
+  w.innerHTML = '<svg viewBox="0 0 44 68" width="40" height="62" aria-hidden="true"><defs><linearGradient id="' + id + 'o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d46b"/><stop offset="1" stop-color="#c98a12"/></linearGradient>'
+    + '<clipPath id="' + id + 'c"><path d="M14 18 Q4 30 6 46 Q8 60 22 62 Q36 60 38 46 Q40 30 30 18 Z"/></clipPath></defs>'
+    + '<path d="M14 18 Q4 30 6 46 Q8 60 22 62 Q36 60 38 46 Q40 30 30 18 Z" fill="#fff8e6" stroke="#b98d3a" stroke-width="2"/>'
+    + '<g clip-path="url(#' + id + 'c)"><rect class="jar-oil" x="0" y="' + F(y) + '" width="44" height="' + F(hh) + '" fill="url(#' + id + 'o)"/>'
+    + (f > 0 && f < JAR_DROPS ? '<ellipse class="jar-top" cx="22" cy="' + F(y) + '" rx="18" ry="2" fill="#ffe9a3"/>' : '') + '<path class="jar-shine" d="M12 30 Q9 42 12 52" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/></g>'
+    + '<rect x="13" y="10" width="18" height="8" rx="2" fill="#d9b36a" stroke="#b98d3a"/>'
+    + (f >= JAR_DROPS ? '<path class="jar-star" d="M22 1 l2 4 4.5 .3-3.4 3 1.1 4.4-4.2-2.4-4.2 2.4 1.1-4.4-3.4-3 4.5-.3z" fill="#f5c542"/>' : '') + '</svg>';
+  return w;
+}
+function jarBigSvg(big, size){
+  const w = document.createElement("span"); w.className = "jar-b" + (big ? "" : " empty");
+  if (!big){ w.innerHTML = '<svg viewBox="0 0 80 100" width="' + size + '" height="' + Math.round(size * 1.25) + '" aria-hidden="true"><path d="M28 22 Q10 40 12 64 Q16 92 40 94 Q64 92 68 64 Q70 40 52 22 Z" fill="none" stroke="#c9b27a" stroke-width="2" stroke-dasharray="5 4"/><rect x="26" y="12" width="28" height="11" rx="3" fill="none" stroke="#c9b27a" stroke-dasharray="4 3"/></svg>'; return w; }
+  const i = Math.min(big, 5) - 1, [, c1, c2] = BIG_JARS[i], id = "jb" + (++LAMP_N);
+  w.innerHTML = '<svg viewBox="0 0 80 100" width="' + size + '" height="' + Math.round(size * 1.25) + '" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset=".5" stop-color="' + c2 + '"/><stop offset="1" stop-color="' + c1 + '"/></linearGradient></defs>'
+    + '<path d="M28 22 Q10 40 12 64 Q16 92 40 94 Q64 92 68 64 Q70 40 52 22 Z" fill="url(#' + id + ')" stroke="' + c1 + '" stroke-width="2"/>'
+    + '<path d="M18 40 Q6 40 8 54" fill="none" stroke="' + c1 + '" stroke-width="3"/><path d="M62 40 Q74 40 72 54" fill="none" stroke="' + c1 + '" stroke-width="3"/>'
+    + '<rect x="26" y="12" width="28" height="11" rx="3" fill="' + c2 + '" stroke="' + c1 + '"/>'
+    + (i >= 1 ? '<path d="M16 60 Q40 68 64 60" fill="none" stroke="' + c2 + '" stroke-width="2" opacity=".8"/>' : '')
+    + (i >= 3 ? '<path d="M40 40v16M33 48h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' : '')
+    + (i >= 4 ? '<circle cx="40" cy="74" r="4" fill="#d6336c" stroke="#fff1b8"/><circle cx="27" cy="72" r="3" fill="#1c7ed6" stroke="#fff1b8"/><circle cx="53" cy="72" r="3" fill="#2f9e44" stroke="#fff1b8"/>' : '')
+    + (i >= 2 ? '<ellipse class="jar-shine" cx="27" cy="50" rx="4" ry="12" fill="#fff" opacity=".35"/>' : '') + '</svg>';
+  return w;
+}
+// the jars under the last lamp (replaces «طريق مصباحك», which is complete)
+function lampJars(st, own){
+  const J = st.jars; if (!J) return null;
+  const smalls = [0, 1, 2].map(i => { const f = i < J.full ? JAR_DROPS : i === J.full ? J.fill : 0;
+    return h("div",{class:"jar-cell"+(i === J.full ? " now" : ""), "data-fill":f}, jarSmallSvg(f), h("span",null, f >= JAR_DROPS ? "ممتلئة" : arDigits(f)+" من "+arDigits(JAR_DROPS))); });
+  const left = JAR_DROPS - J.fill;
+  return h("div",{class:"lp lj", id:own ? "lampJars" : "lampJarsChild"},
+    h("h4",null, own ? "وصلتَ إلى الهدف ✨ الزيت في الآنية" : "وصل إلى الهدف ✨ الزيت في الآنية"),
+    h("p",{class:"small lj-say"}, "كل أسبوع مثمر يضيف قطرة زيت، و"+arDigits(JAR_DROPS)+" قطرات تملأ آنية صغيرة. عند امتلاء ثلاث آنيات تصبح آنية كبيرة."),
+    h("div",{class:"lj-row"}, h("div",{class:"lj-small"}, smalls),
+      h("div",{class:"lj-big", "data-big":J.big}, jarBigSvg(J.big, 58),
+        h("b",null, J.big ? "آنية "+jarName(J.big)+(J.big > 5 ? " ×"+arDigits(J.big - 4) : "") : "الآنية الكبيرة"),
+        h("span",{class:"small"}, J.big ? (J.big === 1 ? "امتلأت آنية كبيرة واحدة" : J.big === 2 ? "امتلأت آنيتان كبيرتان" : J.big <= 10 ? "امتلأت "+arDigits(J.big)+" آنيات كبيرة" : "امتلأت "+arDigits(J.big)+" آنية كبيرة") : "بعد امتلاء الثلاث"))),
+    h("div",{class:"lj-pills"},
+      st.streak >= 2 ? h("span",{class:"lj-pill"}, st.streak === 2 ? "أسبوعان مثمران متتاليان" : st.streak <= 10 ? arDigits(st.streak)+" أسابيع مثمرة متتالية" : arDigits(st.streak)+" أسبوعًا مثمرًا متتاليًا") : null,
+      h("span",{class:"lj-pill"}, "باقٍ "+lampWeeks(left) + " على امتلاء "+(J.full === 2 ? "الآنية الثالثة، فتصبح آنية كبيرة «"+jarName(Math.min(J.big + 1, 5))+"»" : "الآنية"))));
 }
 const lampDays = n => n === 1 ? "يومًا واحدًا" : n === 2 ? "يومين" : arDigits(n) + " أيام";
 const lampWeeks = n => n === 1 ? "أسبوع مثمر واحد" : n === 2 ? "أسبوعان مثمران" : n <= 10 ? arDigits(n) + " أسابيع مثمرة" : arDigits(n) + " أسبوعًا مثمرًا";
 const lampLeft = n => n === 1 ? "أسبوع واحد" : n === 2 ? "أسبوعان" : n <= 10 ? arDigits(n) + " أسابيع" : arDigits(n) + " أسبوعًا";
-function lampSvg(stage, lvl, size, up){
+function lampSvg(stage, lvl, size, up, big){
   const L = Math.max(0, Math.min(7, lvl)) / 7, id = "lmp" + (++LAMP_N), sn = stage;
   const M = [null,["#5d6166","#33373b","#7c8186"],["#c7773a","#8a4b1f","#e9a46a"],["#b9c2c8","#7d878e","#eef2f4"],["#e2b23c","#9a6a12","#f7dc83"],["#e2b23c","#8a5d0c","#fbe59a"],["#f0c64a","#8a5d0c","#fff1b8"]][sn];
   stage = [0, 1, 2, 2, 3, 4, 5][sn];
@@ -8670,6 +8782,7 @@ function lampSvg(stage, lvl, size, up){
     + '<linearGradient id="' + id + 's" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".3" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>';
   const mg = 'url(#' + id + 'm)';
   if (stage === 5 && lvl){ s += '<g class="lamp-rays">'; for (let a = 0; a < 12; a++){ const r = a * Math.PI / 6; s += '<line x1="' + f(60 + 30 * Math.cos(r)) + '" y1="' + f(72 + 30 * Math.sin(r)) + '" x2="' + f(60 + (48 + 8 * L) * Math.cos(r)) + '" y2="' + f(72 + (48 + 8 * L) * Math.sin(r)) + '" stroke="#f2d06b" stroke-width="2" stroke-linecap="round" opacity="' + f(.3 + .5 * L) + '"/>'; } s += '</g>'; }
+  if (sn === 6 && big > 0){ s += '<g class="lamp-aura">'; for (let i = 0; i < Math.min(big, 5); i++) s += '<circle cx="60" cy="76" r="' + (38 + i * 5) + '" fill="none" stroke="#f2d06b" stroke-width="' + (i === 0 ? 2.2 : 1.4) + '" opacity="' + f(.55 - i * .08) + '"/>'; s += '</g>'; }
   s += '<g class="lamp-halo"><circle cx="60" cy="74" r="' + f(glow) + '" fill="url(#' + id + 'g)"/></g>';
   s += '<path d="M24 118 Q14 60 60 22 Q106 60 96 118" fill="none" stroke="' + M[1] + '" stroke-width="2.5"/>';
   s += '<rect x="46" y="28" width="28" height="10" rx="3" fill="' + mg + '"/>';
@@ -8703,8 +8816,10 @@ function lampSvg(stage, lvl, size, up){
 function lampMine(){
   if (!S.uid) return null;
   const st = lampState(S.notebook, S.profile);
-  if (S.notebookLoaded && S.profile && !Store.preview && st.got > st.kept && S.lampSaving !== st.got){ S.lampSaving = st.got;
-    Store.update("members/" + S.uid, {lamp:{w:st.got}}).then(() => { if (S.profile) S.profile.lamp = {w:st.got}; }).catch(() => { S.lampSaving = null; }); }
+  const sk = st.w + "|" + st.last;
+  if (S.notebookLoaded && S.profile && !Store.preview && (st.w > st.kept || (!st.hadLast && st.last)) && S.lampSaving !== sk){ S.lampSaving = sk;
+    const v = {w:st.w, last:st.last};
+    Store.update("members/" + S.uid, {lamp:v}).then(() => { if (S.profile) S.profile.lamp = v; }).catch(() => { S.lampSaving = null; }); }
   const k = "menrit_lamp_" + S.uid + "_" + st.ws, was = +(lsGet(k) || 0);
   st.up = S.notebookLoaded && st.lvl > was; if (st.up) lsSet(k, String(st.lvl));
   return st;
@@ -8714,25 +8829,25 @@ function lampCard(){
   const say = st.lvl === 0 ? "لم تُسجَّل النوتة هذا الأسبوع بعد. سجّل اليوم ليُضاء مصباحك."
     : st.lvl === 7 ? "سجّلت كل أيام هذا الأسبوع، فصار نور مصباحك كاملًا." : "سجّلت " + lampDays(st.lvl) + " هذا الأسبوع، ونور مصباحك يزداد.";
   return h("div",{class:"card lamp-card", id:"lampCard", "data-stage":st.stage, "data-lvl":st.lvl},
-    h("div",{class:"lamp-art"}, lampSvg(st.stage, st.lvl, 104, st.up)),
+    h("div",{class:"lamp-art"}, lampSvg(st.stage, st.lvl, 104, st.up, st.jars && st.jars.big)),
     h("div",{class:"lamp-body"},
       h("h3",null, "مصباحك الروحي", h("span",{class:"lamp-stage"}, st.name)),
       h("p",null, say),
       h("div",{class:"lamp-dots"}, st.days.map((d, i) => h("i",{class:(d.on ? "on " : "") + (d.today ? "today " : "") + (d.later ? "later" : ""), title:LAMP_WD[i][1] + " " + fmtShort(d.s)}, LAMP_WD[i][0]))),
       h("p",{class:"small muted"}, "الأسبوع المثمر: ثلاثة أيام أو أكثر في النوتة."),
-      h("p",{class:"lamp-verse small"}, "«لِتَكُنْ أَحْقَاؤُكُمْ مُمَنْطَقَةً وَسُرُجُكُمْ مُوقَدَةً» (لو ١٢: ٣٥)")),
-    lampPath(st, true));
+      h("p",{class:"lamp-verse small"}, st.jars ? "«وَأَمَّا الْحَكِيمَاتُ فَأَخَذْنَ زَيْتًا فِي آنِيَتِهِنَّ مَعَ مَصَابِيحِهِنَّ» (مت ٢٥: ٤)" : "«لِتَكُنْ أَحْقَاؤُكُمْ مُمَنْطَقَةً وَسُرُجُكُمْ مُوقَدَةً» (لو ١٢: ٣٥)")),
+    st.jars ? lampJars(st, true) : lampPath(st, true));
 }
 // small lamp: on the home screen (own) and on the father's card of a confessee (rows = what that card already loaded)
 function lampMini(rows, self, own){
   const st = own ? lampMine() : lampState(rows, self); if (!st) return null;
   const open = !own && S.draft.lampChildOpen;
   const m = h("div",{class:"lamp-mini", id:own ? "lampMini" : "lampChild", "data-stage":st.stage, "data-lvl":st.lvl, title:own ? null : "اضغط لعرض طريق المصباح", onclick:own ? null : () => { S.draft.lampChildOpen = !open; render(); }},
-    lampSvg(st.stage, st.lvl, 40, own && st.up),
+    lampSvg(st.stage, st.lvl, 40, own && st.up, st.jars && st.jars.big),
     h("div",{class:"lamp-txt"}, h("b",null, (own ? "مصباحك: " : "مصباح النوتة: ") + st.name),
       h("span",{class:"small muted"}, st.lvl ? (own ? "سجّلت " : "سجّل ") + lampDays(st.lvl) + " هذا الأسبوع (النور " + arDigits(st.lvl) + " من ٧)" : "لم يُسجَّل شيء هذا الأسبوع بعد"),
       own ? null : h("span",{class:"small", style:"color:var(--gold-ink)"}, open ? "▴ إخفاء طريق المصباح" : "▾ عرض طريق المصباح")));
-  return open ? h("div",{style:"display:grid;gap:8px"}, m, lampPath(st, false)) : m;
+  return open ? h("div",{style:"display:grid;gap:8px"}, m, st.jars ? lampJars(st, false) : lampPath(st, false)) : m;
 }
 // «طريق مصباحك» (2026-12-10): all six lamps; reached ones raised, the next ones lower and faded, the last is the goal
 function lampPath(st, own){
@@ -8756,7 +8871,7 @@ function lampHello(){
   if (S.role !== "member" || !(accRole() === "user" || (["admin","supervisor"].includes(accRole()) && S.account && S.account.father))) return null;
   const st = lampMine(); if (!st) return null;
   return h("button",{class:"hl-lamp", id:"lampHello", type:"button", title:st.name + ": اضغط لرؤية طريق مصباحك", onclick:() => { S.tab = "notebook"; render(); setTimeout(() => { const c = $("#lampCard"); if (c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 80); }},
-    lampSvg(st.stage, st.lvl, 56, false), h("small",null, "مصباحك: " + arDigits(st.lvl) + " من ٧"));
+    lampSvg(st.stage, st.lvl, 56, false, st.jars && st.jars.big), h("small",null, st.jars ? "الأواني: " + arDigits(st.jars.full) + " من ٣" : "مصباحك: " + arDigits(st.lvl) + " من ٧"));
 }
 // «🌙 تذكير بالليل» (2026-11-11): at the chosen time, when today's notebook is still empty (server job nb_nudge)
 function nbRemindRow(){
@@ -9599,7 +9714,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-13a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-15a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
@@ -9653,6 +9768,7 @@ const NEWS = {id:"2026-12-13a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🕯️","تهنئة من يبلغ «مصباح العذارى الحكيمات»","عندما يبلغ أحد أبنائك «مصباح العذارى الحكيمات» في النوتة الروحية، أو تمتلئ له آنية كبيرة بعده، يصلك تنبيه ويظهر في «اليوم» مع زر «🕊️ تهنئة» لإرسال رسالة بركة تصله مع تنبيه."],
     ["🔔","تنبيه بمن تجاوزوا مدة الاعتراف","في أول الشاشة الرئيسية كارت يعرض أبناءك الذين تجاوزوا عدد الأيام الذي حدّدته دون اعتراف، مرتّبين من الأطول انتظارًا، دون من لديه طلب أو موعد قادم. اضغط «💬 تذكير» لإرسال رسالة واتساب جاهزة فيها رابط الحجز، فتظهر بجوار الاسم علامة «ذُكِّر» حتى لا يتكرر الإرسال."],
     ["💡","إجابات جاهزة بضغطة واحدة","عند الاعتذار عن حجز تظهر أسباب جاهزة، وعند «ابعت ميعاد تاني» تظهر أقرب المواعيد المتاحة في جدولك، وتحت «رسالة معاه» رسائل جاهزة مثل «برجاء الحضور قبل الموعد بخمس دقائق». اضغط على أي منها فيُكتب وحده، ويمكنك التعديل قبل الإرسال."],
     ["📅","تعامل أوضح مع الحجز","في «الطلبات» أصبح لكل حجز زر «❌ اعتذار عن الحجز» مع كتابة السبب إن أردت، فيصبح الموعد متاحًا لغيره ويصل الاعتذار إلى صاحبه مع رسالة واتساب جاهزة. وزر «ابعت ميعاد تاني» يطلب الآن اختيار الوقت الجديد أولًا، ولا يقبل نفس وقت الحجز، ويصل للابن أن موعده تغيّر وما هو الموعد الجديد."],
@@ -9699,6 +9815,7 @@ const NEWS = {id:"2026-12-13a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🕯️","الزيت في الآنية","بعد «مصباح العذارى الحكيمات» يضيف كل أسبوع مثمر قطرة زيت: ٦ قطرات تملأ آنية صغيرة، وثلاث آنيات صغيرة تصبح آنية كبيرة يزداد جمالها كل مرة: فخارية، ثم نحاسية، ثم فضية، ثم ذهبية، ثم ذهبية مرصّعة. وتظهر حول مصباحك هالة ذهبية تزداد مع كل آنية كبيرة."],
     ["🕊️","تذكير بموعد الاعتراف","إذا مرّ على آخر اعتراف لك أكثر من المدة التي حدّدها أب الاعتراف، يظهر لك في الشاشة الرئيسية تذكير هادئ وزر لحجز موعد اعتراف مباشرة. ويختفي عند حجز موعد."],
     ["📅","تغيير الموعد أو الاعتذار عنه","إذا اختار أبونا وقتًا آخر غير الذي حجزته، تصلك رسالة توضح أن الموعد تغيّر وما هو الموعد الجديد. وإذا اعتذر عن الحجز يصلك تنبيه بالسبب، ويمكنك حجز موعد آخر."],
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
@@ -10352,7 +10469,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.13-1";
+const APP_VERSION = "2026.12.15-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -12644,6 +12761,7 @@ onlineApi = { list: () => Cloud.rpc("online_list"), since: s => Cloud.rpc("onlin
 statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
 confDueApi = { get: () => Cloud.rpc("my_conf_due") };
+lampApi = { cheer: (uid, m, t) => Cloud.rpc("lamp_cheer", {p_uid:uid, p_m:m, p_text:t}) };
 phoneApi = { review: () => Cloud.rpc("phone_review"), verify: (uid, on) => Cloud.rpc("phone_verify", {p_uid:uid, p_on:on !== false}),
   taken: (ph, uid) => Cloud.rpc("phone_taken", uid ? {p_phone:ph, p_uid:uid} : {p_phone:ph}),
   codeNew: uid => Cloud.rpc("phone_code_new", {p_uid:uid}), codeMine: () => Cloud.rpc("phone_code_mine"), codeUse: c => Cloud.rpc("phone_code_use", {p_code:c}),
