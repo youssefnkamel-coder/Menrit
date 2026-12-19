@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-ZM6eJNzjjXLW1W6MEwqzqgOKnbj2B81cFJgyOFqh8HA=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-0UYob4MXUuO8d0zfZ7zk4TJZN/U8R4EbXNCiAHzNeX8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-Rq/WCVgwF3Lj4AUTDnGLcMLhdpwNryj+EMLnVIh4L4w=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-1cncJVGy1FGmVTvk9Fj/1IfMPOi4U/hFai/05Lk5h9A=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -858,6 +858,14 @@ body.locked .band, body.locked nav.tabs, body.locked main, body.locked footer{di
 .news-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .news-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
 .news-list li .ne{font-size:1.4rem;line-height:1}.news-list li b{display:block}.news-list li span{font-size:.92rem;color:var(--ink-2,#5b6680)}
+.nw-it{cursor:pointer}.nw-it .nw-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nw-it.open .nw-d{display:block;-webkit-line-clamp:unset}
+.nw-new{font-style:normal;font-size:.68rem;background:#d9534f;color:#fff;border-radius:6px;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
+.nw-at{display:block;color:var(--muted,#89a);font-size:.75rem;margin-top:2px}
+.nw-tabs{display:flex;gap:6px}.nw-tab{flex:1;font:inherit;font-size:.85rem;padding:7px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:inherit;cursor:pointer}
+.nw-tab[aria-selected="true"]{background:var(--brand,#0b5d6b);border-color:var(--brand,#0b5d6b);color:#fff}
+.nw-mon{display:grid;gap:8px}.nw-mh{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--gold-line,#e7d7a8);background:color-mix(in srgb,#f2d06b 16%,var(--surface));color:inherit;cursor:pointer}
+.nw-mh span{font-size:.82rem;color:var(--muted,#788)}.nw-mon.open .nw-mh{background:var(--brand,#0b5d6b);color:#fff;border-color:var(--brand,#0b5d6b)}.nw-mon.open .nw-mh span{color:#dff}
+.nw-arch{justify-self:center}
 .news-adm{display:grid;gap:8px;padding:10px 12px;border:1px dashed var(--gold,#c9a227);border-radius:14px}
 .sup-card-b{display:grid;gap:6px;justify-items:stretch}
 .vid-zoom{position:fixed;inset:0;z-index:1000;background:rgba(5,15,30,.82);display:grid;place-items:center;padding:12px}
@@ -6852,10 +6860,12 @@ function pushCard(compact){
 }
 // (2026-12-06) «تشغيل التنبيهات» failed: a centred box with the real reason and what to do, and (not for the admin) an automatic
 // support message with the reason and the device, at most once a day per reason on this device
+try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) navigator.userAgentData.getHighEntropyValues(["model"]).then(v => { pushFail.model = (v && v.model) || ""; }).catch(() => {}); } catch(e){}
 function pushFail(e){
   const ua = navigator.userAgent || "", k = e.k || "other";
   const android = /Android/.test(ua), ios = pushApi && pushApi.ios();
   const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/.test(ua);
+  const noGms = /HUAWEI|HONOR|HarmonyOS|HuaweiBrowser|HMSCore/i.test(ua + " " + (pushFail.model || "")), brave = !!navigator.brave;
   const tech = String((e.name && e.name !== "Error" ? e.name + ": " : "") + (e.message || "")).slice(0, 140);
   let o;
   if (k === "server") o = {title:"خدمة التنبيهات غير جاهزة", text:"خدمة التنبيهات غير مُجهّزة على الخادم حاليًا، والمشكلة ليست في جهازك.", list:["برجاء المحاولة لاحقًا، وقد أُبلغت إدارة البرنامج بالمشكلة."]};
@@ -6869,18 +6879,25 @@ function pushFail(e){
     "افتح البرنامج من متصفح Chrome، أو من أيقونته على الشاشة الرئيسية.", "ثم اضغط «تشغيل التنبيهات» مرة أخرى."]};
   else if (k === "sub" && ios) o = {title:"هذا الجهاز لم يقبل التسجيل في الإشعارات", text:"على الآيفون تعمل الإشعارات فقط من أيقونة البرنامج على الشاشة الرئيسية، وعلى نظام iOS 16.4 أو أحدث.", list:[
     "افتح البرنامج من Safari، واضغط زر المشاركة، واختر «Add to Home Screen».", "افتح البرنامج من الأيقونة، ثم اضغط «تشغيل التنبيهات»."]};
-  else if (k === "sub") o = {title:"هذا الجهاز لم يقبل التسجيل في الإشعارات", text:"رفض الجهاز التسجيل في خدمة إشعارات Google، والمشكلة ليست في بياناتك. أكثر الأسباب شيوعًا:", list:[
-    "موبايل Huawei أو Honor حديث لا توجد به خدمات Google: لا تعمل عليه إشعارات المتصفح، ويمكنك متابعة مواعيدك من داخل البرنامج.",
-    "خدمات Google Play متوقفة أو قديمة: حدّثها من متجر Play، ثم أعد تشغيل الموبايل.",
+  else if (k === "sub" && noGms) o = {title:"الإشعارات لا تعمل على هذا الموبايل", text:"هذا الموبايل من نوع Huawei أو Honor، ولا توجد عليه خدمات Google التي تحتاجها إشعارات المتصفح، لذلك لا يمكن تشغيلها عليه. والمشكلة ليست في البرنامج ولا في بياناتك.", list:[
+    "تابع مواعيدك ورسائل أبونا من داخل البرنامج: تظهر لك فور فتحه.",
+    "يمكنك أيضًا إضافة موعدك إلى تقويم الموبايل من زر «📅 ضيفه لتقويمي» في كارت الموعد، فيذكّرك التقويم به."]};
+  else if (k === "sub" && brave) o = {title:"متصفح Brave يمنع الإشعارات", text:"البرنامج مفتوح من متصفح Brave، وهو يوقف خدمة إشعارات Google افتراضيًا.", list:[
+    "افتح «الإعدادات» في Brave ← «الخصوصية والأمان» ← فعّل «Use Google services for push messaging».",
+    "أو افتح البرنامج من متصفح Chrome، ثم اضغط «تشغيل التنبيهات» مرة أخرى."]};
+  else if (k === "sub") o = {title:"هذا الجهاز لم يقبل التسجيل في الإشعارات", text:"رفض الجهاز التسجيل في خدمة إشعارات Google، والمشكلة ليست في بياناتك. جرّب الخطوات التالية بالترتيب، واضغط «تشغيل التنبيهات» بعد كل خطوة:", list:[
+    "«DNS خاص» أو VPN أو برنامج لمنع الإعلانات يمنع خدمة الإشعارات: افتح «الإعدادات» ← «الشبكة والإنترنت» ← «DNS خاص» واختر «تلقائي»، وأوقف أي VPN أو برنامج لمنع الإعلانات مؤقتًا.",
+    "خدمات Google Play أو Chrome قديمة: حدّثهما من متجر Play، ثم أعد تشغيل الموبايل.",
     "البرنامج مفتوح من متصفح غير Chrome: افتحه من Chrome أو من أيقونته على الشاشة الرئيسية.",
-    "وضع توفير البيانات أو البطارية مفعّل: أوقفه مؤقتًا ثم حاول مرة أخرى."]};
+    "وضع توفير البيانات أو البطارية مفعّل: أوقفه مؤقتًا ثم حاول مرة أخرى.",
+    "إذا كان الموبايل من نوع Huawei أو Honor حديث فلا تعمل عليه إشعارات المتصفح، ويمكنك متابعة مواعيدك من داخل البرنامج."]};
   else o = {title:"تعذّر تشغيل التنبيهات", text:"حدث خطأ غير متوقع أثناء تشغيل التنبيهات على هذا الجهاز.", list:["أغلق البرنامج وافتحه مرة أخرى، ثم اضغط «تشغيل التنبيهات». إذا تكررت المشكلة فتواصل مع الدعم الفني."]};
   // the reason goes to support (the admin sees the device in the request); not for a dismissed question, not for the admin (support_send refuses him)
   let sent = false;
   if (k !== "ask" && supApi && accRole() !== "admin" && !(Store.preview)){
-    const day = "menrit_pushfail_" + k + "_" + ymd(new Date());
+    const day = "menrit_pushfail_" + k + (k === "sub" && noGms ? "_nogms_" + ymd(new Date()).slice(0, 7) : "_" + ymd(new Date()));
     if (!lsGet(day)){ lsSet(day, "1"); sent = true;
-      const info = Object.assign(supInfo(), {pushErr:k + (tech ? " · " + tech : ""), inApp:inApp ? 1 : 0});
+      const info = Object.assign(supInfo(), {pushErr:k + (noGms ? " · Huawei/Honor" : "") + (brave ? " · Brave" : "") + (tech ? " · " + tech : ""), inApp:inApp ? 1 : 0});
       supApi.send("🔔 رسالة تلقائية: تعذّر تشغيل التنبيهات على جهازي. السبب: " + o.title + "." + (tech ? " (" + tech + ")" : ""), "push", info).catch(() => {}); } }
   schedMsg({icon:o.info ? "💡" : "🔔", info:!!o.info, title:o.title, text:o.text, list:o.list,
     nodes:[sent ? h("p",{class:"small muted"},"أُرسل سبب المشكلة ونوع جهازك تلقائيًا إلى الدعم الفني.") : null, tech && k !== "ask" ? h("p",{class:"small muted", dir:"ltr"}, tech) : null].filter(Boolean),
@@ -9889,7 +9906,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-16a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-19a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["📣","رسالة جماعية تصل كإشعار","في «الملخص» كارت جديد «📣 رسالة جماعية»: اكتب رسالة واختر المستلمين (الكل، آباء الاعتراف، المعترفون، أبناء أب اعتراف معيّن، أو أشخاص بالاسم). تصل في «الرسائل» ومعها إشعار على الموبايل حتى لو كان البرنامج مغلقًا، بعنوان «رسالة من ⲙⲉⲛⲣⲓⲧ». وتحت كل رسالة مرسلة يظهر من قرأها، ومن وصله الإشعار، ومن لم يفعّل التنبيهات، واضغط «مين استلم؟» لترى الأسماء. الحد: ٥ رسائل جماعية في اليوم."],
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
@@ -9944,6 +9961,7 @@ const NEWS = {id:"2026-12-16a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
     ["📣","رسالة لأبنائي تصل كإشعار","في «أبنائي» كارت جديد «📣 رسالة لأبنائي»: اكتب رسالة لكل أبنائك في الاعتراف أو لمن تختارهم بالاسم. تصل باسمك في «الرسائل» ومعها إشعار على الموبايل حتى لو كان البرنامج مغلقًا. وتحت كل رسالة يظهر من قرأها، ومن وصله الإشعار، ومن لم يفعّل التنبيهات. لا يرى الأدمن هذه الرسائل."],
     ["🕯️","تهنئة من يبلغ «مصباح العذارى الحكيمات»","عندما يبلغ أحد أبنائك «مصباح العذارى الحكيمات» في النوتة الروحية، أو تمتلئ له آنية كبيرة بعده، يصلك تنبيه ويظهر في «اليوم» مع زر «🕊️ تهنئة» لإرسال رسالة بركة تصله مع تنبيه."],
     ["🔔","تنبيه بمن تجاوزوا مدة الاعتراف","في أول الشاشة الرئيسية كارت يعرض أبناءك الذين تجاوزوا عدد الأيام الذي حدّدته دون اعتراف، مرتّبين من الأطول انتظارًا، دون من لديه طلب أو موعد قادم. اضغط «💬 تذكير» لإرسال رسالة واتساب جاهزة فيها رابط الحجز، فتظهر بجوار الاسم علامة «ذُكِّر» حتى لا يتكرر الإرسال."],
@@ -9992,6 +10010,7 @@ const NEWS = {id:"2026-12-16a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
     ["📣","رسائل أب الاعتراف كإشعار","قد يرسل لك أب الاعتراف أو إدارة البرنامج رسالة تصلك كإشعار على الموبايل وتجدها في «الرسائل». فعّل «تنبيه الموبايل» من «الإعدادات» حتى تصلك فورًا."],
     ["🕯️","الزيت في الآنية","بعد «مصباح العذارى الحكيمات» يضيف كل أسبوع مثمر قطرة زيت: ٦ قطرات تملأ آنية صغيرة، وثلاث آنيات صغيرة تصبح آنية كبيرة يزداد جمالها كل مرة: فخارية، ثم نحاسية، ثم فضية، ثم ذهبية، ثم ذهبية مرصّعة. وتظهر حول مصباحك هالة ذهبية تزداد مع كل آنية كبيرة."],
     ["🕊️","تذكير بموعد الاعتراف","إذا مرّ على آخر اعتراف لك أكثر من المدة التي حدّدها أب الاعتراف، يظهر لك في الشاشة الرئيسية تذكير هادئ وزر لحجز موعد اعتراف مباشرة. ويختفي عند حجز موعد."],
@@ -10024,32 +10043,70 @@ const NEWS = {id:"2026-12-16a", title:"الجديد في آخر تحديث", ite
     ["🔑","اسم الدخول","لو اسمك اتعدّل في «بياناتي»، اسم الدخول بيتغير معاه، وهتظهر لك رسالة بالاسم الجديد. كلمة السر زي ما هي."]
   ]
 }};
+// 2026-12-19 (user: «صفحة الجديد بقت كبيرة وطويلة»): the release each item first came in (from the old release folders);
+// the popup shows only what came after the person's last seen release, and the rest stays in an archive by month
+const NEWS_AT = {"admin":{"رسالة جماعية تصل كإشعار":"2026-12-16a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","رسالة تأكيد الرقم لا تُغلق قبل التأكيد":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","كل شخص يؤكد رقمه بنفسه":"2026-12-03d","متابعة أرقام الموبايل":"2026-12-03c","إرسال كود التأكيد للكل":"2026-12-03b","أرقام الموبايل الخاطئة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","شاشة مشرف تجريبية":"2026-11-19a","البحث بالرقم القومي":"2026-11-18a","مصباح النوتة الروحية":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","تحويل رسالة لأب الاعتراف":"2026-11-15b","«حلّها بنفسه» في الدعم الفني":"2026-11-15a","التقييم إجباري":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب المعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","«لم يحضر» في ملخص الطلبات":"2026-11-13d","مدة الخروج التلقائي":"2026-11-13b","مكان الاعتراف":"2026-11-13b","شاشة الإحصائيات":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","مخزن الصور":"2026-11-11f","تشجيع على النوتة الروحية":"2026-11-11e","تصغير مساحة الصور":"2026-11-11d","تحسين شاشة النشاط":"2026-11-11d","شاشة الدعم الفني":"2026-11-11c","شاشة النشاط":"2026-11-11c","الصور في الدعم الفني":"2026-11-11b","مواعيد الدعم":"2026-11-11b","الردود الجاهزة":"2026-11-11b","إلغاء الموعد المؤكد":"2026-11-11a","حجز أكثر من فترة":"2026-11-11a","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","«أب الاعتراف» بالدهبي":"2026-11-10a","تفاصيل سرعة التحميل":"2026-11-09b","تصميمان جديدان بالصور":"2026-11-09b"},"priest":{"شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسالة لأبنائي تصل كإشعار":"2026-12-16a","تهنئة من يبلغ «مصباح العذارى الحكيمات»":"2026-12-15a","تنبيه بمن تجاوزوا مدة الاعتراف":"2026-12-13a","إجابات جاهزة بضغطة واحدة":"2026-12-12a","تعامل أوضح مع الحجز":"2026-12-12a","طريق مصباح الابن":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد أرقام أبنائك":"2026-12-03b","أرقام موبايل تحتاج مراجعة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","إرسال التأمل عبر واتساب لكل الأبناء":"2026-11-25a","أبناؤك الذين كتبوا في النوتة اليوم":"2026-11-24a","تأمل اليوم":"2026-11-24a","البحث بالرقم القومي":"2026-11-18a","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","حذف اعتراف مسجّل بالخطأ":"2026-11-15c","رسائل من الدعم الفني":"2026-11-15b","تقييم الدعم الفني":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب جديد لمعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","الموعد الذي انتهى وقته":"2026-11-13d","مكان الاعتراف":"2026-11-13b","مدة الخروج التلقائي":"2026-11-13b","رسالة واتساب عند إلغاء الموعد":"2026-11-13a","الصور في «مواعيد قادمة»":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","حجز أكثر من فترة":"2026-11-11a","إلغاء الموعد المؤكد":"2026-11-11a","تقويم جوجل":"2026-11-10d","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","Excel وطباعة PDF":"2026-11-09b"},"user":{"شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسائل أب الاعتراف كإشعار":"2026-12-16a","الزيت في الآنية":"2026-12-15a","تذكير بموعد الاعتراف":"2026-12-13a","تغيير الموعد أو الاعتذار عنه":"2026-12-12a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","الحجز قبل تغيير المواعيد":"2026-12-09b","تأكيد رقم الموبايل من داخل الرسالة":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد رقم الموبايل":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","مصباحك عند فتح البرنامج":"2026-11-18b","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","تقييم الدعم الفني":"2026-11-15a","اعتذار أبونا عن الموعد":"2026-11-14b","تسجيل الاعتراف قبل الموعد":"2026-11-13h","استهلاك أقل للإنترنت":"2026-11-13e","مكان الاعتراف":"2026-11-13b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","تذكير بالليل":"2026-11-11e","رحلتك في الشهر":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","إلغاء الموعد":"2026-11-11a","وقت أطول للاعتراف":"2026-11-11a","الدعم الفني":"2026-11-10c","اسم الدخول":"2026-11-10a"}};
+const newsAt = (aud, t) => (NEWS_AT[aud] && NEWS_AT[aud][t]) || "2026-11-05a";
 let newsApi = null;
 const newsAud = () => Store.mode !== "cloud" || !S.account || Store.preview ? null : accRole() === "admin" ? "admin" : accRole() === "priest" ? "priest" : accRole() === "pending" ? null : "user";
 function newsDue(){
   const aud = newsAud(); if (!aud || !newsApi || S.newsClosed === NEWS.id) return false;
   if (newsApi.seen() === NEWS.id) return false;
+  if (aud !== "admin"){ const seen = newsApi.seen() || ""; if (!NEWS.items[aud].some(x => { const at = newsAt(aud, x[1]); return seen ? at > seen : at === NEWS.id; })) return false; }
   const st = S.settings || {};
   return aud === "admin" || (aud === "priest" && st.newsFathers === NEWS.id) || (aud === "user" && st.newsMembers === NEWS.id);
 }
-function newsList(rows){ return h("ul",{class:"news-list"}, rows.map(([e,t,d]) => h("li",null, h("span",{class:"ne"}, e), h("div",null, h("b",null,t), h("span",null,d))))); }
+function newsList(rows, aud, fresh){ return h("ul",{class:"news-list"}, rows.map(([e,t,d]) => { const at = aud ? newsAt(aud, t) : "";
+  return h("li",{class:"nw-it", tabindex:"0", onclick:ev => ev.currentTarget.classList.toggle("open"), onkeydown:ev => { if (ev.key === "Enter") ev.currentTarget.classList.toggle("open"); }},
+    h("span",{class:"ne"}, e), h("div",null, h("b",null, t, fresh ? h("i",{class:"nw-new"},"جديد") : null), h("span",{class:"nw-d"}, d),
+      !fresh && at ? h("small",{class:"nw-at"}, fmtShort(at.slice(0, 10))) : null)); })); }
+const nwCount = n => n === 1 ? "تحديث واحد" : n === 2 ? "تحديثان" : n <= 10 ? arDigits(n)+" تحديثات" : arDigits(n)+" تحديثًا";
+const nwTabs = (cur, go) => h("div",{class:"nw-tabs", role:"tablist"}, [["admin","لك"],["priest","للآباء"],["user","للمعترفين"]].map(([k, l]) =>
+  h("button",{type:"button", role:"tab", class:"nw-tab", "aria-selected":k === cur ? "true" : "false", onclick:()=>go(k)}, l)));
+// «📚 كل التحديثات»: every item, newest month first; a month opens on tap
+function newsArchive(back){
+  const me = newsAud(); if (!me) return;
+  $("#newsBox") && $("#newsBox").remove();
+  const tab = me === "admin" ? (S.draft.nwTab || "admin") : me, rows = (NEWS.items[tab] || []).map(x => ({x, at:newsAt(tab, x[1])})).sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0);
+  const months = []; for (const r of rows){ const m = r.at.slice(0, 7); let g = months.find(g => g.m === m); if (!g) months.push(g = {m, rows:[]}); g.rows.push(r.x); }
+  const open = S.draft.nwOpen || (S.draft.nwOpen = {}); if (months[0] && open[months[0].m] === undefined) open[months[0].m] = true;
+  const mName = m => GMONTHS[+m.slice(5, 7) - 1]+" "+arDigits(+m.slice(0, 4));
+  const box = h("div",{class:"news-wrap", id:"newsBox", role:"dialog", "aria-modal":"true", "aria-label":"كل التحديثات"},
+    h("div",{class:"news-box"}, h("h2",null,"📚 كل التحديثات"), h("p",{class:"small muted", style:"margin:0"},"مرتّبة بالشهر. اضغط على الشهر لعرضه، وعلى التحديث لقراءته كاملًا."),
+      me === "admin" ? nwTabs(tab, k => { S.draft.nwTab = k; newsArchive(back); }) : null,
+      ...months.map(g => h("div",{class:"nw-mon"+(open[g.m] ? " open" : "")},
+        h("button",{type:"button", class:"nw-mh", "aria-expanded":open[g.m] ? "true" : "false", onclick:()=>{ open[g.m] = !open[g.m]; newsArchive(back); }},
+          h("b",null, mName(g.m)), h("span",null, nwCount(g.rows.length)+(open[g.m] ? " ▴" : " ▾"))),
+        open[g.m] ? newsList(g.rows, tab, false) : null)),
+      h("div",{class:"row"}, back ? h("button",{class:"btn ghost", id:"nwBack", onclick:()=>{ box.remove(); back(); }}, "↩ رجوع")
+        : h("button",{class:"btn", id:"newsOk", onclick:()=>{ box.remove(); S.newsClosed = NEWS.id; }}, "إغلاق"))));
+  document.body.append(box);
+}
 function newsBox(again){
   const aud = newsAud(); if (!aud) return;
+  if (again) return newsArchive(null);
   $("#newsBox") && $("#newsBox").remove();
-  const st = S.settings || {}, I = NEWS.items;
+  const st = S.settings || {}, seen = (newsApi && newsApi.seen && newsApi.seen()) || "";
+  // only what came after the last seen release (someone new: this release only), at most 8, the rest in the archive
+  const fresh = k => NEWS.items[k].filter(x => { const at = newsAt(k, x[1]); return seen ? at > seen : at === NEWS.id; });
+  const I = {admin:fresh("admin"), priest:fresh("priest"), user:fresh("user")}, all = k => NEWS.items[k].length;
   const close = async () => { box.remove(); S.newsClosed = NEWS.id; setTimeout(lampDayCheck, 500); if (!again) try { await newsApi.mark(NEWS.id); } catch(e){} };
   const share = (key, label, done) => st[key] === NEWS.id ? h("p",{class:"small", style:"margin:0;font-weight:700;color:var(--ok-ink)"}, done)
     : h("button",{class:"btn sm", id: key === "newsFathers" ? "newsToFathers" : "newsToMembers", onclick:async e => { e.currentTarget.disabled = true;
         await editDoc("settings/app", cur => Object.assign(cur, {[key]: NEWS.id})); S.settings = Object.assign({}, S.settings, {[key]: NEWS.id}); toast("✅ "+done); newsBox(again); }}, label);
+  const tab = aud === "admin" ? (S.draft.nwTab || (I.admin.length ? "admin" : I.priest.length ? "priest" : "user")) : aud;
+  const list = k => I[k].length ? [newsList(I[k].slice(0, 8), k, true), I[k].length > 8 ? h("p",{class:"small muted", style:"margin:0"}, "و"+nwCount(I[k].length - 8)+" أخرى في «كل التحديثات».") : null]
+    : [h("p",{class:"small muted", style:"margin:0"}, "لا توجد تحديثات جديدة في هذا القسم.")];
+  const arch = h("button",{class:"btn ghost nw-arch", id:"nwArchive", onclick:()=>{ box.remove(); newsArchive(() => newsBox(false)); }}, "📚 كل التحديثات السابقة ("+arDigits(all(tab))+")");
   const body = aud === "admin"
-    ? [h("h4",null,"🛠️ لك أنت"), newsList(I.admin), h("h4",null,"🙏 للآباء الكهنة"), newsList(I.priest), h("h4",null,"👥 للمعترفين"), newsList(I.user),
+    ? [nwTabs(tab, k => { S.draft.nwTab = k; newsBox(false); }), ...list(tab),
        h("div",{class:"news-adm"}, h("p",{class:"small", style:"margin:0"},"لن يرى الآباء والمعترفون هذه الشاشة إلا بعد الضغط على:"),
          share("newsFathers","📣 اعرضها للآباء الكهنة","ستظهر للآباء عند فتح البرنامج"),
          share("newsMembers","📣 اعرضها للمعترفين","ستظهر للمعترفين عند فتح البرنامج"))]
-    : [newsList(I[aud])];
-  const box = h("div",{class:"news-wrap", id:"newsBox", role:"dialog", "aria-modal":"true", "aria-label":"الجديد في البرنامج"},
-    h("div",{class:"news-box"}, h("h2",null,"🆕 "+NEWS.title), ...body,
-      h("div",{class:"row"}, h("button",{class:"btn", id:"newsOk", onclick:close}, "حسنًا"))));
+    : list(aud);
+  var box = h("div",{class:"news-wrap", id:"newsBox", role:"dialog", "aria-modal":"true", "aria-label":"الجديد في البرنامج"},
+    h("div",{class:"news-box"}, h("h2",null,"🆕 "+NEWS.title), h("p",{class:"small muted", style:"margin:0"}, (I.admin.length + I.priest.length + I.user.length) && aud !== "admin" ? nwCount(I[aud].length)+" منذ آخر زيارة" : "منذ آخر زيارة"), ...body.filter(Boolean),
+      h("div",{class:"row"}, h("button",{class:"btn", id:"newsOk", onclick:close}, "حسنًا")), arch));
   document.body.append(box);
 }
 function newsCheck(){ if ($("#renameBox") || $("#moveBox")) return; if (!$("#newsBox") && newsDue()) newsBox(false); }
@@ -10647,7 +10704,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.16-1";
+const APP_VERSION = "2026.12.19-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
