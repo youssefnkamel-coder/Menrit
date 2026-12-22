@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-7H0WDIJxnUU0dyzOUKUZ4klmM8ZNxf/cO9SXhoPcvUk=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-1cncJVGy1FGmVTvk9Fj/1IfMPOi4U/hFai/05Lk5h9A=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-lgsRnBBjxg5Yec4QG1bVibRETzts8+U7F05iTfZLnL0=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-ku/JlVYiM64n0aFrMv04j78kwethEtdqX7vFsn26iys=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1429,6 +1429,19 @@ body.one-tab{--nav-h:0px}
   #gate .gate-card h1 + p, #gate .gate-sub{font-size:.8rem;margin:0}
   #gate .form{gap:8px}
   #gate .gate-err:empty{display:none}
+  #gate .pw-steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px}
+  #gate .pw-steps li{display:flex;gap:10px;align-items:flex-start}
+  #gate .pw-steps .pw-dot{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;background:#c7ced6}
+  #gate .pw-steps li.done .pw-dot{background:#2e9d5b}
+  #gate .pw-steps li.now .pw-dot{background:#d4a017;box-shadow:0 0 0 4px #f6e2a0}
+  #gate .pw-steps b{display:block;font-size:.86rem}
+  #gate .pw-steps span{font-size:.76rem;color:var(--muted,#666)}
+  #gate .pw-bar{display:flex;gap:4px;justify-content:center;margin:0 0 2px}
+  #gate .pw-bar i{width:34px;height:6px;border-radius:3px;background:#c7ced6}
+  #gate .pw-bar i.g{background:#2e9d5b}#gate .pw-bar i.y{background:#d4a017}
+  #gate .pw-wait{background:#fff7dc;border:1px solid #e7c75b;border-radius:14px;padding:10px 12px;font-size:.8rem;color:#5a4500;line-height:1.6}
+  #gate .pw-step-h{margin:0;font-size:1rem;text-align:center;color:var(--brand,#0f5560)}
+  #gate .pw-hint{font-size:.72rem;color:var(--muted,#666);font-weight:400}
   #gate label{gap:3px;font-size:.8rem}
   #gate input{padding-block:9px}
   #gate .btn{padding-block:10px!important}
@@ -9918,8 +9931,9 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-20a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-22a", title:"الجديد في آخر تحديث", items:{
   admin:[
+    ["🔑","خطوات واضحة عند نسيان كلمة السر","من يطلب «نسيت كلمة السر» تظهر له الآن الخطوات: إرسال الطلب، ثم انتظار ردكم، ثم الدخول بكلمة السر المؤقتة التي ترسلونها، ثم اختيار كلمة سر خاصة به. ورسالة واتساب التي ترسلونها له أصبحت تشرح له ما يفعله."],
     ["📣","رسالة جماعية تصل كإشعار","في «الملخص» كارت جديد «📣 رسالة جماعية»: اكتب رسالة واختر المستلمين (الكل، آباء الاعتراف، المعترفون، أبناء أب اعتراف معيّن، أو أشخاص بالاسم). تصل في «الرسائل» ومعها إشعار على الموبايل حتى لو كان البرنامج مغلقًا، بعنوان «رسالة من ⲙⲉⲛⲣⲓⲧ». وتحت كل رسالة مرسلة يظهر من قرأها، ومن وصله الإشعار، ومن لم يفعّل التنبيهات، واضغط «مين استلم؟» لترى الأسماء. الحد: ٥ رسائل جماعية في اليوم."],
     ["🕯️","مصباحك بجوار التحية، وطريق مصباحك","يظهر مصباحك الآن بجوار «سلام ونعمة» في الشاشة الرئيسية، واضغط عليه لتنتقل إلى «النوتة الروحية». يبدأ المصباح حديدًا عليه صدأ، ويزداد جمالًا مع كل يوم تكتب فيه خلال الأسبوع، ثم يصير نحاسيًا، ففضيًا، فذهبيًا، فمنقوشًا بالصليب، وأخيرًا «مصباح العذارى الحكيمات». وفي «طريق مصباحك» ترى كل المصابيح والمدة الباقية للوصول إلى كل منها."],
     ["⭐","صورة جديدة لتصميم «كيهك»","أصبح تصميم «كيهك» في أعلى الشاشة وفي شاشة الدخول صورةً مرسومة للعائلة المقدسة في الطريق إلى بيت لحم تحت نجم الميلاد، مع تساقط الثلج. ويظهر عند اختيار الأدمن مناسبة «كيهك» من «الإعدادات»."],
@@ -9973,6 +9987,7 @@ const NEWS = {id:"2026-12-20a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["🔑","خطوات واضحة عند نسيان كلمة السر","إذا نسي أحد أبنائك كلمة السر وطلب كلمة جديدة، يرى الآن خطوات واضحة حتى يدخل ويختار كلمة سر خاصة به، فلا يحتاج إلى السؤال عن الخطوة التالية."],
     ["🕊️","رسالة التأمل بشكل جديد على واتساب","أصبحت رسالة «💬 إرسال عبر واتساب» للتأمل منسّقة: عنوان «تأمّل اليوم» بالتاريخ، وتحية باسم كل ابن («سلام ونعمة يا …»)، وعنوان التأمل بخط عريض في مربع اقتباس، ثم توقيعك واسم الكنيسة في سطور مرتبة. لا يحتاج إلى أي إعداد."],
     ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
     ["📣","رسالة لأبنائي تصل كإشعار","في «أبنائي» كارت جديد «📣 رسالة لأبنائي»: اكتب رسالة لكل أبنائك في الاعتراف أو لمن تختارهم بالاسم. تصل باسمك في «الرسائل» ومعها إشعار على الموبايل حتى لو كان البرنامج مغلقًا. وتحت كل رسالة يظهر من قرأها، ومن وصله الإشعار، ومن لم يفعّل التنبيهات. لا يرى الأدمن هذه الرسائل."],
@@ -10023,6 +10038,7 @@ const NEWS = {id:"2026-12-20a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["🔑","خطوات واضحة عند نسيان كلمة السر","إذا نسيت كلمة السر واضغطت «نسيت كلمة السر؟»، تظهر لك الخطوات واحدة بعد الأخرى، ويذكّرك البرنامج بطلبك عند فتحه مرة أخرى حتى تدخل بكلمة السر المؤقتة وتختار كلمة سر خاصة بك."],
     ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
     ["📣","رسائل أب الاعتراف كإشعار","قد يرسل لك أب الاعتراف أو إدارة البرنامج رسالة تصلك كإشعار على الموبايل وتجدها في «الرسائل». فعّل «تنبيه الموبايل» من «الإعدادات» حتى تصلك فورًا."],
     ["🕯️","الزيت في الآنية","بعد «مصباح العذارى الحكيمات» يضيف كل أسبوع مثمر قطرة زيت: ٦ قطرات تملأ آنية صغيرة، وثلاث آنيات صغيرة تصبح آنية كبيرة يزداد جمالها كل مرة: فخارية، ثم نحاسية، ثم فضية، ثم ذهبية، ثم ذهبية مرصّعة. وتظهر حول مصباحك هالة ذهبية تزداد مع كل آنية كبيرة."],
@@ -10058,7 +10074,7 @@ const NEWS = {id:"2026-12-20a", title:"الجديد في آخر تحديث", ite
 }};
 // 2026-12-19 (user: «صفحة الجديد بقت كبيرة وطويلة»): the release each item first came in (from the old release folders);
 // the popup shows only what came after the person's last seen release, and the rest stays in an archive by month
-const NEWS_AT = {"admin":{"رسالة جماعية تصل كإشعار":"2026-12-16a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","رسالة تأكيد الرقم لا تُغلق قبل التأكيد":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","كل شخص يؤكد رقمه بنفسه":"2026-12-03d","متابعة أرقام الموبايل":"2026-12-03c","إرسال كود التأكيد للكل":"2026-12-03b","أرقام الموبايل الخاطئة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","شاشة مشرف تجريبية":"2026-11-19a","البحث بالرقم القومي":"2026-11-18a","مصباح النوتة الروحية":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","تحويل رسالة لأب الاعتراف":"2026-11-15b","«حلّها بنفسه» في الدعم الفني":"2026-11-15a","التقييم إجباري":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب المعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","«لم يحضر» في ملخص الطلبات":"2026-11-13d","مدة الخروج التلقائي":"2026-11-13b","مكان الاعتراف":"2026-11-13b","شاشة الإحصائيات":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","مخزن الصور":"2026-11-11f","تشجيع على النوتة الروحية":"2026-11-11e","تصغير مساحة الصور":"2026-11-11d","تحسين شاشة النشاط":"2026-11-11d","شاشة الدعم الفني":"2026-11-11c","شاشة النشاط":"2026-11-11c","الصور في الدعم الفني":"2026-11-11b","مواعيد الدعم":"2026-11-11b","الردود الجاهزة":"2026-11-11b","إلغاء الموعد المؤكد":"2026-11-11a","حجز أكثر من فترة":"2026-11-11a","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","«أب الاعتراف» بالدهبي":"2026-11-10a","تفاصيل سرعة التحميل":"2026-11-09b","تصميمان جديدان بالصور":"2026-11-09b"},"priest":{"رسالة التأمل بشكل جديد على واتساب":"2026-12-20a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسالة لأبنائي تصل كإشعار":"2026-12-16a","تهنئة من يبلغ «مصباح العذارى الحكيمات»":"2026-12-15a","تنبيه بمن تجاوزوا مدة الاعتراف":"2026-12-13a","إجابات جاهزة بضغطة واحدة":"2026-12-12a","تعامل أوضح مع الحجز":"2026-12-12a","طريق مصباح الابن":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد أرقام أبنائك":"2026-12-03b","أرقام موبايل تحتاج مراجعة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","إرسال التأمل عبر واتساب لكل الأبناء":"2026-11-25a","أبناؤك الذين كتبوا في النوتة اليوم":"2026-11-24a","تأمل اليوم":"2026-11-24a","البحث بالرقم القومي":"2026-11-18a","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","حذف اعتراف مسجّل بالخطأ":"2026-11-15c","رسائل من الدعم الفني":"2026-11-15b","تقييم الدعم الفني":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب جديد لمعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","الموعد الذي انتهى وقته":"2026-11-13d","مكان الاعتراف":"2026-11-13b","مدة الخروج التلقائي":"2026-11-13b","رسالة واتساب عند إلغاء الموعد":"2026-11-13a","الصور في «مواعيد قادمة»":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","حجز أكثر من فترة":"2026-11-11a","إلغاء الموعد المؤكد":"2026-11-11a","تقويم جوجل":"2026-11-10d","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","Excel وطباعة PDF":"2026-11-09b"},"user":{"شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسائل أب الاعتراف كإشعار":"2026-12-16a","الزيت في الآنية":"2026-12-15a","تذكير بموعد الاعتراف":"2026-12-13a","تغيير الموعد أو الاعتذار عنه":"2026-12-12a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","الحجز قبل تغيير المواعيد":"2026-12-09b","تأكيد رقم الموبايل من داخل الرسالة":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد رقم الموبايل":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","مصباحك عند فتح البرنامج":"2026-11-18b","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","تقييم الدعم الفني":"2026-11-15a","اعتذار أبونا عن الموعد":"2026-11-14b","تسجيل الاعتراف قبل الموعد":"2026-11-13h","استهلاك أقل للإنترنت":"2026-11-13e","مكان الاعتراف":"2026-11-13b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","تذكير بالليل":"2026-11-11e","رحلتك في الشهر":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","إلغاء الموعد":"2026-11-11a","وقت أطول للاعتراف":"2026-11-11a","الدعم الفني":"2026-11-10c","اسم الدخول":"2026-11-10a"}};
+const NEWS_AT = {"admin":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة جماعية تصل كإشعار":"2026-12-16a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","رسالة تأكيد الرقم لا تُغلق قبل التأكيد":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","كل شخص يؤكد رقمه بنفسه":"2026-12-03d","متابعة أرقام الموبايل":"2026-12-03c","إرسال كود التأكيد للكل":"2026-12-03b","أرقام الموبايل الخاطئة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","شاشة مشرف تجريبية":"2026-11-19a","البحث بالرقم القومي":"2026-11-18a","مصباح النوتة الروحية":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","تحويل رسالة لأب الاعتراف":"2026-11-15b","«حلّها بنفسه» في الدعم الفني":"2026-11-15a","التقييم إجباري":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب المعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","«لم يحضر» في ملخص الطلبات":"2026-11-13d","مدة الخروج التلقائي":"2026-11-13b","مكان الاعتراف":"2026-11-13b","شاشة الإحصائيات":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","مخزن الصور":"2026-11-11f","تشجيع على النوتة الروحية":"2026-11-11e","تصغير مساحة الصور":"2026-11-11d","تحسين شاشة النشاط":"2026-11-11d","شاشة الدعم الفني":"2026-11-11c","شاشة النشاط":"2026-11-11c","الصور في الدعم الفني":"2026-11-11b","مواعيد الدعم":"2026-11-11b","الردود الجاهزة":"2026-11-11b","إلغاء الموعد المؤكد":"2026-11-11a","حجز أكثر من فترة":"2026-11-11a","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","«أب الاعتراف» بالدهبي":"2026-11-10a","تفاصيل سرعة التحميل":"2026-11-09b","تصميمان جديدان بالصور":"2026-11-09b"},"priest":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة التأمل بشكل جديد على واتساب":"2026-12-20a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسالة لأبنائي تصل كإشعار":"2026-12-16a","تهنئة من يبلغ «مصباح العذارى الحكيمات»":"2026-12-15a","تنبيه بمن تجاوزوا مدة الاعتراف":"2026-12-13a","إجابات جاهزة بضغطة واحدة":"2026-12-12a","تعامل أوضح مع الحجز":"2026-12-12a","طريق مصباح الابن":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد أرقام أبنائك":"2026-12-03b","أرقام موبايل تحتاج مراجعة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","إرسال التأمل عبر واتساب لكل الأبناء":"2026-11-25a","أبناؤك الذين كتبوا في النوتة اليوم":"2026-11-24a","تأمل اليوم":"2026-11-24a","البحث بالرقم القومي":"2026-11-18a","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","حذف اعتراف مسجّل بالخطأ":"2026-11-15c","رسائل من الدعم الفني":"2026-11-15b","تقييم الدعم الفني":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب جديد لمعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","الموعد الذي انتهى وقته":"2026-11-13d","مكان الاعتراف":"2026-11-13b","مدة الخروج التلقائي":"2026-11-13b","رسالة واتساب عند إلغاء الموعد":"2026-11-13a","الصور في «مواعيد قادمة»":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","حجز أكثر من فترة":"2026-11-11a","إلغاء الموعد المؤكد":"2026-11-11a","تقويم جوجل":"2026-11-10d","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","Excel وطباعة PDF":"2026-11-09b"},"user":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسائل أب الاعتراف كإشعار":"2026-12-16a","الزيت في الآنية":"2026-12-15a","تذكير بموعد الاعتراف":"2026-12-13a","تغيير الموعد أو الاعتذار عنه":"2026-12-12a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","الحجز قبل تغيير المواعيد":"2026-12-09b","تأكيد رقم الموبايل من داخل الرسالة":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد رقم الموبايل":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","مصباحك عند فتح البرنامج":"2026-11-18b","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","تقييم الدعم الفني":"2026-11-15a","اعتذار أبونا عن الموعد":"2026-11-14b","تسجيل الاعتراف قبل الموعد":"2026-11-13h","استهلاك أقل للإنترنت":"2026-11-13e","مكان الاعتراف":"2026-11-13b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","تذكير بالليل":"2026-11-11e","رحلتك في الشهر":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","إلغاء الموعد":"2026-11-11a","وقت أطول للاعتراف":"2026-11-11a","الدعم الفني":"2026-11-10c","اسم الدخول":"2026-11-10a"}};
 const newsAt = (aud, t) => (NEWS_AT[aud] && NEWS_AT[aud][t]) || "2026-11-05a";
 let newsApi = null;
 const newsAud = () => Store.mode !== "cloud" || !S.account || Store.preview ? null : accRole() === "admin" ? "admin" : accRole() === "priest" ? "priest" : accRole() === "pending" ? null : "user";
@@ -10717,7 +10733,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.19-1";
+const APP_VERSION = "2026.12.22-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -11153,7 +11169,7 @@ function pwWaBtn(sp){
   const m = sp.id ? memberOf(sp.id) : null, ph = m && m.phone;
   const church = (S.church && S.church.name) || "الكنيسة";
   const link = (typeof inviteLink === "function" && inviteLink() || location.href.split("#")[0]).replace(/([?&])k=[^&]*&?/, "$1").replace(/[?&]$/, "");
-  const text = "سلام ونعمة 🌿\nبيانات دخولك على برنامج ⲙⲉⲛⲣⲓⲧ في "+church+":\n\nالرابط: "+link+"\nالاسم: "+sp.name+"\nكلمة السر: "+sp.pw+"\n\nبعد الدخول سيطلب منك البرنامج اختيار كلمة سر جديدة خاصة بك.";
+  const text = "سلام ونعمة 🌿\nبيانات دخولك على برنامج ⲙⲉⲛⲣⲓⲧ في "+church+":\n\nالرابط: "+link+"\nالاسم: "+sp.name+"\nكلمة السر: "+sp.pw+"\n\nاكتب الاسم وكلمة السر كما هما تمامًا (يمكنك نسخهما ولصقهما)، وبعد الدخول سيطلب منك البرنامج اختيار كلمة سر جديدة خاصة بك.";
   return h("a",{class:"btn sm wa pw-wa", href: ph ? waLink(ph, text) : "https://wa.me/?text="+encodeURIComponent(text), target:"_blank", rel:"noopener"}, "💬 إرسال عبر واتساب");
 }
 // 2026-12-06 «ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ»: كلمة سر جديدة لأي حساب في الكنيسة بدون شروط وبدون إشعار؛ يغيّرها صاحبها عند أول دخول
@@ -12640,6 +12656,19 @@ async function showCloudGate(){
   document.body.dataset.gate = "1";  // the load time then counts from signing in, not from the page opening
   const gate = $("#gate"); gate.hidden = false;
   let slug = savedChurch(), info = null, mode = slug ? "login" : "church", lic = null, licCode = "";
+  // 2026-12-22 «نسيت كلمة السر» خطوة بخطوة: تُحفظ على هذا الجهاز فقط (الاسم ووقت الطلب، وليس كلمة السر أبدًا)، ولا يُسأل السيرفر عن حالة الطلب حتى لا يُعرف من له حساب
+  const pwrKey = () => "menrit_pwr_" + (slug || "");
+  const pwrGet = () => { try { const r = JSON.parse(localStorage.getItem(pwrKey()) || "null"); return r && typeof r.name === "string" && r.at ? r : null; } catch(e){ return null; } };
+  const pwrSet = r => { try { localStorage.setItem(pwrKey(), JSON.stringify(r)); } catch(e){} };
+  const pwrDel = () => { try { localStorage.removeItem(pwrKey()); } catch(e){} };
+  const pwrSame = (a, b) => String(a||"").trim().replace(/\s+/g," ").toLowerCase() === String(b||"").trim().replace(/\s+/g," ").toLowerCase();
+  const pwrMine = () => { const r = pwrGet(); return r && S.account && pwrSame(r.name, S.account.name) ? r : null; };
+  const pwrAgo = at => { const m = Math.max(1, Math.round((Date.now() - new Date(at).getTime()) / 6e4));
+    if (m < 60) return m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : arDigits(m) + (m <= 10 ? " دقائق" : " دقيقة");
+    const hh = Math.round(m / 60); if (hh < 24) return hh === 1 ? "ساعة" : hh === 2 ? "ساعتين" : arDigits(hh) + (hh <= 10 ? " ساعات" : " ساعة");
+    const d = Math.round(hh / 24); return d === 1 ? "يوم" : d === 2 ? "يومين" : arDigits(d) + (d <= 10 ? " أيام" : " يومًا"); };
+  const pwrWhen = at => { try { return arDigits(new Date(at).toLocaleString("ar-EG-u-nu-latn", {weekday:"long", day:"numeric", month:"long", hour:"numeric", minute:"2-digit"})); } catch(e){ return ""; } };
+  const pwrBar = n => h("div",{class:"pw-bar", "aria-hidden":"true"}, ...[1,2,3,4].map(i => h("i",{class: i < n ? "g" : i === n ? "y" : ""})));
   let inv = null; if (invTok() && inviteApi) mode = "invite";
   const invDrop = () => { INV_T = ""; try { const u = new URL(location.href); u.searchParams.delete("i"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch(e){} };
   if (!SB || !SB_KEY || /XXXX|PASTE/.test(SB+SB_KEY)){ gate.replaceChildren(h("div",{class:"gate-card"}, churchMark(), h("h1",null,"المتابعة الروحية"),
@@ -12687,6 +12716,7 @@ async function showCloudGate(){
   const enter = async (me) => {
     Cloud.me = me; applyAccount(cloudAccount(me)); await logAct("دخل البرنامج");
     if (me.must_change){ mode = "change"; draw(); return; }
+    if (pwrMine()) pwrDel();
     await finish();
   };
   const draw = () => {
@@ -12741,8 +12771,10 @@ async function showCloudGate(){
         h("label",null,"كود الكنيسة", h("input",{id:"gChurch", dir:"ltr", autocomplete:"organization", placeholder:"mar-mina", value:slug||""})),
         err, btn("متابعة"));
       extra = [h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "activate"; draw(); }},"🔑 تفعيل كنيسة جديدة بكود رخصة"), h("button",{class:"linkish vid-gate", type:"button", onclick:()=>vidShow(Object.assign({kind:"file"}, VID_BUILTIN.find(x => x.id === "signup")), null, true)},"🎬 شاهد طريقة التسجيل")];
-    } else if (mode === "login"){
-      sub = "أهلاً بيك. ادخل باسمك وكلمة السر.";
+    } else if (mode === "login" || mode === "pwtemp"){
+      const pwr = pwrGet(), tmp = mode === "pwtemp";
+      if (tmp && !pwr){ mode = "login"; draw(); return; }
+      sub = tmp ? "اكتب كلمة السر التي أرسلتها إدارة البرنامج كما هي تمامًا." : "أهلاً بيك. ادخل باسمك وكلمة السر.";
       form = h("form",{class:"form", onsubmit:e => { e.preventDefault(); busy(e.target, async () => {
         const w = lockWait(); if (w) fail(waitMsg(w));
         const name = v("gName").trim(), pw = v("gPw"); if (!name || !pw) fail("اكتب الاسم وكلمة السر.");
@@ -12760,11 +12792,16 @@ async function showCloudGate(){
         if (!me.must_change && pwProblem(pw, {name})){ try { await Cloud.rpc("weak_password"); me.must_change = true; S.weakPw = true; } catch(x){} }
         await enter(me); }); }},
         info && info.live === false ? h("p",{class:"gate-err"},"رخصة الكنيسة خلصت، والبرنامج للقراءة بس لحد ما تتجدد.") : null,
-        h("label",null,"الاسم", h("input",{id:"gName", autocomplete:"username", placeholder:"اكتب اسمك"})),
-        h("label",null,"كلمة السر", pwInput("gPw","كلمة السر","current-password")),
-        err, btn("دخول"));
+        tmp ? pwrBar(3) : null, tmp ? h("h2",{class:"pw-step-h"},"🔑 الخطوة ٣ من ٤") : null,
+        !tmp && pwr ? h("div",{class:"pw-wait", role:"status"}, "⏳ طلبك «نسيت كلمة السر» منذ "+pwrAgo(pwr.at)+" ما زال في انتظار رد إدارة البرنامج.", h("br"), "عندما تصلك كلمة السر اضغط «وصلتني كلمة السر من الإدارة».") : null,
+        h("label",null,"الاسم", h("input",{id:"gName", autocomplete:"username", placeholder:"اكتب اسمك", value: pwr ? pwr.name : ""}), tmp ? h("span",{class:"pw-hint"},"كُتب تلقائيًا من طلبك.") : null),
+        h("label",null, tmp ? "كلمة السر المؤقتة" : "كلمة السر", pwInput("gPw", tmp ? "كلمة السر المؤقتة" : "كلمة السر","current-password"), tmp ? h("span",{class:"pw-hint"},"انسخها من رسالة إدارة البرنامج والصقها هنا.") : null),
+        err, btn(tmp ? "دخول ← الخطوة الأخيرة" : "دخول"));
       extra = [];
-      const bio = Bio.get();
+      if (tmp) extra = [h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "login"; draw(); }},"العودة إلى الدخول")];
+      else if (pwr) extra = [h("button",{class:"btn ghost", type:"button", style:"width:100%", onclick:()=>{ mode = "pwtemp"; draw(); }},"✅ وصلتني كلمة السر من الإدارة"),
+        h("button",{class:"linkish", type:"button", onclick:()=>{ pwrDel(); draw(); }},"إلغاء متابعة الطلب على هذا الجهاز")];
+      const bio = tmp ? null : Bio.get();
       if (bio && bio.slug === slug && window.PublicKeyCredential) extra.push(h("button",{class:"btn bio-btn", type:"button", style:"width:100%;padding-block:12px", onclick:async e => {
         const b = e.currentTarget; b.disabled = true; err.textContent = "";
         try {
@@ -12780,7 +12817,7 @@ async function showCloudGate(){
           await enter(me);
         } catch(x){ err.textContent = cloudMsg(x); } finally { if (b.isConnected) b.disabled = false; }
       }}, "👆 ادخل بالبصمة أو الوش · "+bio.name));
-      extra = [...extra, info && info.claimed !== false && info.signup !== "off" ? h("button",{class:"btn ghost", type:"button", style:"width:100%", onclick:()=>{ mode = "register"; draw(); }},"🆕 أول مرة؟ اعمل حساب جديد") : null,
+      if (!tmp) extra = [...extra, info && info.claimed !== false && info.signup !== "off" ? h("button",{class:"btn ghost", type:"button", style:"width:100%", onclick:()=>{ mode = "register"; draw(); }},"🆕 أول مرة؟ اعمل حساب جديد") : null,
         h("div",{class:"gate-links"}, h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "forgot"; draw(); }},"نسيت كلمة السر؟"),
         h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "church"; draw(); }},"مش دي كنيستك؟ غيّر الكود")), h("button",{class:"linkish vid-gate", type:"button", onclick:()=>vidShow(Object.assign({kind:"file"}, VID_BUILTIN.find(x => x.id === "signup")), null, true)},"🎬 شاهد طريقة التسجيل")];
     } else if (mode === "register"){
@@ -12868,14 +12905,28 @@ async function showCloudGate(){
       refresh();
       extra = [h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "login"; draw(); }},"لدي حساب، العودة إلى الدخول")];
     } else if (mode === "forgot"){
-      sub = "اكتب اسمك، وهيوصل طلب للأدمن يعملك كلمة سر جديدة.";
+      sub = "اكتب اسمك كما تدخل به البرنامج، وسيصل طلبك إلى إدارة البرنامج لإنشاء كلمة سر مؤقتة لك.";
       form = h("form",{class:"form", onsubmit:e => { e.preventDefault(); busy(e.target, async () => {
-        const name = v("gName").trim(); if (!name) fail("اكتب اسمك.");
+        const name = v("gName").trim().replace(/\s+/g," "); if (!name) fail("برجاء كتابة اسمك.");
         await Cloud.rpc("request_password", {p_slug:slug, p_name:name});
-        mode = "login"; draw(); toast("لو الاسم ده موجود، الطلب وصل للأدمن وهيبلّغك بكلمة السر الجديدة"); }); }},
+        pwrSet({name: name.slice(0, 120), at: new Date().toISOString()}); mode = "pwsent"; draw(); }); }},
         h("label",null,"اسمك في البرنامج", h("input",{id:"gName", autocomplete:"username", placeholder:"اكتب اسمك"})),
-        err, btn("📨 ابعت طلب للأدمن"));
-      extra = [h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "login"; draw(); }},"رجوع للدخول")];
+        err, btn("📨 إرسال الطلب إلى الإدارة"));
+      extra = [h("button",{class:"linkish", type:"button", onclick:()=>{ mode = "login"; draw(); }},"العودة إلى الدخول")];
+    } else if (mode === "pwsent"){
+      const r = pwrGet(); if (!r){ mode = "login"; draw(); return; }
+      sub = "إذا كان الاسم مسجَّلًا في الكنيسة، فسيصل طلبك إلى إدارة البرنامج.";
+      const step = (cls, n, t, d) => h("li",{class:cls}, h("span",{class:"pw-dot", "aria-hidden":"true"}, n), h("div",null, h("b",null,t), h("span",null,d)));
+      form = h("div",{class:"form"},
+        h("h2",{class:"pw-step-h"},"📨 تم إرسال طلبك"),
+        h("ol",{class:"pw-steps"},
+          step("done","✓","إرسال الطلب", pwrWhen(r.at)),
+          step("now", arDigits(2),"في انتظار رد الإدارة","ستصلك كلمة سر مؤقتة، غالبًا على واتساب."),
+          step("", arDigits(3),"الدخول بكلمة السر المؤقتة","بالاسم نفسه، وكلمة السر كما وصلتك تمامًا."),
+          step("", arDigits(4),"اختيار كلمة سر خاصة بك","لا يعرفها أحد غيرك.")),
+        h("button",{class:"btn", type:"button", style:"width:100%", onclick:()=>{ mode = "pwtemp"; draw(); }},"✅ وصلتني كلمة السر"),
+        h("button",{class:"btn ghost", type:"button", style:"width:100%", onclick:()=>{ mode = "login"; draw(); }},"سأعود لاحقًا"));
+      extra = [];
     } else if (mode === "father"){
       sub = "أهلاً "+S.account.name+". اختار أب اعترافك عشان بياناتك تروحله هو بس.";
       form = h("form",{class:"form", onsubmit:e => { e.preventDefault(); busy(e.target, async () => {
@@ -12912,8 +12963,8 @@ async function showCloudGate(){
         err, btn("👆 فعّل البصمة"));
       extra = [h("button",{class:"linkish", type:"button", onclick:async()=>{ try { localStorage.setItem("ruhiya_bio_skip_"+Cloud.me.uid, "1"); } catch(x){} await finish(); }},"مش دلوقتي")];
     } else if (mode === "change"){
-      const expired = Cloud.me && Cloud.me.pw_due && new Date(Cloud.me.pw_due) < new Date();
-      sub = S.weakPw ? "أهلاً "+S.account.name+". كلمة السر الحالية سهلة التخمين، وحفاظًا على خصوصيتك برجاء اختيار كلمة سر أقوى (٨ حروف إنجليزية وأرقام على الأقل)."
+      const expired = Cloud.me && Cloud.me.pw_due && new Date(Cloud.me.pw_due) < new Date(), pwr4 = !S.weakPw && !expired && pwrMine();
+      sub = pwr4 ? "أهلاً "+S.account.name+". اختر كلمة سر خاصة بك لا يعرفها أحد غيرك، ثم احفظها لتدخل البرنامج." : S.weakPw ? "أهلاً "+S.account.name+". كلمة السر الحالية سهلة التخمين، وحفاظًا على خصوصيتك برجاء اختيار كلمة سر أقوى (٨ حروف إنجليزية وأرقام على الأقل)."
         : expired ? "أهلاً "+S.account.name+". انتهت مدة كلمة السر (ثلاثة أشهر). حفاظًا على الخصوصية برجاء اختيار كلمة سر جديدة لم تُستخدم في آخر خمس مرات." : "أهلاً "+S.account.name+". كلمة السر دي اتعملتلك من حد تاني، فاختار كلمة سر خاصة بيك محدش يعرفها.";
       form = h("form",{class:"form", onsubmit:e => { e.preventDefault(); busy(e.target, async () => {
         const pw = v("gPw"), strong = ["admin","priest"].includes(S.account.role);
@@ -12921,7 +12972,9 @@ async function showCloudGate(){
         if (await Cloud.rpc("pw_reused", {p_pw:pw})) fail("لا يمكن استخدام كلمة سر من آخر خمس كلمات سر. برجاء اختيار كلمة سر جديدة.");
         await Cloud.setOwnPassword(pw); await Cloud.rpc("password_changed"); if (Cloud.me) Cloud.me.pw_due = new Date(Date.now() + 91*864e5).toISOString(); if (S.account) S.account.pwDue = Cloud.me && Cloud.me.pw_due;
         await logAct("اختار كلمة سر جديدة"); S.account.mustChange = false; Cloud.me.must_change = false; S.weakPw = false;
-        toast("كلمة السر اتغيّرت"); await finish(); }); }},
+        const was4 = !!pwrMine(); pwrDel();
+        toast(was4 ? "🎉 تم تغيير كلمة السر بنجاح" : "كلمة السر اتغيّرت"); await finish(); }); }},
+        pwr4 ? pwrBar(4) : null, pwr4 ? h("h2",{class:"pw-step-h"},"🔒 الخطوة ٤ من ٤") : null,
         h("label",null,"كلمة السر الجديدة", pwInput("gPw","كلمة السر الجديدة","new-password")),
         h("label",null,"اكتبها تاني", pwInput("gPw2","تأكيد كلمة السر","new-password")),
         err, btn("احفظ وادخل"));
@@ -12959,7 +13012,7 @@ async function showCloudGate(){
     gate.replaceChildren(gateCard([churchMark(), h("div",null, h("h1",null,title), h("p",{class:"muted small"}, sub))],
       [form, ...extra, h("p",{class:"small muted gate-note", style:"margin:0"},"🔒 بياناتك محفوظة على سيرفر الكنيسة، ومحدش بيشوفها غير اللي ليه صلاحية."), devBlock()]));
     OCCASION.dress(gate, occId); OCCASION.snow(OCCASION.SNOW.has(occId));
-    const f = gate.querySelector("input"); if (f) f.focus();
+    const f = (mode === "pwtemp" || (mode === "login" && pwrGet())) ? gate.querySelector("#gPw input, input#gPw") || gate.querySelector("input") : gate.querySelector("input"); if (f) f.focus();
   };
   draw();
 }
