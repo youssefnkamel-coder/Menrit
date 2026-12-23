@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-lgsRnBBjxg5Yec4QG1bVibRETzts8+U7F05iTfZLnL0=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-ku/JlVYiM64n0aFrMv04j78kwethEtdqX7vFsn26iys=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-Bgt54bcuikBafyhKa+Zh/5Qd+uUXRlHgg8+OwmEmTcM=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-aBh1R50pU5B4ZfkwGoQzxt5teMt0RrFcrHepSl37Bzw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -427,6 +427,7 @@ body.chat-open .chat-fab{display:none}
 .cal-test.ok{color:#15803d;font-weight:700} .cal-test.bad{color:#b91c1c;font-weight:700}
 .req-card.multi{border:2px solid var(--gold,#c9a227);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
 .multi-banner{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(201,162,39,.08));border:1px solid var(--gold,#c9a227);border-radius:12px;padding:8px 12px}
+.dur-ok{display:grid;gap:6px;border:1px dashed var(--gold,#c9a227);border-radius:12px;padding:8px 12px} .dur-ok-h{font-weight:800} .dur-ok .chips{display:flex;flex-wrap:wrap;gap:6px} .dur-span{color:var(--gold-d,#a16207);font-weight:700}
 .multi-banner b{font-size:1.05rem} .multi-line{color:var(--gold-d,#a16207);font-weight:700;margin:2px 0}
 .pill.multi-pill{background:rgba(201,162,39,.2);color:inherit;border:1px solid var(--gold,#c9a227);font-weight:800} li.bk-multi{border-inline-start:4px solid var(--gold,#c9a227);padding-inline-start:8px}
 .ap-cx{display:grid;gap:6px;width:100%;background:var(--surface-2);border:1px dashed #dc2626;border-radius:12px;padding:8px 10px}
@@ -5253,8 +5254,8 @@ function idleCard(){
 const waLink = (ph, text) => "https://wa.me/"+waNum(ph)+(text ? "?text="+encodeURIComponent(text) : "");
 const fatherSign = () => S.account && accRole() === "priest" ? S.account.name : ((S.settings||{}).priestName || "أبونا");
 function whenAr(s){ const d = new Date(s); return WDAYS[d.getDay()]+" "+fmtG(d)+" الساعة "+timeAr(pad(d.getHours())+":"+pad(d.getMinutes())); }
-function apptText(p, k, when, note, place, moved){
-  return "سلام ونعمة يا "+firstName(p.name)+" 🙏\n"+(moved ? "نعتذر عن الموعد الذي حجزته ("+whenAr(moved)+")، والموعد الجديد هو:\n" : "")+(k==="visit" ? "ميعاد الافتقاد: " : "ميعاد الاعتراف: ")+whenAr(when)+(k==="visit" ? "" : placeTxt(place))+(note ? "\n"+note : "")+"\n"+fatherSign();
+function apptText(p, k, when, note, place, moved, cut){
+  return "سلام ونعمة يا "+firstName(p.name)+" 🙏\n"+(moved ? "نعتذر عن الموعد الذي حجزته ("+whenAr(moved)+")، والموعد الجديد هو:\n" : "")+(k==="visit" ? "ميعاد الافتقاد: " : "ميعاد الاعتراف: ")+whenAr(when)+(cut ? "\nالمدة: "+durTxt(cut.mins)+" ("+spanTxt(String(when).slice(11,16), cut.mins)+") بدلًا من "+durTxt(cut.from) : "")+(k==="visit" ? "" : placeTxt(place))+(note ? "\n"+note : "")+"\n"+fatherSign();
 }
 function apptCancelText(p, k, when, reason, place){
   return "سلام ونعمة يا "+firstName(p.name)+" 🙏\nنعتذر، تم إلغاء "+(k==="visit" ? "ميعاد الافتقاد" : "ميعاد الاعتراف")+": "+whenAr(when)+(k==="visit" ? "" : placeTxt(place))+(reason ? "\n"+reason : "")+"\nيمكنك حجز موعد آخر من البرنامج.\n"+fatherSign();
@@ -5658,6 +5659,19 @@ async function bookFreeLocal(key, reason){
   return {uid, name:d.name||"", when:w};
 }
 async function bookFree(key, reason){ return bookFreeLocal(key, reason); }
+// «المدة الموافق عليها» (2026-12-23): keep the first `count` periods of a booking of several; the cloud does it on the server (book_trim)
+async function bookTrimLocal(key, count){
+  const d = await Store.get(key); if (!d || d.of) return {err:"هذا الحجز لم يعد موجودًا."};
+  const n = Number(d.n) || 1, mins = Number(d.mins) || 0, c = Number(count);
+  if (n < 2 || !mins || !(c >= 1 && c < n)) return {err:"المدة المختارة غير صحيحة."};
+  const len = mins / n, base = key.split("/").slice(0, 3).join("/"), id4 = key.split("/")[3], t = hmOf(id4.slice(11,13)+":"+id4.slice(13,15));
+  for (let i = c; i < n; i++){ const ki = base+"/"+id4.slice(0,10)+"_"+hmStr(t + i*len).replace(":",""), x = await Store.get(ki); if (x && x.of === key) await Store.del(ki); }
+  const pat = c > 1 ? {n:c, mins:c*len} : {}, nd = Object.assign({}, d); delete nd.n; delete nd.mins; await Store.set(key, Object.assign(nd, pat));
+  if (d.uid){ const m = await Store.get("members/"+d.uid), f = REQ_KINDS[kindOfKey(key)].field;
+    if (m && m[f] && m[f].booking === key){ delete m[f].n; delete m[f].mins; Object.assign(m[f], pat); await Store.set("members/"+d.uid, m); } }
+  return {ok:true, n:c, mins:c*len, len};
+}
+async function bookTrim(key, count){ return bookTrimLocal(key, count); }
 // after freeing: one WhatsApp button for each person who has a phone number
 function freedWa(list){
   return list.filter(x => x && x.uid).map(x => { const p = (merged().find(y => y.id === x.uid)) || {name:x.name}, k = x.kind || "confession";
@@ -6141,20 +6155,30 @@ function priestRequests(all){
     const K = REQ_KINDS[k], idT = "t_"+k+p.id, idN = "n_"+k+p.id, sl = slotOf(r.slot);
     const def = r.date ? r.date+"T"+(r.time || (sl ? sl[2] : "18:00")) : "";
     const plList = k === "confession" ? placesOf(S.sched) : [], idP = "pl_"+k+p.id;
-    const done = async (when, note, moved) => {
+    const done = async (when, note, moved, cut) => {
       const place = !when || !plList.length ? "" : plList.length === 1 ? placeAt(S.sched, when) : $("#"+idP) && $("#"+idP).value !== "" ? (plList[Number($("#"+idP).value)] || "") : placeAt(S.sched, when);
-      if (when && p.phone) S.draft.waAfter = {name:p.name, phone:p.phone, text:apptText(p, k, when, note, place, moved)};
-      const mins = when && r.mins > 0 && when === def ? r.mins : 0;
+      if (when && p.phone) S.draft.waAfter = {name:p.name, phone:p.phone, text:apptText(p, k, when, note, place, moved, cut)};
+      const mins = cut ? cut.mins : when && r.mins > 0 && when === def ? r.mins : 0;
       const patch = {[K.handled]: r.id, onApp:true, [K.next+"Cancel"]: undefined}; if (when){ patch[K.next] = when; patch[K.next+"Mins"] = mins || undefined; if (k === "confession") patch.nextConfessionPlace = place || undefined; }
       await editDoc(PP()+"/"+p.id, cur => Object.assign(cur, patch));
       S.reqSum = null;
-      await Store.set("members/"+p.id+"/inbox/"+newId(), when ? Object.assign({type:K.inbox, title:K.title, when, text:(moved ? "تغيّر الموعد الذي حجزته ("+whenAr(moved)+") إلى هذا الموعد."+(note ? "\n" : "") : "")+(note||""), reqId:r.id, at:new Date().toISOString()}, mins ? {mins} : {}, place ? {place} : {})
+      await Store.set("members/"+p.id+"/inbox/"+newId(), when ? Object.assign({type:K.inbox, title:K.title, when, text:(moved ? "تغيّر الموعد الذي حجزته ("+whenAr(moved)+") إلى هذا الموعد."+(note ? "\n" : "") : "")+(cut ? "وافق أبونا على مدة "+durTxt(cut.mins)+" ("+spanTxt(String(when).slice(11,16), cut.mins)+") بدلًا من "+durTxt(cut.from)+" التي حجزتها."+(note ? "\n" : "") : "")+(note||""), reqId:r.id, at:new Date().toISOString()}, mins ? {mins} : {}, place ? {place} : {})
         : {type:"seen", title:"أبونا شاف طلب ال"+K.label, text:"هيكلمك بنفسه يتفق معاك.", reqId:r.id, at:new Date().toISOString()});
     };
     const multi = r.booking && r.n > 1 && r.mins > 0, altK = k+p.id, alt = !!r.booking && S.draft.reqAlt === altK;
+    // «المدة الموافق عليها» (2026-12-23): full length unless the father picks fewer periods
+    const len1 = multi && r.mins % r.n === 0 ? r.mins / r.n : 0, durK = "durOk"+altK, durNow = () => len1 ? Math.min(r.n, Math.max(1, Number(S.draft[durK]) || r.n)) : 0;
+    const durLine = c => spanTxt(r.time, c*len1)+(c < r.n ? " · يصبح باقي الوقت متاحًا لغيره" : "");
+    const durBox = len1 && !alt ? h("div",{class:"dur-ok"}, h("span",{class:"small dur-ok-h"}, "⏱️ المدة الموافق عليها:"),
+      h("div",{class:"chips"}, Array.from({length:r.n}, (_, i) => i + 1).map(c => h("button",{type:"button", class:"chip-btn dur-opt", "data-n":String(c), "aria-pressed":String(c === durNow()),
+        onclick:e=>{ S.draft[durK] = c; const box = e.currentTarget.closest(".dur-ok");
+          box.querySelectorAll(".dur-opt").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+          box.querySelector(".dur-span").textContent = durLine(c); }}, durTxt(c*len1)+(c === r.n ? " (كما حجز)" : "")))),
+      h("span",{class:"small dur-span"}, durLine(durNow()))) : null;
     wrap.append(h("div",{class:"card req-card"+(multi ? " multi" : "")},
       h("div",{class:"row between"}, h("div",{class:"person-line"}, avatar(p), h("h3",null,p.name)), h("span",{class:"pill acc"}, K.emo+" "+K.label)),
       multi ? h("div",{class:"multi-banner"}, h("b",null, "⏱️ حجز "+durTxt(r.mins)), h("span",null, arDigits(r.n)+" فترات متتالية · "+spanTxt(r.time, r.mins))) : null,
+      durBox,
       r.booking ? h("p",null,"🗓️ حجز من جدولك: ", h("strong",null, reqWhen(r)), plList.length > 1 && placeAt(S.sched, def) ? h("span",{class:"req-place place-line", style:"display:block"}, "📍 "+placeAt(S.sched, def)) : null) : r.date || r.preferred ? h("p",null,"📅 يناسبه: ", h("strong",null, reqWhen(r))) : null,
       r.address || locOk(p.loc) ? h("div",{class:"row", style:"align-items:center;gap:8px"}, r.address ? h("span",{class:"small"},"📍 "+r.address) : null,
         mapBtn({address:r.address || p.address, area:p.area, loc:p.loc}, "🗺️ الخريطة")) : null,
@@ -6182,8 +6206,22 @@ function priestRequests(all){
           toast("تم إرسال الموعد الجديد إلى "+p.name); render(); }}, "📨 إرسال الموعد الجديد"),
         h("button",{class:"btn quiet", onclick:()=>{ S.draft.reqAlt = null; render(); }}, "رجوع")) :
       h("div",{class:"row"},
-        r.booking ? h("button",{class:"btn", onclick:async()=>{
-          await done(def, document.getElementById(idN).value.trim()); toast("تم تأكيد الموعد لـ "+p.name); }},"✅ تأكيد الحجز") : null,
+        r.booking ? h("button",{class:"btn req-confirm", onclick:async()=>{
+          const note = document.getElementById(idN).value.trim(), c = durNow();
+          if (len1 && c < r.n){
+            const a = await schedMsg({title:"تأكيد الموعد بمدة أقل", info:true, icon:"⏱️", text:"سيُؤكَّد موعد "+p.name+" لمدة "+durTxt(c*len1)+" بدلًا من "+durTxt(r.mins)+":",
+              list:[whenAr(def), spanTxt(r.time, c*len1)], after:"يبقى وقت البداية كما هو، ويصبح باقي الوقت متاحًا لغيره في جدولك، وتصله رسالة بالمدة الجديدة.",
+              buttons:[["yes","نعم، أكّد الموعد",""],["back","رجوع","quiet"]]});
+            if (a !== "yes") return;
+            const x = await bookTrim(r.booking, c);
+            if (!x || x.err) return void schedMsg({title:"لم يتم تأكيد الموعد", text:["تعذّر تقليل مدة الحجز: "+((x && x.err) || ""), "لم يتغيّر شيء، والحجز ما زال في انتظار تأكيدك. برجاء التأكد من الاتصال بالإنترنت والمحاولة مرة أخرى."]});
+            { const id4 = String(r.booking).split("/").pop(), cutId = id4.slice(0,11)+hmStr(hmOf(r.time) + c*len1).replace(":",""), upd = l => (l||[]).filter(b => !(b.of === r.booking && b.id >= cutId))
+                .map(b => b.id === id4 ? Object.assign({}, b, c > 1 ? {n:c, mins:c*len1} : {n:undefined, mins:undefined}) : b);
+              if (k === "visit") S.vbookings = upd(S.vbookings); else S.bookings = upd(S.bookings); }
+            delete S.draft[durK];
+            await done(def, note, null, {mins:c*len1, from:r.mins}); toast("تم تأكيد الموعد لـ "+p.name+" لمدة "+durTxt(c*len1)); render(); return;
+          }
+          await done(def, note); toast("تم تأكيد الموعد لـ "+p.name); }},"✅ تأكيد الحجز") : null,
         r.booking ? h("button",{class:"btn ghost req-alt-open", onclick:()=>{ S.draft.reqAlt = altK; render(); setTimeout(() => { const t = document.getElementById(idT); if (t) t.focus(); }, 60); }}, "ابعت ميعاد تاني")
         : h("button",{class:"btn", onclick:async()=>{
           const when = document.getElementById(idT).value; if(!when){ toast("اختر الموعد أولًا"); return; }
@@ -9931,7 +9969,7 @@ function mapBtn(o, label){ const u = mapUrl(o); if (!u) return null; const exact
 function waNum(ph){ const d = String(ph||"").replace(/\D/g,""); return d.startsWith("00") ? d.slice(2) : d.startsWith("0") ? "2"+d : d; }
 // «🆕 الجديد في البرنامج» (2026-11-05): after an update the admin sees everything first and decides when the fathers
 // (and the confessees) see their part; each person reads it once and presses «تمام» (saved on the server)
-const NEWS = {id:"2026-12-22a", title:"الجديد في آخر تحديث", items:{
+const NEWS = {id:"2026-12-23a", title:"الجديد في آخر تحديث", items:{
   admin:[
     ["🔑","خطوات واضحة عند نسيان كلمة السر","من يطلب «نسيت كلمة السر» تظهر له الآن الخطوات: إرسال الطلب، ثم انتظار ردكم، ثم الدخول بكلمة السر المؤقتة التي ترسلونها، ثم اختيار كلمة سر خاصة به. ورسالة واتساب التي ترسلونها له أصبحت تشرح له ما يفعله."],
     ["📣","رسالة جماعية تصل كإشعار","في «الملخص» كارت جديد «📣 رسالة جماعية»: اكتب رسالة واختر المستلمين (الكل، آباء الاعتراف، المعترفون، أبناء أب اعتراف معيّن، أو أشخاص بالاسم). تصل في «الرسائل» ومعها إشعار على الموبايل حتى لو كان البرنامج مغلقًا، بعنوان «رسالة من ⲙⲉⲛⲣⲓⲧ». وتحت كل رسالة مرسلة يظهر من قرأها، ومن وصله الإشعار، ومن لم يفعّل التنبيهات، واضغط «مين استلم؟» لترى الأسماء. الحد: ٥ رسائل جماعية في اليوم."],
@@ -9987,6 +10025,7 @@ const NEWS = {id:"2026-12-22a", title:"الجديد في آخر تحديث", ite
     ["⛪","تصميمان جديدان بالصور","في «تصميم المناسبة» صار «أسبوع الآلام» بلوحة السيد المسيح بإكليل الشوك، وأُضيف تصميم «صورة الكنيسة» بصورة كنيستنا من أعلى، ويظهر في أي وقت تختاره."],
   ],
   priest:[
+    ["⏱️","المدة الموافق عليها في الحجز الطويل","إذا حجز أحد أبنائك أكثر من فترة متتالية، يظهر في كارت الحجز في «الطلبات» اختيار «⏱️ المدة الموافق عليها». اختر مدة أقل ثم اضغط «✅ تأكيد الحجز»، فيبقى وقت البداية كما هو، ويصبح باقي الوقت متاحًا لغيره في جدولك، وتصله رسالة بالمدة الجديدة ووقت البداية والنهاية. وإذا لم تغيّر شيئًا يُؤكَّد الحجز بمدته كاملة كما كان."],
     ["🔑","خطوات واضحة عند نسيان كلمة السر","إذا نسي أحد أبنائك كلمة السر وطلب كلمة جديدة، يرى الآن خطوات واضحة حتى يدخل ويختار كلمة سر خاصة به، فلا يحتاج إلى السؤال عن الخطوة التالية."],
     ["🕊️","رسالة التأمل بشكل جديد على واتساب","أصبحت رسالة «💬 إرسال عبر واتساب» للتأمل منسّقة: عنوان «تأمّل اليوم» بالتاريخ، وتحية باسم كل ابن («سلام ونعمة يا …»)، وعنوان التأمل بخط عريض في مربع اقتباس، ثم توقيعك واسم الكنيسة في سطور مرتبة. لا يحتاج إلى أي إعداد."],
     ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
@@ -10038,6 +10077,7 @@ const NEWS = {id:"2026-12-22a", title:"الجديد في آخر تحديث", ite
     ["📊","Excel وطباعة PDF","في «أبنائي» و«الإعدادات»: ملف Excel بشكل رسمي فيه شعار البرنامج واسم الكنيسة وعناوين ملونة ثابتة وفلتر، والتواريخ بالعربي، وتظليل من تأخر في الاعتراف، وفي آخره أنه صادر من برنامج ⲙⲉⲛⲣⲓⲧ. وزر «طباعة / PDF» يطبع نفس القائمة أو يحفظها PDF من شاشة الطباعة."]
   ],
   user:[
+    ["⏱️","المدة التي يوافق عليها أب الاعتراف","إذا حجزت أكثر من فترة متتالية، قد يؤكد أب الاعتراف الموعد لمدة أقل مما حجزت. يبقى وقت البداية كما هو، وتصلك رسالة بالمدة الجديدة ووقت البداية والنهاية."],
     ["🔑","خطوات واضحة عند نسيان كلمة السر","إذا نسيت كلمة السر واضغطت «نسيت كلمة السر؟»، تظهر لك الخطوات واحدة بعد الأخرى، ويذكّرك البرنامج بطلبك عند فتحه مرة أخرى حتى تدخل بكلمة السر المؤقتة وتختار كلمة سر خاصة بك."],
     ["🔔","شرح أوضح عند تعذّر التنبيهات","إذا تعذّر تشغيل التنبيهات يوضح البرنامج السبب بدقة أكبر: موبايل Huawei أو Honor لا تعمل عليه إشعارات المتصفح، ومتصفح Brave يحتاج تفعيل خيار في إعداداته، وإعداد «DNS خاص» أو VPN قد يمنع الإشعارات، مع خطوات الحل."],
     ["📣","رسائل أب الاعتراف كإشعار","قد يرسل لك أب الاعتراف أو إدارة البرنامج رسالة تصلك كإشعار على الموبايل وتجدها في «الرسائل». فعّل «تنبيه الموبايل» من «الإعدادات» حتى تصلك فورًا."],
@@ -10074,7 +10114,7 @@ const NEWS = {id:"2026-12-22a", title:"الجديد في آخر تحديث", ite
 }};
 // 2026-12-19 (user: «صفحة الجديد بقت كبيرة وطويلة»): the release each item first came in (from the old release folders);
 // the popup shows only what came after the person's last seen release, and the rest stays in an archive by month
-const NEWS_AT = {"admin":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة جماعية تصل كإشعار":"2026-12-16a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","رسالة تأكيد الرقم لا تُغلق قبل التأكيد":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","كل شخص يؤكد رقمه بنفسه":"2026-12-03d","متابعة أرقام الموبايل":"2026-12-03c","إرسال كود التأكيد للكل":"2026-12-03b","أرقام الموبايل الخاطئة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","شاشة مشرف تجريبية":"2026-11-19a","البحث بالرقم القومي":"2026-11-18a","مصباح النوتة الروحية":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","تحويل رسالة لأب الاعتراف":"2026-11-15b","«حلّها بنفسه» في الدعم الفني":"2026-11-15a","التقييم إجباري":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب المعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","«لم يحضر» في ملخص الطلبات":"2026-11-13d","مدة الخروج التلقائي":"2026-11-13b","مكان الاعتراف":"2026-11-13b","شاشة الإحصائيات":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","مخزن الصور":"2026-11-11f","تشجيع على النوتة الروحية":"2026-11-11e","تصغير مساحة الصور":"2026-11-11d","تحسين شاشة النشاط":"2026-11-11d","شاشة الدعم الفني":"2026-11-11c","شاشة النشاط":"2026-11-11c","الصور في الدعم الفني":"2026-11-11b","مواعيد الدعم":"2026-11-11b","الردود الجاهزة":"2026-11-11b","إلغاء الموعد المؤكد":"2026-11-11a","حجز أكثر من فترة":"2026-11-11a","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","«أب الاعتراف» بالدهبي":"2026-11-10a","تفاصيل سرعة التحميل":"2026-11-09b","تصميمان جديدان بالصور":"2026-11-09b"},"priest":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة التأمل بشكل جديد على واتساب":"2026-12-20a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسالة لأبنائي تصل كإشعار":"2026-12-16a","تهنئة من يبلغ «مصباح العذارى الحكيمات»":"2026-12-15a","تنبيه بمن تجاوزوا مدة الاعتراف":"2026-12-13a","إجابات جاهزة بضغطة واحدة":"2026-12-12a","تعامل أوضح مع الحجز":"2026-12-12a","طريق مصباح الابن":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد أرقام أبنائك":"2026-12-03b","أرقام موبايل تحتاج مراجعة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","إرسال التأمل عبر واتساب لكل الأبناء":"2026-11-25a","أبناؤك الذين كتبوا في النوتة اليوم":"2026-11-24a","تأمل اليوم":"2026-11-24a","البحث بالرقم القومي":"2026-11-18a","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","حذف اعتراف مسجّل بالخطأ":"2026-11-15c","رسائل من الدعم الفني":"2026-11-15b","تقييم الدعم الفني":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب جديد لمعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","الموعد الذي انتهى وقته":"2026-11-13d","مكان الاعتراف":"2026-11-13b","مدة الخروج التلقائي":"2026-11-13b","رسالة واتساب عند إلغاء الموعد":"2026-11-13a","الصور في «مواعيد قادمة»":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","حجز أكثر من فترة":"2026-11-11a","إلغاء الموعد المؤكد":"2026-11-11a","تقويم جوجل":"2026-11-10d","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","Excel وطباعة PDF":"2026-11-09b"},"user":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسائل أب الاعتراف كإشعار":"2026-12-16a","الزيت في الآنية":"2026-12-15a","تذكير بموعد الاعتراف":"2026-12-13a","تغيير الموعد أو الاعتذار عنه":"2026-12-12a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","الحجز قبل تغيير المواعيد":"2026-12-09b","تأكيد رقم الموبايل من داخل الرسالة":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد رقم الموبايل":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","مصباحك عند فتح البرنامج":"2026-11-18b","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","تقييم الدعم الفني":"2026-11-15a","اعتذار أبونا عن الموعد":"2026-11-14b","تسجيل الاعتراف قبل الموعد":"2026-11-13h","استهلاك أقل للإنترنت":"2026-11-13e","مكان الاعتراف":"2026-11-13b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","تذكير بالليل":"2026-11-11e","رحلتك في الشهر":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","إلغاء الموعد":"2026-11-11a","وقت أطول للاعتراف":"2026-11-11a","الدعم الفني":"2026-11-10c","اسم الدخول":"2026-11-10a"}};
+const NEWS_AT = {"admin":{"خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة جماعية تصل كإشعار":"2026-12-16a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","رسالة تأكيد الرقم لا تُغلق قبل التأكيد":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","كل شخص يؤكد رقمه بنفسه":"2026-12-03d","متابعة أرقام الموبايل":"2026-12-03c","إرسال كود التأكيد للكل":"2026-12-03b","أرقام الموبايل الخاطئة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","شاشة مشرف تجريبية":"2026-11-19a","البحث بالرقم القومي":"2026-11-18a","مصباح النوتة الروحية":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","تحويل رسالة لأب الاعتراف":"2026-11-15b","«حلّها بنفسه» في الدعم الفني":"2026-11-15a","التقييم إجباري":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب المعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","«لم يحضر» في ملخص الطلبات":"2026-11-13d","مدة الخروج التلقائي":"2026-11-13b","مكان الاعتراف":"2026-11-13b","شاشة الإحصائيات":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","مخزن الصور":"2026-11-11f","تشجيع على النوتة الروحية":"2026-11-11e","تصغير مساحة الصور":"2026-11-11d","تحسين شاشة النشاط":"2026-11-11d","شاشة الدعم الفني":"2026-11-11c","شاشة النشاط":"2026-11-11c","الصور في الدعم الفني":"2026-11-11b","مواعيد الدعم":"2026-11-11b","الردود الجاهزة":"2026-11-11b","إلغاء الموعد المؤكد":"2026-11-11a","حجز أكثر من فترة":"2026-11-11a","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","«أب الاعتراف» بالدهبي":"2026-11-10a","تفاصيل سرعة التحميل":"2026-11-09b","تصميمان جديدان بالصور":"2026-11-09b"},"priest":{"المدة الموافق عليها في الحجز الطويل":"2026-12-23a","خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","رسالة التأمل بشكل جديد على واتساب":"2026-12-20a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسالة لأبنائي تصل كإشعار":"2026-12-16a","تهنئة من يبلغ «مصباح العذارى الحكيمات»":"2026-12-15a","تنبيه بمن تجاوزوا مدة الاعتراف":"2026-12-13a","إجابات جاهزة بضغطة واحدة":"2026-12-12a","تعامل أوضح مع الحجز":"2026-12-12a","طريق مصباح الابن":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","المواعيد الجديدة تبدأ في تاريخها":"2026-12-09b","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد أرقام أبنائك":"2026-12-03b","أرقام موبايل تحتاج مراجعة":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","إرسال التأمل عبر واتساب لكل الأبناء":"2026-11-25a","أبناؤك الذين كتبوا في النوتة اليوم":"2026-11-24a","تأمل اليوم":"2026-11-24a","البحث بالرقم القومي":"2026-11-18a","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","من كتب في النوتة ومن لم يكتب":"2026-11-15d","حذف اعتراف مسجّل بالخطأ":"2026-11-15c","رسائل من الدعم الفني":"2026-11-15b","تقييم الدعم الفني":"2026-11-15a","إغلاق يوم فيه حجوزات":"2026-11-14b","تنبيه عند نسيان «+ إضافة»":"2026-11-14a","«اعترف بالفعل» قبل الموعد":"2026-11-13h","رسائل واضحة في «مواعيدي»":"2026-11-13g","حساب جديد لمعترف بلينك واتساب":"2026-11-13f","استهلاك أقل للإنترنت":"2026-11-13e","الموعد الذي انتهى وقته":"2026-11-13d","مكان الاعتراف":"2026-11-13b","مدة الخروج التلقائي":"2026-11-13b","رسالة واتساب عند إلغاء الموعد":"2026-11-13a","الصور في «مواعيد قادمة»":"2026-11-12c","واتساب في نافذة واحدة":"2026-11-12b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","حجز أكثر من فترة":"2026-11-11a","إلغاء الموعد المؤكد":"2026-11-11a","تقويم جوجل":"2026-11-10d","الدعم الفني":"2026-11-10c","Excel بشعار الكنيسة":"2026-11-10c","اسم الدخول مثل الاسم في البيانات":"2026-11-10b","اسم الدخول يتغير مع الاسم":"2026-11-10a","Excel وطباعة PDF":"2026-11-09b"},"user":{"المدة التي يوافق عليها أب الاعتراف":"2026-12-23a","خطوات واضحة عند نسيان كلمة السر":"2026-12-22a","شرح أوضح عند تعذّر التنبيهات":"2026-12-19a","رسائل أب الاعتراف كإشعار":"2026-12-16a","الزيت في الآنية":"2026-12-15a","تذكير بموعد الاعتراف":"2026-12-13a","تغيير الموعد أو الاعتذار عنه":"2026-12-12a","مصباحك بجوار التحية، وطريق مصباحك":"2026-12-10b","صورة جديدة لتصميم «كيهك»":"2026-12-10a","الحجز قبل تغيير المواعيد":"2026-12-09b","تأكيد رقم الموبايل من داخل الرسالة":"2026-12-09a","سبب واضح عند تعذّر تشغيل التنبيهات":"2026-12-06a","علامة Pinshti في خلفية الشاشات":"2026-12-05a","تأكيد رقم الموبايل":"2026-12-03a","«رحلتك في شهر» بشكل جديد":"2026-12-01a","مصباحك عند فتح البرنامج":"2026-11-18b","مصباحك الروحي":"2026-11-17b","الاسم بالحروف العربية فقط":"2026-11-17a","تقييم الدعم الفني":"2026-11-15a","اعتذار أبونا عن الموعد":"2026-11-14b","تسجيل الاعتراف قبل الموعد":"2026-11-13h","استهلاك أقل للإنترنت":"2026-11-13e","مكان الاعتراف":"2026-11-13b","فيديوهات الشرح":"2026-11-12a","«أبونا شاف نوتتك»":"2026-11-11e","تذكير بالليل":"2026-11-11e","رحلتك في الشهر":"2026-11-11e","صورة في الدعم الفني":"2026-11-11b","إلغاء الموعد":"2026-11-11a","وقت أطول للاعتراف":"2026-11-11a","الدعم الفني":"2026-11-10c","اسم الدخول":"2026-11-10a"}};
 const newsAt = (aud, t) => (NEWS_AT[aud] && NEWS_AT[aud][t]) || "2026-11-05a";
 let newsApi = null;
 const newsAud = () => Store.mode !== "cloud" || !S.account || Store.preview ? null : accRole() === "admin" ? "admin" : accRole() === "priest" ? "priest" : accRole() === "pending" ? null : "user";
@@ -10733,7 +10773,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.22-1";
+const APP_VERSION = "2026.12.23-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -11963,6 +12003,7 @@ function cloudMsg(e){
   if (/too many images/.test(m)) return "وصلت لأقصى عدد من الصور اليوم (١٠ صور). يمكنك الكتابة، أو إرسال الصور غدًا.";
   if (/bad image/.test(m)) return "هذه الصورة غير مناسبة. جرّب صورة أخرى.";
   if (/no appt/.test(m)) return "لا يوجد موعد قادم مؤكد لإلغائه.";
+  if (/booking gone/.test(m)) return "هذا الحجز لم يعد موجودًا، فربما ألغاه صاحبه. برجاء تحديث الصفحة.";
   if (/no schedule/.test(m)) return "أبونا لسه ما حددش المواعيد دي.";
   if (/PGRST202|Could not find the function|p_kind/.test(m)) return "السيرفر محتاج تحديث: الأدمن يشغّل ملف SQL الجديد.";
   if (/name taken/.test(m)) return "الاسم ده مستخدم لشخص تاني في الكنيسة. اكتبه بشكل مختلف (مثلًا زوّد اسم الجد).";
@@ -12340,6 +12381,10 @@ apptNoShow = async (uid, kind) => { if (Store.preview) return noShowLocal(uid, k
 bookFree = async (key, reason) => { if (Store.preview) return bookFreeLocal(key, reason);
   let r; try { r = await Cloud.rpc("book_free", {p_key:key, p_reason:reason||""}); } catch(e){ return {err:cloudMsg(e)}; }
   Cloud.refresh(key); Cloud.refresh("members/x"); if (r && r.uid){ Cloud.refresh("members/"+r.uid); Cloud.refresh(PP()+"/"+r.uid); }
+  return r || {}; };
+bookTrim = async (key, count) => { if (Store.preview) return bookTrimLocal(key, count);
+  let r; try { r = await Cloud.rpc("book_trim", {p_key:key, p_count:count}); } catch(e){ return {err:cloudMsg(e)}; }
+  Cloud.refresh(key); Cloud.refresh("book/"+schedId()+"/"+bookSeg(kindOfKey(key))+"/x"); Cloud.refresh("members/x");
   return r || {}; };
 cancelAppt = async (uid, kind, reason) => { if (Store.preview) return cancelApptLocal(uid, kind, reason);
   try { await Cloud.rpc("cancel_appt", {p_uid:uid, p_kind:kind, p_reason:reason||""}); } catch(e){ toast(cloudMsg(e)); return false; }
