@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-Bgt54bcuikBafyhKa+Zh/5Qd+uUXRlHgg8+OwmEmTcM=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-aBh1R50pU5B4ZfkwGoQzxt5teMt0RrFcrHepSl37Bzw=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-BNoNPwVs7pP+ghV3rIC8DPanR3N+LSYh9Bjh8VbcISc=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-sYvV+QPcCxHzrxD/QzvkdXXhBJFaT9mCkQ1p51ReeUA=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1167,14 +1167,12 @@ ul.list li{border-top-color:var(--gold-line)!important}
 .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:36px;z-index:1;pointer-events:none}
 .ticker::before{left:0;background:linear-gradient(90deg,var(--sky-edge),transparent)}
 .ticker::after{right:0;background:linear-gradient(-90deg,var(--sky-edge),transparent)}
-.tick-track{display:flex;width:max-content;animation:tick var(--tick-dur,60s) linear infinite;will-change:transform}
-.ticker:hover .tick-track{animation-play-state:paused}
-.tick-copy{direction:rtl;white-space:nowrap;display:flex;align-items:center;padding:10px 0;color:var(--sky-ink);font-family:var(--f-scripture);font-size:1.08rem;font-weight:700;line-height:1.7}
+.tick-track{position:relative;width:100%}
+.tick-copy{position:absolute;top:0;left:0;width:max-content;direction:rtl;white-space:nowrap;display:flex;align-items:center;padding:10px 0;color:var(--sky-ink);font-family:var(--f-scripture);font-size:1.08rem;font-weight:700;line-height:1.7}
 .tick-copy span{padding-inline:22px}
 .tick-copy b{color:var(--gold-d);font-size:.9rem}
-@keyframes tick{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.tick-copy.tick-size{position:static;visibility:hidden}
 body.locked .ticker{display:none!important}
-@media (prefers-reduced-motion: reduce){.tick-track{animation-duration:calc(var(--tick-dur,60s) * 2)}}
 :root{--sky-edge:#d6effd;--sky-mid:#a9dcfb;--sky-ink:#0b2a52}
 :root[data-pal]{--sky-edge:color-mix(in oklab,var(--a) 12%,#fff);--sky-mid:color-mix(in oklab,var(--a) 28%,#fff);--sky-ink:var(--h3)}
 /* phones: tighter spacing so the header and cards fit without wrapping */
@@ -6553,11 +6551,39 @@ function applySettings(){
   const verses = (st.verses && st.verses.length) ? st.verses : DEFAULT_VERSES;
   const key = verses.join("|");
   if (applySettings.key === key) return; applySettings.key = key;
-  const el = $("#verse");
-  const copy = () => h("div",{class:"tick-copy", "data-noicon":""}, ...verses.flatMap(v => [h("b",null,"✝"), h("span",null,v)]));
-  const c2 = copy(); c2.setAttribute("aria-hidden","true");
-  el.replaceChildren(copy(), c2);
-  el.style.setProperty("--tick-dur", Math.max(30, Math.round(verses.join("").length * 0.22)) + "s");
+  startTicker(verses);
+}
+// the verse strip: verses enter from the left one after another and leave on the right, each animated on its own
+function startTicker(verses){
+  const box = $("#ticker"), track = $("#verse"), T = startTicker;
+  T.verses = verses; box.setAttribute("aria-label", verses.join(" ✝ ")); box.setAttribute("role", "marquee");
+  const item = (v, cls) => { const d = h("div",{class:"tick-copy"+(cls||""), "data-noicon":""}, h("b",null,"✝"), h("span",null,v)); d.setAttribute("aria-hidden","true"); return d; };
+  const run = () => {
+    track.getAnimations({subtree:true}).forEach(a => { a.onfinish = null; a.cancel(); });
+    track.replaceChildren(item(T.verses[0], " tick-size"));
+    const W = T.width = box.clientWidth; if (!W) return;
+    const speed = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 18 : 36;   // pixels a second
+    let i = 0;
+    const add = elapsed => {
+      const d = item(T.verses[i++ % T.verses.length]); track.append(d);
+      const w = d.offsetWidth, life = (W + w) / speed * 1000, gap = w / speed * 1000;
+      const move = d.animate([{transform:"translateX("+(-w)+"px)"},{transform:"translateX("+W+"px)"}], {duration:life, easing:"linear", fill:"both"});
+      move.currentTime = elapsed; move.onfinish = () => d.remove();
+      if (elapsed >= gap) return add(elapsed - gap);
+      const next = d.animate(null, {duration:gap}); next.currentTime = elapsed; next.onfinish = () => add(0);
+      if (box.matches(":hover")){ move.pause(); next.pause(); }
+    };
+    add(W / speed * 1000);   // the strip is already full when the screen opens
+  };
+  if (!T.on){
+    T.on = true;
+    const hold = stop => track.getAnimations({subtree:true}).forEach(a => stop ? a.pause() : a.play());
+    box.addEventListener("pointerenter", () => hold(true)); box.addEventListener("pointerleave", () => hold(false)); box.addEventListener("pointercancel", () => hold(false));
+    if (window.ResizeObserver) new ResizeObserver(() => { if (box.clientWidth !== T.width) T.run(); }).observe(box);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) T.run(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => T.run());
+  }
+  T.run = run; run();
 }
 // the church name in the header takes turns between three effects, one every 20 seconds (none when the phone asks for less motion)
 function startTitleFx(){
@@ -10773,7 +10799,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.23-1";
+const APP_VERSION = "2026.12.25-1";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
