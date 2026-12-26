@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-W6OMcD8XCKPDuQmQrAVWLnuLRq6it786XYS82sktL1M=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-U4uZ5e4bCiYcB8qi6J07v3u2st4CxBAzE+UcMH/Cn+8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-V6a3SjtFORcOURBBBSSM7RGXvr9J4TJaDMLYypJkTt0=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-U4uZ5e4bCiYcB8qi6J07v3u2st4CxBAzE+UcMH/Cn+8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -8941,6 +8941,8 @@ async function marrOpen(id){
 }
 // who may do what on the open record (the server checks the same again)
 function marrMay(d){
+  // ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ looks only (the server refuses him any change too)
+  if (MARR.me.kind === "viewer") return {father:false, reviewer:false, locked:d.status === "approved", edit:false, approve:false, send:false, keep:false, back:false, reopen:false, remove:false};
   const father = MARR.me.kind === "father", isNew = !d.id;
   const reviewer = father && (isNew || d.father === S.account.id || !d.fatherOk);
   const locked = d.status === "approved";
@@ -9061,8 +9063,9 @@ function marrListView(){
   fill(); MARR.fill = fill;
   const kind = MARR.me.kind, hs = MARR.me.helpers || [];
   return h("div",{class:"marr", style:"display:grid;gap:14px"},
-    sectionHead("توثيقات الزواج", h("button",{type:"button", class:"btn sm", id:"mrNew", onclick:()=>marrOpen(null)},"➕ تسجيل زواج جديد")),
-    kind === "helper" ? h("p",{class:"small muted", style:"margin:0"},"تظهر لك التوثيقات التي سجّلتها أنت فقط.")
+    sectionHead("توثيقات الزواج", kind === "viewer" ? null : h("button",{type:"button", class:"btn sm", id:"mrNew", onclick:()=>marrOpen(null)},"➕ تسجيل زواج جديد")),
+    kind === "viewer" ? h("p",{class:"small muted", style:"margin:0"},"للاطّلاع فقط: يمكنك البحث وفتح التوثيقات وتصديرها وطباعتها، دون إضافة أو تعديل أو اعتماد.")
+    : kind === "helper" ? h("p",{class:"small muted", style:"margin:0"},"تظهر لك التوثيقات التي سجّلتها أنت فقط.")
       : h("p",{class:"small muted", style:"margin:0"}, "مساعدو التوثيقات: "+(hs.length ? hs.join("، ") : "لا يوجد")),
     errBox,
     h("div",{class:"row mr-tools"},
@@ -11164,7 +11167,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.26-1";
+const APP_VERSION = "2026.12.26-2";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
