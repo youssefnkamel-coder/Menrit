@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-V6a3SjtFORcOURBBBSSM7RGXvr9J4TJaDMLYypJkTt0=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-U4uZ5e4bCiYcB8qi6J07v3u2st4CxBAzE+UcMH/Cn+8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8NQsMFE8oAJdr/o+eIyL2BOdmvW5NBg64F85tAvIiE=' 'sha256-Wsya+3tgKYamL3nkaVbN5xcW0BmBb0S3s/kwOci2s0U=' 'sha256-lpIquh/F262TCHCmkCR6U2A3xzyqtCGhKpPMI0MfsAQ=' 'sha256-kVmnIuuIQ3iiLg7oWl55WfdFJ+5hT4SQEDQmK8Kw0sQ='; style-src 'self' 'sha256-U4uZ5e4bCiYcB8qi6J07v3u2st4CxBAzE+UcMH/Cn+8=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://bchxqstesohcsdczvvvv.supabase.co https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://bchxqstesohcsdczvvvv.supabase.co https://api.katameros.app https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ⲙⲉⲛⲣⲓⲧ · المتابعة الروحية</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -8916,6 +8916,7 @@ function marrErr(e){
   if (/bad date/.test(m)) return "يوجد تاريخ غير صحيح.";
   if (/note missing/.test(m)) return "اكتب المطلوب تعديله.";
   if (/no reviewer/.test(m)) return "اختر الأب الكاهن الذي سيراجع التوثيق.";
+  if (/not a father/.test(m)) return "لا يمكن فتح التوثيقات لهذا الحساب لأنه متوقف أو تغيّرت صلاحيته.";
   if (/too many/.test(m)) return "سُجِّل عدد كبير من التوثيقات اليوم. أكمل غدًا.";
   if (/not allowed/.test(m)) return "ليست لك صلاحية تنفيذ هذا، أو انتهت رخصة الكنيسة.";
   if (/PGRST202|Could not find the function/.test(m)) return "يلزم تشغيل ملف SQL الجديد (توثيقات الزواج) في Supabase أولًا.";
@@ -8927,22 +8928,28 @@ const marrEmpty = () => ({groom:{social:"بكر"}, bride:{social:"بكر"}, m:{}
 async function marrOpen(id){
   if (!id){
     const fs = (MARR.me && MARR.me.fathers) || [];
-    const fa = MARR.me.kind === "father" ? S.account.id : (fs.length === 1 ? fs[0].uid : "");
-    const d = {id:null, data:marrEmpty(), father:fa, contract:"", pic:"", status:"new", mine:true, fatherOk:!!fa, ver:null, note:"", log:[], tab:"groom"};
+    const test = MARR.me.kind === "viewer";
+    const fa = test || MARR.me.kind === "father" ? S.account.id : (fs.length === 1 ? fs[0].uid : "");
+    const d = {id:null, test, data:marrEmpty(), father:fa, contract:"", pic:"", status:"new", mine:true, fatherOk:!!fa, ver:null, note:"", log:[], tab:"groom"};
     d.base = marrSnap(d); S.draft.mr = d; render(); window.scrollTo({top:0}); return;
   }
   try {
     const r = await marrApi.get(id), data = Object.assign(marrEmpty(), r.data);
     data.groom = Object.assign({}, data.groom); data.bride = Object.assign({}, data.bride); data.m = Object.assign({}, data.m);
-    const d = {id:r.id, data, father:r.father || "", fatherName:r.fatherName || "", fatherOk:!!r.fatherOk, contract:r.contract || "", pic:"", status:r.status, mine:!!r.mine,
+    const d = {id:r.id, test:!!r.test, data, father:r.father || "", fatherName:r.fatherName || "", fatherOk:!!r.fatherOk, contract:r.contract || "", pic:"", status:r.status, mine:!!r.mine,
       ver:r.ver, note:r.note || "", log:r.log || [], by:r.by || "", tab:"groom", url:""};
     d.base = marrSnap(d); S.draft.mr = d; render(); window.scrollTo({top:0});
   } catch(e){ marrFail(e, "تعذّر فتح التوثيق"); MARR.listAt = 0; render(); }
 }
 // who may do what on the open record (the server checks the same again)
 function marrMay(d){
-  // ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ looks only (the server refuses him any change too)
-  if (MARR.me.kind === "viewer") return {father:false, reviewer:false, locked:d.status === "approved", edit:false, approve:false, send:false, keep:false, back:false, reopen:false, remove:false};
+  // ⲁⲣⲭⲏ ⲙⲉⲛⲣⲓⲧ: everything on his test records, real ones for looking only (the server decides the same)
+  if (MARR.me.kind === "viewer"){
+    const lk = d.status === "approved";
+    if (!MARR.me.test || !d.test) return {father:false, reviewer:false, locked:lk, edit:false, approve:false, send:false, keep:false, back:false, reopen:false, remove:false};
+    return {father:true, reviewer:true, locked:lk, edit:!lk, approve:!lk, send:!lk && d.father !== S.account.id, keep:!lk && !!(d.id || d.father === S.account.id),
+      back:!lk && !!d.id && d.status === "wait", reopen:lk, remove:!lk && !!d.id};
+  }
   const father = MARR.me.kind === "father", isNew = !d.id;
   const reviewer = father && (isNew || d.father === S.account.id || !d.fatherOk);
   const locked = d.status === "approved";
@@ -8964,14 +8971,22 @@ async function marrBack(){
   S.draft.mr = null; MARR.listAt = 0; MARR.next = 0; render(); window.scrollTo({top:0});
 }
 const marrRnd = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
-// the contract picture: the whole page (no cropping), made lighter before it is sent
+// the contract picture: the whole page (no cropping), made light before it is sent (the free plan): about 100 KB, rarely
+// over 150 KB, and the writing stays readable
+function marrShrink(img){
+  let out = "";
+  for (const [side, q] of [[1400,.55],[1400,.45],[1200,.45],[1000,.4]]){
+    const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    out = c.toDataURL("image/jpeg", q);
+    if (out.length * .75 <= 150000) break;
+  }
+  return out;
+}
 function marrPickPic(file, d){
   const img = new Image(), url = URL.createObjectURL(file);
-  img.onload = () => { URL.revokeObjectURL(url);
-    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
-    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-    d.pic = c.toDataURL("image/jpeg", .75); render(); };
+  img.onload = () => { URL.revokeObjectURL(url); d.pic = marrShrink(img); render(); };
   img.onerror = () => { URL.revokeObjectURL(url); schedMsg({title:"الصورة غير مناسبة", text:"اختر صورة للعقد بصيغة JPG أو PNG."}); };
   img.src = url;
 }
@@ -9001,7 +9016,7 @@ async function marrSave(act){
   try {
     if (d.pic){
       const m = /^data:image\/jpeg;base64,(.+)$/.exec(d.pic);
-      up = Cloud.church() + "/" + marrRnd() + ".jpg";
+      up = Cloud.church() + (d.test ? "/t/" : "/") + marrRnd() + ".jpg";
       await marrApi.upload(up, Uint8Array.from(atob(m[1]), ch => ch.charCodeAt(0))); ct = up;
     }
     const data = JSON.parse(JSON.stringify(d.data));
@@ -9033,6 +9048,13 @@ async function marrDelete(){
   try { const file = await marrApi.del(d.id); if (file) marrApi.drop(file); S.draft.mr = null; MARR.listAt = 0; MARR.next = 0; render(); toast("تم حذف التوثيق"); }
   catch(e){ marrFail(e, "لم يُحذف"); }
 }
+// ⲁⲣⲭⲏ: remove every test record of this church, with its pictures
+async function marrWipe(){
+  if (await schedMsg({title:"مسح التجارب", icon:"🗑️", text:"سيُمسح كل ما سجّلته للتجربة في هذه الكنيسة مع صوره، ولا يمكن استرجاعه. التوثيقات الحقيقية لا تتأثر.", buttons:[["yes","مسح","danger"],["no","رجوع","quiet"]]}) !== "yes") return;
+  try { const r = await marrApi.wipe(); await Promise.all(((r && r.files) || []).map(f => marrApi.drop(f))); MARR.listAt = 0; MARR.next = 0; render();
+    toast(r && r.n ? "تم مسح التوثيقات التجريبية: " + arDigits(r.n) : "لا توجد توثيقات تجريبية"); }
+  catch(e){ marrFail(e, "لم يتم المسح"); }
+}
 const marrDate = s => s ? fmtShort(s).split(" · ")[0] + " " + arDigits(String(s).slice(0, 4)) : "";
 function marrView(){
   return S.draft.mr ? marrForm(S.draft.mr) : marrListView();
@@ -9056,15 +9078,17 @@ function marrListView(){
     ul.replaceChildren(...(xs.length ? xs.map(x => h("li",{class:"mr-row "+x.status},
       h("button",{type:"button", class:"mr-open", onclick:()=>marrOpen(x.id)},
         h("span",{class:"mr-names"}, h("strong",null, x.groom || ""), h("span",{class:"muted"}," و "), h("strong",null, x.bride || "")),
+        x.test ? h("span",{class:"pill acc"},"تجريبي") : null,
         marrPill(x.status),
         h("span",{class:"small muted mr-sub"}, [x.date ? "الزواج الكنسي "+marrDate(x.date) : "", x.fatherName, x.by ? "سجّله: "+x.by : ""].filter(Boolean).join(" · ")),
         x.note ? h("span",{class:"small mr-note"}, "ملاحظات المراجعة: "+x.note) : null)))
       : [h("li",{class:"empty"}, MARR.list == null ? "جارٍ التحميل…" : (MARR.list||[]).length || MARR.listKey ? "لا يوجد توثيق بهذا البحث." : "لم يُسجَّل أي توثيق بعد.")])); };
   fill(); MARR.fill = fill;
-  const kind = MARR.me.kind, hs = MARR.me.helpers || [];
+  const kind = MARR.me.kind, hs = MARR.me.helpers || [], tv = kind === "viewer" && !!MARR.me.test;
   return h("div",{class:"marr", style:"display:grid;gap:14px"},
-    sectionHead("توثيقات الزواج", kind === "viewer" ? null : h("button",{type:"button", class:"btn sm", id:"mrNew", onclick:()=>marrOpen(null)},"➕ تسجيل زواج جديد")),
-    kind === "viewer" ? h("p",{class:"small muted", style:"margin:0"},"للاطّلاع فقط: يمكنك البحث وفتح التوثيقات وتصديرها وطباعتها، دون إضافة أو تعديل أو اعتماد.")
+    sectionHead("توثيقات الزواج", kind === "viewer" && !tv ? null : h("button",{type:"button", class:"btn sm", id:"mrNew", onclick:()=>marrOpen(null)}, tv ? "➕ توثيق تجريبي" : "➕ تسجيل زواج جديد")),
+    tv ? h("p",{class:"small muted", style:"margin:0"},"التوثيقات الحقيقية للاطّلاع فقط. وما تضيفه هنا تجريبي: يُحفظ في السيرفر ولا يراه أحد غيرك، ويُمسح بزر «مسح التجارب».")
+    : kind === "viewer" ? h("p",{class:"small muted", style:"margin:0"},"للاطّلاع فقط: يمكنك البحث وفتح التوثيقات وتصديرها وطباعتها، دون إضافة أو تعديل أو اعتماد.")
     : kind === "helper" ? h("p",{class:"small muted", style:"margin:0"},"تظهر لك التوثيقات التي سجّلتها أنت فقط.")
       : h("p",{class:"small muted", style:"margin:0"}, "مساعدو التوثيقات: "+(hs.length ? hs.join("، ") : "لا يوجد")),
     errBox,
@@ -9075,7 +9099,8 @@ function marrListView(){
     h("div",{class:"row"},
       h("button",{type:"button", class:"btn sm ghost", id:"mrRefresh", onclick:()=>{ MARR.listAt = 0; MARR.next = 0; render(); }},"🔄 تحديث"),
       h("button",{type:"button", class:"btn sm ghost", id:"mrXls", onclick:()=>marrExcel(marrShown().map(x => x.id))},"📊 تصدير Excel"),
-      h("button",{type:"button", class:"btn sm ghost", id:"mrPrint", onclick:()=>marrPrint(marrShown().map(x => x.id))},"🖨️ طباعة / PDF")),
+      h("button",{type:"button", class:"btn sm ghost", id:"mrPrint", onclick:()=>marrPrint(marrShown().map(x => x.id))},"🖨️ طباعة / PDF"),
+      tv ? h("button",{type:"button", class:"btn sm quiet", id:"mrWipe", style:"color:var(--bad)", onclick:marrWipe},"🗑️ مسح التجارب") : null),
     ul);
 }
 function marrForm(d){
@@ -9126,8 +9151,9 @@ function marrForm(d){
     return box;
   };
   const marriage = () => {
-    const faOpts = [["","اختر"]].concat(fs.map(f => [f.uid, f.name]));
-    if (d.father && !fs.some(f => f.uid === d.father)) faOpts.push([d.father, (d.fatherName || "")+" (لم يعد يراجع)"]);
+    const faOpts = [["","اختر"]].concat(fs.map(f => [f.uid, f.name + (f.admin ? " (الأدمن)" : "")]));
+    if (d.test) faOpts.splice(1, 0, [S.account.id, "أنا (تجربة)"]);
+    if (d.father && !faOpts.some(o => o[0] === d.father)) faOpts.push([d.father, (d.fatherName || "")+" (لم يعد يراجع)"]);
     const fixed = ro || (d.id && !(d.mine || !d.fatherOk));
     return h("div",{class:"form mr-grid"},
       h("label",null,"الأب الكاهن المراجع *", h("select",{id:"mrFather", disabled:fixed, onchange:e => { d.father = e.target.value; render(); }},
@@ -9155,6 +9181,7 @@ function marrForm(d){
   const btn = (label, fn, cls, id) => h("button",{type:"button", class:"btn"+(cls ? " "+cls : ""), id, onclick:fn}, label);
   return h("div",{class:"marr", style:"display:grid;gap:12px"},
     sectionHead(d.id ? "توثيق زواج" : "تسجيل زواج جديد", h("button",{type:"button", class:"btn sm quiet", id:"mrBack", onclick:marrBack},"رجوع للقائمة")),
+    d.test ? h("div",{class:"notice mr-test"}, h("span",null,"توثيق تجريبي: لا يراه أحد غيرك، ولا يُرسَل به أي تنبيه.")) : null,
     banner ? h("div",{class:"notice mr-banner"}, h("span",null, banner)) : null,
     bar, pane,
     h("div",{class:"row mr-actions"},
@@ -9186,7 +9213,7 @@ async function marrExcel(ids){
     MARR_M.map(([k,l,w]) => ({h:l, w, kind:/Date/.test(k) ? "date" : "txt"})), [{h:"الأب المراجع", w:18}, {h:"الحالة", w:16}, {h:"أدخلها", w:18}]);
   const rows = rs.map((x, i) => { const g = x.data.groom || {}, b = x.data.bride || {}, mm = x.data.m || {};
     return [i + 1].concat(MARR_P.map(([k]) => marrCell(g, k)), MARR_P.map(([k]) => marrCell(b, k)), MARR_M.map(([k]) => mm[k] || ""),
-      [x.fatherName || "", (MARR_ST[x.status]||MARR_ST.wait)[0].replace(/^\S+\s/, ""), x.by || ""]); });
+      [x.fatherName || "", (MARR_ST[x.status]||MARR_ST.wait)[0].replace(/^\S+\s/, "") + (x.test ? " (تجريبي)" : ""), x.by || ""]); });
   const buf = XLB.build({sheet:"توثيقات الزواج", title:m.title, church:marrChurch(), sub:"توثيقات الزواج · " + m.when + " · " + arDigits(rs.length) + " توثيق",
     cols, rows, foot:m.foot, pageHead:"توثيقات الزواج", author:"ⲙⲉⲛⲣⲓⲧ · Pinshti Solutions & Software", ...(await xlLogos())});
   if (await saveFile("توثيقات-الزواج-"+TODAY_S+".xlsx", buf, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")) toast("تم تنزيل الملف");
@@ -9205,7 +9232,7 @@ async function marrPrint(ids){
       h("thead",null, h("tr",null, ["م","العريس","العروسة","الزواج الكنسي","الزواج المدني","الكاهن الذي عقد الزواج","رقم التصريح","الدفتر / الصفحة","رقم العقد","الحالة"].map(t => h("th",null,t)))),
       h("tbody",null, rs.map((x, i) => { const mm = x.data.m || {}; return h("tr",null, h("td",{class:"c"}, arDigits(i + 1)), who(x.data.groom || {}), who(x.data.bride || {}),
         h("td",{class:"c"}, marrDate(mm.churchDate)), h("td",{class:"c"}, marrDate(mm.civilDate)), h("td",null, mm.priestWho || ""), h("td",{class:"c"}, mm.permit || ""),
-        h("td",{class:"c"}, [mm.book, mm.page].filter(Boolean).join(" / ")), h("td",{class:"c"}, mm.contractNo || ""), h("td",{class:"c"}, (MARR_ST[x.status]||MARR_ST.wait)[0].replace(/^\S+\s/, ""))); }))),
+        h("td",{class:"c"}, [mm.book, mm.page].filter(Boolean).join(" / ")), h("td",{class:"c"}, mm.contractNo || ""), h("td",{class:"c"}, (MARR_ST[x.status]||MARR_ST.wait)[0].replace(/^\S+\s/, "") + (x.test ? " (تجريبي)" : ""))); }))),
     h("footer",{class:"pr-foot"}, m.foot));
   document.body.append(area); document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); area.remove(); removeEventListener("afterprint", done); };
@@ -9220,8 +9247,8 @@ function marrAccRow(a){
     rows.push(h("div",{class:"row"}, h("button",{type:"button", class:"btn sm"+(on ? " quiet" : " ghost"), "data-marr":title, onclick:async()=>{
       if (await schedMsg({title:(on ? offText : onText), icon:"💍", text:on ? askOff : title, buttons:[["yes","تأكيد",""],["no","رجوع","quiet"]]}) !== "yes") return;
       try { await call(a.id, !on); MARR.me = await marrApi.me(); MARR.listAt = 0; toast("تم"); render(); } catch(e){ marrFail(e, "لم يتم التنفيذ"); } }}, "💍 " + (on ? offText : onText)))); };
-  if (MARR.me.gmFathers && a.role === "priest" && isGM())
-    flip(MARR.me.gmFathers, marrApi.open, "سيظهر لـ«"+a.name+"» تبويب التوثيقات، ويرى كل توثيقات الكنيسة.", "فتح توثيقات الزواج", "قفل توثيقات الزواج", "لن يرى «"+a.name+"» توثيقات الزواج بعد الآن.");
+  if (MARR.me.gmFathers && (a.role === "priest" || (a.role === "admin" && MARR.me.test)) && isGM())
+    flip(MARR.me.gmFathers, marrApi.open, "سيظهر لـ«"+a.name+"» تبويب التوثيقات، ويرى كل توثيقات الكنيسة" + (a.role === "admin" ? " ويضيف ويعدّل ويعتمد" : "") + ".", "فتح توثيقات الزواج", "قفل توثيقات الزواج", "لن يرى «"+a.name+"» توثيقات الزواج بعد الآن.");
   if (MARR.me.grant && !(MARR.me.gmFathers || []).includes(a.id) && a.active !== false)
     flip(MARR.me.grant, marrApi.grant, "سيستطيع «"+a.name+"» تسجيل توثيقات الزواج، ويرى ما سجّله هو فقط.", "صلاحية مساعد التوثيقات", "سحب صلاحية مساعد التوثيقات", "لن يستطيع «"+a.name+"» تسجيل التوثيقات أو رؤيتها.");
   return rows.length ? h("div",{class:"marr-acc", style:"grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"}, rows) : null;
@@ -11167,7 +11194,7 @@ function ssSet(k,v){ try { v==null ? sessionStorage.removeItem(k) : sessionStora
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 // shown under the developer card, so anyone can tell which version their phone has opened
-const APP_VERSION = "2026.12.26-2";
+const APP_VERSION = "2026.12.26-3";
 function devBlock(withLogo){
   return h("div",{class:"dev"+(withLogo?" dev-foot":"")},
     h("div",{class:"dev-rule", "aria-hidden":"true"}, h("i"), "✦", h("i")),
@@ -13505,6 +13532,7 @@ marrApi = { me: () => Cloud.rpc("marr_me"), list: q => Cloud.rpc("marr_list", {p
   // the contract pictures live in a closed store: a link to one lives five minutes
   upload: (name, bytes) => Cloud.req("/storage/v1/object/menrit-contracts/" + name, {method:"POST", body:bytes, headers:{"Content-Type":"image/jpeg", "cache-control":"no-store", "x-upsert":"false"}}),
   link: async name => { const r = await Cloud.req("/storage/v1/object/sign/menrit-contracts/" + name, {method:"POST", body:JSON.stringify({expiresIn:300})}); return SB + "/storage/v1" + r.signedURL; },
+  wipe: () => Cloud.rpc("marr_test_wipe"),
   drop: name => Cloud.req("/storage/v1/object/menrit-contracts", {method:"DELETE", body:JSON.stringify({prefixes:[name]})}).catch(() => {}) };
 statsApi = { church: days => Cloud.rpc("church_stats", {p_days:days}) };
 nbWhoApi = { list: () => Cloud.rpc("nb_who") };
